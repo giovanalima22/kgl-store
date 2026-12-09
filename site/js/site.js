@@ -14,6 +14,7 @@
   var modelos = (typeof MODELOS !== "undefined") ? MODELOS.slice() : [];
   var lista = (typeof APARELHOS !== "undefined") ? APARELHOS : [];
   var acessorios = [];
+  var outros = [];   /* Android e eletrônicos */
   var depoimentos = [];
   var CONEXAO = (typeof SUPABASE_VITRINE !== "undefined") ? SUPABASE_VITRINE : null;
   var AJ = (typeof AJUSTES !== "undefined") ? AJUSTES : {};
@@ -42,7 +43,7 @@
   }
   function temPreco(p) { return typeof p === "number" && p > 0; }
   function preco(a) { return temPreco(a.preco) ? moeda(a.preco) : "Consulte"; }
-  function nomeCompleto(a) { return [a.modelo, a.armazenamento, a.cor].filter(Boolean).join(" "); }
+  function nomeCompleto(a) { return [a.titulo || a.modelo, a.armazenamento, a.cor].filter(Boolean).join(" "); }
   function whats(msg) {
     return "https://wa.me/" + String(loja.whatsapp || "").replace(/\D/g, "") + "?text=" + encodeURIComponent(msg);
   }
@@ -76,6 +77,12 @@
     '<path d="M-20 430 C80 330 200 520 330 380 L330 620 L-20 620Z" fill="#05060d" opacity=".55"/></g>' +
     '<rect x="112" y="26" width="76" height="22" rx="11" fill="#000"/><rect x="100" y="578" width="100" height="5" rx="2.5" fill="#fff" opacity=".7"/></svg>';
 
+  /* Ilustração para eletrônicos sem foto (TV + controle) */
+  var ICONE_ELETRO = '<svg class="ilustra-acc" viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="22" width="92" height="58" rx="8" fill="none" stroke="#c9a45c" stroke-width="5"/><path d="M46 92h28M60 80v12" stroke="#c9a45c" stroke-width="5" stroke-linecap="round"/><rect x="40" y="38" width="40" height="26" rx="13" fill="#c9a45c" opacity=".3"/><circle cx="51" cy="51" r="3" fill="#c9a45c"/><circle cx="69" cy="51" r="3" fill="#c9a45c"/></svg>';
+  var CATEGORIAS = {
+    android: { pagina: "android.html", nome: "Android", grupo: "marca", vazio: "Nenhum celular Android disponível agora." },
+    eletronico: { pagina: "eletronicos.html", nome: "Eletrônicos", grupo: "tipo", vazio: "Nenhum eletrônico disponível agora." }
+  };
   /* Foto do modelo; se o arquivo não existir, troca pela ilustração. */
   function fotoModelo(m, alt) {
     if (m && m.foto) { return '<img class="foto-modelo" src="' + esc(m.foto) + '" alt="' + esc(alt) + '" loading="lazy">'; }
@@ -263,9 +270,14 @@
     return "";
   }
   function converter(l, links) {
+    var cat = l.categoria || "iphone", marca = l.marca && l.marca !== "Apple" ? l.marca : "";
     return {
       id: String(l.id),
-      linha: linhaDoModelo(l.modelo),
+      categoria: cat,
+      marca: marca,
+      tipo: l.tipo || "",
+      titulo: marca && String(l.modelo || "").toLowerCase().indexOf(marca.toLowerCase()) < 0 ? marca + " " + l.modelo : l.modelo,
+      linha: cat === "iphone" ? linhaDoModelo(l.modelo) : cat,
       modelo: l.modelo,
       armazenamento: l.armazenamento || "",
       cor: l.cor || "",
@@ -313,7 +325,9 @@
       return assinar.then(function (s) {
         var links = {};
         (s.data || []).forEach(function (x) { if (x && x.signedUrl) { links[x.path] = x.signedUrl; } });
-        lista = aps.map(function (l) { return converter(l, links); });
+        var todos = aps.map(function (l) { return converter(l, links); });
+        lista = todos.filter(function (a) { return a.categoria === "iphone"; });
+        outros = todos.filter(function (a) { return a.categoria !== "iphone"; });
         acessorios = accs.map(function (l) { return converterAcessorio(l, links); });
         depoimentos = deps.map(function (d) { d.foto = d.foto_path ? links[d.foto_path] : ""; return d; });
         lista.forEach(function (a) {
@@ -335,7 +349,8 @@
   }
   /* Foto do cartão: a 1ª foto REAL do anúncio; sem foto (ou se falhar), a foto do modelo */
   function fotoCartao(a) {
-    var m = modeloPorId(a.linha);
+    var m = a.categoria && a.categoria !== "iphone" ? null : modeloPorId(a.linha);
+    if (a.categoria === "eletronico" && !(a.fotos && a.fotos[0])) { return '<div class="cartao-foto cartao-foto-eletro">' + ICONE_ELETRO + "</div>"; }
     if (a.fotos && a.fotos[0]) {
       return '<div class="cartao-foto cartao-foto-real"><img class="foto-real" src="' + esc(a.fotos[0]) + '" alt="' + esc(nomeCompleto(a)) +
         '" loading="lazy" data-reserva="' + esc(m && m.foto ? m.foto : "") + '"></div>';
@@ -364,7 +379,7 @@
     var bat = parseInt(a.bateria, 10);
     return '<a class="cartao surgir" href="aparelho.html?id=' + encodeURIComponent(a.id) + '">' + seloDestaque(a.destaque) +
       fotoCartao(a) +
-      '<div class="cartao-base"><div><h3>' + esc(a.modelo) + "</h3><p>" + esc(sub) +
+      '<div class="cartao-base"><div>' + (a.categoria === "eletronico" && a.tipo ? '<p class="cartao-marca">' + esc(a.tipo) + "</p>" : "") + "<h3>" + esc(a.titulo || a.modelo) + "</h3><p>" + esc(sub) +
       (bat > 0 ? ' · <span class="cartao-bat">' + bat + "% bateria</span>" : "") + "</p>" + valor + "</div>" +
       '<span class="seta" aria-hidden="true">→</span></div></a>';
   }
@@ -442,7 +457,7 @@
     /* ---------- Página inicial: destaques ---------- */
     var destaques = document.getElementById("destaques");
     if (destaques) {
-      var dA = lista.filter(function (a) { return a.destaque; });
+      var dA = lista.concat(outros).filter(function (a) { return a.destaque; });
       var dX = acessorios.filter(function (x) { return x.destaque; });
       if (dA.length + dX.length) {
         destaques.innerHTML = dA.map(cartaoAparelho).join("") + dX.map(cartaoAcessorio).join("");
@@ -555,7 +570,7 @@
     var detalhe = document.getElementById("detalhe");
     if (detalhe) {
       var id = param("id");
-      var a = lista.filter(function (x) { return x.id === id; })[0];
+      var a = lista.concat(outros).filter(function (x) { return x.id === id; })[0];
       if (!a) {
         detalhe.innerHTML = '<div class="vazio"><h3>Aparelho não encontrado.</h3>' +
           "<p>Este anúncio pode ter sido vendido ou removido.</p>" +
@@ -564,6 +579,10 @@
         montarAnuncio(detalhe, a);
       }
     }
+
+    /* ---------- Páginas Android e Eletrônicos ---------- */
+    var vitOutros = document.getElementById("vitrine-outros");
+    if (vitOutros) { montarOutros(vitOutros, vitOutros.getAttribute("data-categoria")); }
 
     /* ---------- Página Acessórios ---------- */
     var vitAcc = document.getElementById("vitrine-acessorios");
@@ -596,6 +615,14 @@
 
     if (document.getElementById("modelos")) { registrar("visita", "pagina", "inicio"); }
     ativarAvise(document);
+    /* Android / Eletrônicos: menu e campo do avise-me com o texto certo */
+    var catAtual = vitOutros ? vitOutros.getAttribute("data-categoria") : (detalhe && lista.concat(outros).filter(function (x) { return x.id === param("id"); }).map(function (x) { return x.categoria; })[0]);
+    if (CATEGORIAS[catAtual]) {
+      document.querySelectorAll(".menu a").forEach(function (l) { l.classList.toggle("atual", l.getAttribute("href") === CATEGORIAS[catAtual].pagina); });
+      document.querySelectorAll("[data-avise-aqui] input").forEach(function (i) {
+        if (/iphone/i.test(i.placeholder || "")) { i.placeholder = catAtual === "android" ? "Qual celular? Ex.: Galaxy S23 256 GB" : "O que procura? Ex.: PS5, TV 55\""; }
+      });
+    }
     revelar();
   }
 
@@ -743,7 +770,8 @@
   }
 
   function montarAnuncio(detalhe, a) {
-    var m = modeloPorId(a.linha);
+    var C = CATEGORIAS[a.categoria];
+    var m = C ? null : modeloPorId(a.linha);
     var linkWhats = whats(MSG_APARELHO.replace("{aparelho}", nomeCompleto(a)));
     var pct = parseInt(a.bateria, 10);
     var blocos = "";
@@ -758,38 +786,87 @@
     var acompanha = itens.length
       ? '<div class="acompanha"><h4>Acompanha</h4><div class="etiquetas">' + itens.map(function (i) { return "<span>" + esc(i) + "</span>"; }).join("") + "</div></div>"
       : "";
-    var laudo = (a.checklist && a.checklist.length)
+    var checks = (a.checklist || []).map(function (i) {
+      if (a.categoria === "android" && /icloud/i.test(i)) { return "Sem bloqueio de conta Google"; }
+      if (a.categoria === "android" && /face id/i.test(i)) { return "Biometria (digital / rosto)"; }
+      return i;
+    });
+    var laudo = (checks.length)
       ? '<section class="laudo"><div><p class="rotulo">Laudo KGL</p><h2>Conferido ponto a ponto.</h2><p class="texto">Itens testados e aprovados nesta unidade antes de ir para o site.</p></div>' +
-        '<ul class="laudo-lista">' + a.checklist.map(function (i) { return '<li><span aria-hidden="true">✓</span>' + esc(i) + "</li>"; }).join("") + "</ul></section>"
+        '<ul class="laudo-lista">' + checks.map(function (i) { return '<li><span aria-hidden="true">✓</span>' + esc(i) + "</li>"; }).join("") + "</ul></section>"
       : "";
     var sub = [a.armazenamento, a.cor].filter(Boolean).join(" · ");
 
     detalhe.innerHTML =
-      '<p class="trilha"><a href="aparelhos.html">iPhones</a> &nbsp;/&nbsp; ' +
-      (m ? '<a href="aparelhos.html?modelo=' + encodeURIComponent(m.id) + '">' + esc(m.nome) + "</a> &nbsp;/&nbsp; " : "") +
-      esc(a.armazenamento || a.modelo) + "</p>" +
-      '<div class="produto">' + galeria(a.fotos || [], nomeCompleto(a), fotoModelo(m, a.modelo)) +
+      (C
+        ? '<p class="trilha"><a href="' + C.pagina + '">' + C.nome + "</a> &nbsp;/&nbsp; " +
+          (a[C.grupo] ? '<a href="' + C.pagina + "?grupo=" + encodeURIComponent(a[C.grupo]) + '">' + esc(a[C.grupo]) + "</a> &nbsp;/&nbsp; " : "") +
+          esc(a.modelo) + "</p>"
+        : '<p class="trilha"><a href="aparelhos.html">iPhones</a> &nbsp;/&nbsp; ' +
+          (m ? '<a href="aparelhos.html?modelo=' + encodeURIComponent(m.id) + '">' + esc(m.nome) + "</a> &nbsp;/&nbsp; " : "") +
+          esc(a.armazenamento || a.modelo) + "</p>") +
+      '<div class="produto">' + galeria(a.fotos || [], nomeCompleto(a), a.categoria === "eletronico" ? ICONE_ELETRO : fotoModelo(m, a.modelo)) +
       '<div class="produto-dados">' +
       '<span class="selo">Disponível</span>' + (a.destaque ? " " + seloDestaque(a.destaque) : "") +
-      "<h1>" + esc(a.modelo) + "</h1>" +
+      (a.categoria === "eletronico" && a.tipo ? '<p class="produto-marca">' + esc(a.tipo) + "</p>" : "") +
+      "<h1>" + esc(a.titulo || a.modelo) + "</h1>" +
       (sub ? '<p class="produto-sub">' + esc(sub) + "</p>" : "") +
       '<p class="produto-preco">' + esc(preco(a)) + "</p>" + blocoPagamento(a.preco) +
       (blocos ? '<div class="blocos">' + blocos + "</div>" : "") +
       '<div class="produto-botoes"><a class="botao botao-whats botao-grande" target="_blank" rel="noopener" data-ev-tipo="aparelho" data-ev-id="' + esc(a.id) + '" href="' + esc(linkWhats) + '">' +
       ICONE_WHATS + " Consultar pelo WhatsApp</a>" + botaoCompartilhar(nomeCompleto(a), "aparelho", a.id) + "</div>" +
       '<p class="nota">Atendimento direto com a KGL Store. A mensagem já vai com o modelo.</p>' +
-      acompanha + "</div></div>" + laudo + blocoCombo(a) +
+      acompanha + "</div></div>" + laudo + (C ? "" : blocoCombo(a)) +
       (a.descricao
         ? '<section class="sobre-unidade"><p class="rotulo">Sobre esta unidade</p><h2>Detalhes do aparelho</h2><p>' +
           esc(a.descricao).replace(/\n/g, "<br>") + "</p></section>"
         : "");
 
-    ativarFallback(detalhe); ativarGaleria(detalhe); ativarCombo(detalhe, a);
-    barraFixa(a.modelo, preco(a), linkWhats, "aparelho", a.id);
+    ativarFallback(detalhe); ativarGaleria(detalhe); if (!C) { ativarCombo(detalhe, a); }
+    barraFixa(a.titulo || a.modelo, preco(a), linkWhats, "aparelho", a.id);
     seo(nomeCompleto(a) + " seminovo",
       [nomeCompleto(a), a.bateria ? "bateria " + a.bateria : "", temPreco(a.preco) ? moeda(a.preco) : "", "fotos reais da unidade na KGL Store."].filter(Boolean).join(", "),
-      dadosProduto(nomeCompleto(a), a.descricao, a.fotos && a.fotos[0], a.preco, "Apple", a.usado !== false));
+      dadosProduto(nomeCompleto(a), a.descricao, a.fotos && a.fotos[0], a.preco, a.marca || "Apple", a.usado !== false));
     registrar("visita", "aparelho", a.id);
+  }
+
+  /* ---------- Android e Eletrônicos: lista agrupada por marca / tipo ---------- */
+  function montarOutros(vit, cat) {
+    var C = CATEGORIAS[cat]; if (!C) { return; }
+    var base = outros.filter(function (a) { return a.categoria === cat; });
+    var chave = function (a) { return a[C.grupo] || (C.grupo === "marca" ? "Outras marcas" : "Outros"); };
+    var grupo = param("grupo") || "";
+    var grupos = unicos(base.map(chave)).sort(function (p, q) { return p.localeCompare(q, "pt-BR"); });
+    var link = function (g) { return C.pagina + (g ? "?grupo=" + encodeURIComponent(g) : ""); };
+    var chips = document.getElementById("filtros");
+    if (chips) {
+      chips.innerHTML = grupos.length > 1 || grupo
+        ? '<a class="chip' + (grupo ? "" : " ativo") + '" href="' + link("") + '">Todos</a>' +
+          grupos.map(function (g) { return '<a class="chip' + (g === grupo ? " ativo" : "") + '" href="' + esc(link(g)) + '">' + esc(g) + "</a>"; }).join("")
+        : "";
+    }
+    var titulo = document.getElementById("vitrine-titulo");
+    if (titulo && grupo) {
+      titulo.textContent = grupo + ".";
+      seo(grupo + (cat === "android" ? " seminovo" : "") + " | " + C.nome, grupo + " na KGL Store, com fotos reais e atendimento pelo WhatsApp.");
+    }
+    var vis = base.filter(function (a) { return !grupo || chave(a) === grupo; });
+    if (!vis.length) {
+      vit.innerHTML = '<div class="vazio"><h3>' + (grupo ? "Nada de " + esc(grupo) + " disponível agora." : C.vazio) + "</h3>" +
+        "<p>Deixe seu WhatsApp e avisamos assim que chegar.</p>" +
+        '<div data-avise-aqui="' + esc(grupo || C.nome) + '"></div></div>';
+      ativarAvise(vit);
+    } else if (grupo || grupos.length < 2) {
+      vit.innerHTML = '<div class="grade">' + vis.map(cartaoAparelho).join("") + "</div>";
+    } else {
+      vit.innerHTML = grupos.map(function (g) {
+        var doGrupo = vis.filter(function (a) { return chave(a) === g; });
+        return '<section class="grupo-marca"><div class="grupo-topo"><h2>' + esc(g) + '</h2><a class="link-todos" href="' + esc(link(g)) + '">Ver ' +
+          doGrupo.length + (doGrupo.length === 1 ? " item" : " itens") + ' →</a></div><div class="grade">' + doGrupo.map(cartaoAparelho).join("") + "</div></section>";
+      }).join("");
+    }
+    ativarFallback(vit); ativarFotosReais(vit);
+    registrar("visita", "pagina", cat === "android" ? "android" : "eletronicos");
   }
 
   /* ---------- Acessórios: lista agrupada por marca ---------- */

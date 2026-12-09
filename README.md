@@ -32,11 +32,13 @@ Sou engenheira de dados, e desenvolvimento web foi o curso técnico que fiz na E
 | 🧩 **Monte seu combo**: acessórios compatíveis com o modelo, com desconto | 🎧 **Catálogo de acessórios** por marca (Originais Apple, Baseus…) e categoria |
 | 🔎 **Filtros**: armazenamento, cor, preço, bateria e ordenação | 🔔 **Avise-me quando chegar**: o cliente deixa o WhatsApp e o pedido cai no sistema |
 | ⭐ **Depoimentos** e **destaques** (Oferta / Novidade) gerenciados pelo sistema | 📤 **Compartilhar** (Web Share API com alternativa de copiar o link) |
-| 🔐 **Área da loja**: login da equipe mostra o atalho para o sistema | 🌐 **SEO**: Schema.org (Store/Product), sitemap, Open Graph, canonical |
+| 📱 **Android e Eletrônicos**: páginas próprias agrupadas por marca (Samsung, Motorola…) e por tipo (TV, videogame…) | 🔐 **Área da loja**: login da equipe mostra o atalho para o sistema |
+| 🌐 **SEO**: Schema.org (Store/Product), sitemap, Open Graph, canonical | |
 
 ### Sistema (KGL Gestão)
 - Painel com **faturamento, lucro, margem, ticket médio, tempo médio em estoque** e desempenho por canal
-- Estoque de iPhones com fotos de **estado** (internas) × fotos de **anúncio** (públicas)
+- Estoque de **iPhones, Android e eletrônicos** (abas no cadastro, filtro por categoria) com fotos de **estado** (internas) × fotos de **anúncio** (públicas)
+- Venda com **desconto calculado sozinho** (preço anunciado − valor vendido)
 - Compras, vendas, caixa, despesas, metas e relatórios exportáveis
 - **Calculadora "Quanto pagar?"**: preço máximo e oferta inicial a partir do histórico de vendas, estado, bateria, peças e margem desejada
 - **Descrição do anúncio gerada automaticamente** a partir dos dados do aparelho (peças trocadas, procedência, laudo, acessórios)
@@ -125,7 +127,7 @@ testes/               testes de ponta a ponta com Playwright
 ## 🚀 Como rodar
 
 1. Crie um projeto no [Supabase](https://supabase.com).
-2. Rode no **SQL Editor**, nesta ordem, `supabase/01-vitrine.sql`, `supabase/02-acessorios-e-melhorias.sql` `supabase/03-visitantes.sql`, `supabase/04-crediario.sql` e `supabase/05-pecas-procedencia.sql`.
+2. Rode no **SQL Editor**, nesta ordem, `supabase/01-vitrine.sql`, `supabase/02-acessorios-e-melhorias.sql` `supabase/03-visitantes.sql`, `supabase/04-crediario.sql`, `supabase/05-pecas-procedencia.sql` e `supabase/06-android-eletronicos.sql`.
    > Os scripts complementam o esquema base do sistema (lojas, aparelhos, compras, vendas, caixa), que não está incluído neste repositório.
 3. Preencha a URL e a chave **publishable** em `site/js/conexao.js` e em `gestao/index.html`.
 4. Sirva a pasta `site/` (ex.: `python -m http.server`) ou envie para a hospedagem.

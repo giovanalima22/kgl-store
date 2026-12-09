@@ -127,7 +127,10 @@ function kgl_montar_card($tipo, $i, $foto) {
         if (count($linhas) > 1) { $sub = ''; array_unshift($chips, $i['categoria'] ?? ''); $chips = array_values(array_filter($chips)); }
         $cta = 'Peça pelo WhatsApp  →';
     } else {
-        $rotulo = 'SEMINOVO CONFERIDO';
+        $marca = $i['marca'] ?? '';
+        $rotulo = ($marca && $marca !== 'Apple')
+            ? mb_strtoupper((($i['categoria'] ?? '') === 'eletronico' && !empty($i['tipo'])) ? $i['tipo'] . ' · ' . $marca : $marca . ' · seminovo')
+            : 'SEMINOVO CONFERIDO';
         $tam = kgl_caber($i['modelo'], $f8, 66, $max);
         $linhas = [[$i['modelo'], $tam]];
         $sub = implode(' · ', array_filter([$i['armazenamento'] ?? '', $i['cor'] ?? '']));

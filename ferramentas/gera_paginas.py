@@ -44,7 +44,7 @@ VERSO='''<svg viewBox="0 0 300 610" xmlns="http://www.w3.org/2000/svg" aria-hidd
 <circle cx="112" cy="54" r="7" fill="#d9d2bd"/></svg>'''
 GESTAO_ICONE='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>'
 WA='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.150l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.250-.120-1.460-.720-1.690-.8-.220-.080-.390-.120-.550.120-.160.250-.630.8-.780.970-.140.160-.290.180-.530.060a6.700 6.700 0 0 1-3.330-2.910c-.250-.430.250-.4.720-1.330.080-.160.040-.3-.020-.430-.060-.120-.550-1.330-.760-1.820-.2-.480-.4-.410-.550-.420h-.470a.9.900 0 0 0-.650.300 2.750 2.750 0 0 0-.860 2.040c0 1.200.880 2.370 1 2.530.120.160 1.730 2.640 4.190 3.700 1.560.670 2.170.730 2.950.610.470-.070 1.460-.6 1.670-1.170.2-.580.2-1.070.140-1.170-.060-.110-.220-.170-.470-.290z"/></svg>'
-MENU=[("index.html","Início"),("aparelhos.html","iPhones"),("acessorios.html","Acessórios"),("sobre.html","Sobre"),("contato.html","Contato")]
+MENU=[("index.html","Início"),("aparelhos.html","iPhones"),("android.html","Android"),("eletronicos.html","Eletrônicos"),("acessorios.html","Acessórios"),("sobre.html","Sobre"),("contato.html","Contato")]
 SITE="https://kglstore.com.br/"
 
 def pagina(arq, titulo, desc, corpo, atual=None, body_class="", extra="", robots="index,follow"):
@@ -390,6 +390,37 @@ pagina("entrar.html","Área da loja | KGL Store","Acesso restrito da equipe KGL 
       </div>
     </section>''', robots="noindex,nofollow")
 
+def pagina_categoria(arq, titulo, desc, rotulo, h1, texto, cat):
+    pagina(arq, titulo, desc, f'''
+    <!-- ============ LISTA: {rotulo.upper()} ============
+         Montada automaticamente com o que está cadastrado no KGL Gestão
+         nesta categoria, "Disponível" e marcado "Mostrar no site".
+         Separada por {"marca" if cat=="android" else "tipo"}. -->
+    <section class="secao pagina-topo">
+      <div class="container">
+        <div class="secao-topo">
+          <div>
+            <p class="rotulo">{rotulo}</p>
+            <h1 id="vitrine-titulo">{h1}</h1>
+            <p class="texto">{texto}</p>
+          </div>
+        </div>
+        <div class="filtros" id="filtros"></div>
+        <div id="vitrine-outros" data-categoria="{cat}">
+          <noscript><p>Ative o JavaScript do navegador para ver os produtos.</p></noscript>
+        </div>
+{FAIXA}
+      </div>
+    </section>''', atual=arq)
+
+pagina_categoria("android.html","Celulares Android seminovos | KGL Store",
+"Celulares Android seminovos: Samsung, Motorola, Xiaomi e mais, com fotos reais de cada unidade. Atendimento pelo WhatsApp.",
+"Android","Android com a mesma confiança.","Samsung, Motorola, Xiaomi e outras marcas, conferidos pela KGL Store. Clique para ver as fotos reais.","android")
+
+pagina_categoria("eletronicos.html","Eletrônicos seminovos | KGL Store",
+"TVs, videogames, notebooks e outros eletrônicos seminovos com fotos reais. Atendimento pelo WhatsApp.",
+"Eletrônicos","TVs, consoles e mais.","Videogames, TVs, notebooks e outros eletrônicos conferidos pela KGL Store, com fotos reais.","eletronico")
+
 pagina("acessorios.html","Acessórios para iPhone | KGL Store",
 "Capinhas, películas, cabos e carregadores para iPhone: originais Apple, Baseus e mais. Atendimento pelo WhatsApp.",
 '''
@@ -439,7 +470,7 @@ Sitemap: {SITE}sitemap.xml
 """)
 import datetime
 hoje=datetime.date.today().isoformat()
-paginas=[("",1.0),("aparelhos.html",0.9),("acessorios.html",0.8),("sobre.html",0.5),("contato.html",0.5)]
+paginas=[("",1.0),("aparelhos.html",0.9),("android.html",0.8),("eletronicos.html",0.8),("acessorios.html",0.8),("sobre.html",0.5),("contato.html",0.5)]
 (OUT/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{hoje}</lastmod><priority>{pr}</priority></url>\n" for p,pr in paginas) + "</urlset>\n")
 print("ok")

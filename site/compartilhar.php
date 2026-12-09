@@ -74,7 +74,10 @@ function kgl_card($tipo, $i) {
         if (!empty($i['preco'])) $partes[] = kgl_moeda($i['preco']);
         return [$titulo, implode(' · ', array_filter($partes)) . '. Peça pelo WhatsApp na KGL Store.'];
     }
-    $titulo = trim(implode(' ', array_filter([$i['modelo'], $i['armazenamento'], $i['cor']])));
+    $nome = $i['modelo'];
+    $marca = $i['marca'] ?? '';
+    if ($marca && $marca !== 'Apple' && mb_stripos($nome, $marca) === false) $nome = $marca . ' ' . $nome;
+    $titulo = trim(implode(' ', array_filter([$nome, $i['armazenamento'], $i['cor']])));
     $partes = [];
     if (!empty($i['preco'])) $partes[] = kgl_moeda($i['preco']);
     if ($i['bateria'] !== null && $i['bateria'] !== '') $partes[] = 'Bateria ' . $i['bateria'] . '%';
