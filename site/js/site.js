@@ -260,12 +260,13 @@
     return id === "iphone-se" ? "iPhone SE" : id === "outros" ? "Outros" : "iPhone " + id.replace("iphone-", "");
   }
   /* Peças trocadas, do jeito que aparece no anúncio */
-  function textoPecas(status, quais) {
+  function textoPecas(status, quais, cat) {
     var s = String(status || ""), q = String(quais || "").trim();
     if (/nenhuma/i.test(s)) { return "Originais de fábrica"; }
     var plural = !q || /,| e /i.test(q);
     var nome = q ? q.charAt(0).toUpperCase() + q.slice(1) : "Peças";
-    if (/autorizada/i.test(s)) { return nome + (plural ? " trocadas na autorizada Apple (originais)" : " trocada na autorizada Apple (original)"); }
+    var onde = /apple/i.test(s) && (!cat || cat === "iphone") ? "na autorizada Apple" : "na autorizada da marca";
+    if (/autorizada/i.test(s)) { return nome + (plural ? " trocadas " + onde + " (originais)" : " trocada " + onde + " (original)"); }
     if (/independente/i.test(s)) { return nome + (plural ? " trocadas" : " trocada") + " em assistência independente"; }
     return "";
   }
@@ -284,7 +285,7 @@
       preco: Number(l.preco) > 0 ? Number(l.preco) : null,
       bateria: l.bateria != null ? l.bateria + "%" : "",
       conservacao: l.conservacao || (l.condicao && l.condicao !== "Usado" ? l.condicao : ""),
-      pecas: textoPecas(l.pecas_status, l.pecas_quais),
+      pecas: textoPecas(l.pecas_status, l.pecas_quais, cat),
       acessorios: l.acessorios || (l.com_nota ? "Nota fiscal" : ""),
       procedencia: l.procedencia || (l.com_nota ? "Com nota fiscal" : ""),
       descricao: l.descricao || "",
