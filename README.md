@@ -38,7 +38,7 @@ Sou engenheira de dados, e desenvolvimento web foi o curso técnico que fiz na E
 - Painel com **faturamento, lucro, margem, ticket médio, tempo médio em estoque** e desempenho por canal
 - Estoque de iPhones com fotos de **estado** (internas) × fotos de **anúncio** (públicas)
 - Compras, vendas, caixa, despesas, metas e relatórios exportáveis
-- **Venda parcelada direto com o cliente** (entrada + parcelas com vencimento): cada parcela entra no caixa quando é recebida, com alerta de atraso
+- **Aparelho na troca** (entra no estoque com custo = valor da troca) e **venda parcelada direto com o cliente** (troca + entrada + parcelas com vencimento): cada parcela entra no caixa quando é recebida, com alerta de atraso
 - **Acessórios**: estoque e **custo médio ponderado** calculados por triggers; estorno corrige estoque e caixa
 - **Loja online**: visitantes únicos por dia (IP anonimizado com hash + sal, o IP nunca é salvo), visitas e cliques no WhatsApp por anúncio, lista do "Avise-me" e depoimentos
 
