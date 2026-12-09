@@ -1,0 +1,22 @@
+{
+  "name": "KGL Gestão",
+  "short_name": "KGL Gestão",
+  "description": "Cadastro de aparelhos, vendas e caixa da KGL Store.",
+  "id": "./",
+  "start_url": "./?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#17181b",
+  "theme_color": "#17181b",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Registrar compra", "short_name": "Compra", "url": "./?app=1&acao=compra", "icons": [{ "src": "icone-192.png", "sizes": "192x192" }] },
+    { "name": "Registrar venda", "short_name": "Venda", "url": "./?app=1&acao=venda", "icons": [{ "src": "icone-192.png", "sizes": "192x192" }] }
+  ]
+}

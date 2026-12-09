@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#17181b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icone-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KGL Gestão">
 <title>KGL Gestão | Gestão inteligente</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -89,6 +96,49 @@ button:focus-visible{outline:2px solid #d6b77e;outline-offset:3px}
 
 .device-gallery{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 20px}.gallery-photo{background:transparent;border:1px solid var(--border,#444);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:7px;max-width:160px;cursor:pointer}.gallery-photo img{width:140px;height:130px;object-fit:cover;border-radius:8px}.gallery-photo small{color:var(--muted,#aaa)}.photo-lightbox{display:none;position:fixed;inset:0;z-index:9999;background:#000e;align-items:center;justify-content:center;padding:35px}.photo-lightbox.open{display:flex}.photo-lightbox img{max-width:92vw;max-height:88vh;object-fit:contain}.photo-lightbox .x{position:absolute;top:20px;right:20px}.existing-photos>div{display:inline-flex;flex-direction:column;gap:5px;margin:5px}.existing-photos small{font-size:11px;color:var(--muted,#aaa)}.dashboard-insights .grid2>.panel{margin:0}.dashboard-insights table{width:100%}
 .cat-tabs{display:flex;gap:6px;flex-wrap:wrap}.cat-tabs button{flex:1;min-width:0;white-space:nowrap;background:transparent;border:1px solid #3a4743;color:#cfd8d5;padding:10px 6px;font-size:13px;border-radius:12px;font-weight:700;cursor:pointer}.cat-tabs button.ativo{background:#c9a66b;border-color:#c9a66b;color:#14110b}.campo-auto{background:#1b2422!important;color:#d5b477!important;cursor:default}.desconto-info{color:#9fb3ad;display:block;margin-top:-8px}.cat-pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:#2c3a36;color:#d5b477;vertical-align:middle}
+.app-barra,.app-atalhos,.app-cartoes,.app-convite{display:none}
+@media (max-width:760px){
+body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+.navcards,.ver-site,.back-dashboard{display:none!important}
+.top{padding-top:env(safe-area-inset-top)}
+.app-barra{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#1d1e22f2;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 6px calc(8px + env(safe-area-inset-bottom))}
+.app-barra button{background:none;border:0;color:var(--muted);font-size:11px;font-weight:650;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;min-height:0;box-shadow:none}
+.app-barra button span{font-size:19px;line-height:1}
+.app-barra button.ativo{color:var(--green)}
+.app-barra .app-mais-grande span{display:grid;place-items:center;width:54px;height:54px;margin-top:-26px;border-radius:50%;background:var(--green);color:#17181b;font-size:30px;font-weight:700;box-shadow:0 8px 22px #0008}
+.app-atalhos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px}
+.app-atalhos button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 6px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-weight:700;font-size:13px}
+.app-atalhos button span{font-size:26px}
+.app-convite{display:flex;align-items:center;gap:12px;background:#2b2720;border:1px solid #5a4a2c;border-radius:18px;padding:12px;margin-bottom:14px}
+.app-convite img{width:44px;height:44px;border-radius:11px}.app-convite div{flex:1;display:flex;flex-direction:column}.app-convite small{color:var(--muted)}
+.app-convite button{padding:9px 14px;min-height:0}.app-convite .app-x{background:none;border:0;color:var(--muted);padding:6px}
+#devices .tablewrap{display:none}
+.app-cartoes{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.app-cartao{background:#1d1e22;border:1px solid var(--line);border-radius:18px;padding:12px}
+.app-cartao-topo{display:flex;gap:12px;align-items:flex-start}
+.app-cartao-topo img,.app-sem-foto{width:72px;height:90px;border-radius:12px;object-fit:cover;flex:none;background:#2a2b30;display:grid;place-items:center;font-size:26px}
+.app-cartao-topo b{font-size:15px}.app-cartao-topo small{display:block;color:var(--muted);margin:3px 0 8px}
+.app-precos{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted)}.app-precos b{color:var(--ink)}.app-precos .pos{color:#8fd19e;font-weight:700}.app-precos .neg{color:var(--red);font-weight:700}
+.app-cartao-botoes{display:flex;gap:8px;margin-top:12px}.app-cartao-botoes button{flex:1;padding:10px 6px;min-height:0;font-size:13px}
+.modal .dialog{width:100%!important;max-width:none!important;max-height:100dvh!important;height:100dvh;border-radius:0!important;margin:0!important;padding-top:calc(18px + env(safe-area-inset-top))!important;padding-bottom:calc(18px + env(safe-area-inset-bottom))!important}
+.modal{padding:0!important;align-items:stretch!important}
+body:has(.modal.open) .app-barra{display:none}
+}
+.app-folha{position:fixed;inset:0;z-index:60;background:#0009;opacity:0;pointer-events:none;transition:opacity .2s}
+.app-folha.aberta{opacity:1;pointer-events:auto}
+.app-folha-caixa{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:22px 22px 0 0;padding:10px 16px calc(20px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .25s ease;max-height:85vh;overflow:auto}
+.app-folha.aberta .app-folha-caixa{transform:none}
+.app-folha-alca{width:42px;height:5px;border-radius:9px;background:#55555c;margin:0 auto 10px}
+.app-folha h3{margin:4px 0 14px;font-size:17px}
+.app-grade{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.app-grade button{display:flex;flex-direction:column;align-items:center;gap:5px;background:#1d1e22;border:1px solid var(--line);border-radius:14px;padding:12px 4px;color:var(--ink);font-size:11px;font-weight:650;min-height:0}
+.app-grade button span{font-size:20px;color:var(--green)}
+.app-linhas{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.app-linha{display:block;text-align:left;background:#1d1e22;border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--ink);font-weight:650;text-decoration:none;font-size:14px}
+.app-acoes{display:flex;flex-direction:column;gap:8px}
+.app-acoes button{text-align:left;background:#1d1e22;border:1px solid var(--line);border-radius:16px;padding:14px 16px;color:var(--ink);display:flex;flex-direction:column;gap:2px;min-height:0}
+.app-acoes b{font-size:15px}.app-acoes small{color:var(--muted);font-weight:500}
+.app-passos{padding-left:20px;line-height:1.9;color:var(--ink)}.app-ico{display:inline-block;padding:0 6px;border:1px solid var(--line);border-radius:6px}
 </style>
 </head>
 <body>
@@ -1243,6 +1293,123 @@ function calcularCompra(f) {
     ${maximo <= 0 ? '<p class="calc-alerta">Com esses dados não vale a pena comprar.</p>' : ''}`;
   return { maximo, oferta, venda };
 }
+
+/* =====================================================================
+   APP NO CELULAR (PWA)
+   - instalável na tela inicial (manifest.json + sw.js na pasta gestao)
+   - no celular: barra de baixo com Início / Estoque / ＋ / Vendas / Mais
+   - atalhos rápidos e estoque em cartões
+   ===================================================================== */
+(function appCelular() {
+  const ehCel = () => window.matchMedia('(max-width: 760px)').matches;
+  const instalado = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  let pedidoInstalar = null;
+
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedidoInstalar = e; mostrarConvite(); });
+  window.addEventListener('appinstalled', () => { pedidoInstalar = null; const c = $('appConvite'); if (c) c.remove(); toast('App instalado! Procure o ícone KGL Gestão na tela inicial.'); });
+
+  window.instalarApp = async function () {
+    if (pedidoInstalar) { pedidoInstalar.prompt(); await pedidoInstalar.userChoice.catch(() => {}); pedidoInstalar = null; return; }
+    folha('Instalar o app', ios
+      ? `<ol class="app-passos"><li>Abra esta página no <b>Safari</b>.</li><li>Toque em <b>Compartilhar</b> <span class="app-ico">⬆︎</span> (embaixo da tela).</li><li>Escolha <b>Adicionar à Tela de Início</b> e toque em <b>Adicionar</b>.</li></ol>`
+      : `<ol class="app-passos"><li>Abra esta página no <b>Chrome</b>.</li><li>Toque nos <b>três pontinhos ⋮</b> (canto de cima).</li><li>Escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li></ol>`);
+  };
+
+  /* ---- folha que sobe de baixo (menus do app) ---- */
+  function folha(titulo, html) {
+    let f = $('appFolha');
+    if (!f) { f = document.createElement('div'); f.id = 'appFolha'; f.className = 'app-folha'; f.onclick = e => { if (e.target === f) fecharFolha(); }; document.body.appendChild(f); }
+    f.innerHTML = `<div class="app-folha-caixa"><div class="app-folha-alca"></div><h3>${titulo}</h3>${html}</div>`;
+    requestAnimationFrame(() => f.classList.add('aberta'));
+  }
+  window.fecharFolha = () => { const f = $('appFolha'); if (f) f.classList.remove('aberta'); };
+  window.appIr = p => { fecharFolha(); showPage(p); window.scrollTo(0, 0); marcarBarra(p); };
+  window.appAcao = a => {
+    fecharFolha();
+    if (a === 'compra') openForm('purchase');
+    if (a === 'venda') { if (!devices.some(d => d.status === 'in_stock')) return toast('Nenhum aparelho disponível para vender.'); openForm('sale'); }
+    if (a === 'calc' && typeof calculadoraCompra === 'function') calculadoraCompra();
+    if (a === 'despesa') openForm('expense');
+    if (a === 'entrada') openForm('income');
+    if (a === 'acessorio' && typeof accVendaForm === 'function') { showPage('accessories'); marcarBarra('accessories'); }
+  };
+  window.appMais = () => folha('Menu', `<div class="app-grade">${[
+    ['dashboard', '▦', 'Visão geral'], ['devices', '▣', 'Estoque'], ['sales', '↗', 'Vendas'], ['purchases', '＋', 'Compras'],
+    ['cash', '◉', 'Caixa'], ['results', '▤', 'Resultado'], ['intelligence', '✦', 'Inteligência'], ['goals', '◎', 'Metas'],
+    ['suppliers', '♙', 'Fornecedores'], ['accessories', '◈', 'Acessórios'], ['online', '◎', 'Loja online'], ['backup', '⇩', 'Backup']
+  ].map(([p, i, t]) => `<button onclick="appIr('${p}')"><span>${i}</span>${t}</button>`).join('')}</div>
+    <div class="app-linhas"><a href="../" class="app-linha">🌐 Ver o site</a>${instalado() ? '' : '<button class="app-linha" onclick="instalarApp()">📲 Instalar o app no celular</button>'}</div>`);
+  window.appNovo = () => folha('O que você quer registrar?', `<div class="app-acoes">
+    <button onclick="appAcao('compra')"><b>📦 Comprei um aparelho</b><small>iPhone, Android ou eletrônico</small></button>
+    <button onclick="appAcao('venda')"><b>💰 Vendi um aparelho</b><small>desconto e parcelas calculados sozinhos</small></button>
+    <button onclick="appAcao('calc')"><b>🧮 Quanto pagar?</b><small>antes de fechar uma compra</small></button>
+    <button onclick="appAcao('despesa')"><b>🧾 Despesa</b><small>frete, película, anúncio…</small></button>
+    <button onclick="appAcao('entrada')"><b>➕ Entrada no caixa</b><small>aporte ou outro recebimento</small></button></div>`);
+
+  /* ---- barra de baixo ---- */
+  function montarBarra() {
+    if ($('appBarra')) return;
+    const b = document.createElement('nav'); b.id = 'appBarra'; b.className = 'app-barra';
+    b.innerHTML = `<button data-ir="dashboard" onclick="appIr('dashboard')"><span>▦</span>Início</button>
+      <button data-ir="devices" onclick="appIr('devices')"><span>▣</span>Estoque</button>
+      <button class="app-mais-grande" onclick="appNovo()" aria-label="Registrar"><span>＋</span></button>
+      <button data-ir="sales" onclick="appIr('sales')"><span>↗</span>Vendas</button>
+      <button onclick="appMais()"><span>☰</span>Mais</button>`;
+    document.body.appendChild(b);
+  }
+  function marcarBarra(p) { document.querySelectorAll('#appBarra [data-ir]').forEach(x => x.classList.toggle('ativo', x.dataset.ir === p)); }
+  document.addEventListener('click', e => { const t = e.target.closest?.('[data-page]'); if (t) marcarBarra(t.dataset.page); });
+
+  /* ---- atalhos no topo da Visão geral (só celular) ---- */
+  function montarAtalhos() {
+    const sec = $('dashboard'); if (!sec || $('appAtalhos')) return;
+    const d = document.createElement('div'); d.id = 'appAtalhos'; d.className = 'app-atalhos';
+    d.innerHTML = `<button onclick="appAcao('compra')"><span>📦</span>Comprei</button><button onclick="appAcao('venda')"><span>💰</span>Vendi</button><button onclick="appAcao('calc')"><span>🧮</span>Quanto pagar?</button>`;
+    sec.prepend(d);
+  }
+  function mostrarConvite() {
+    if (instalado() || !ehCel() || $('appConvite') || localStorage.getItem('kgl_app_convite') === 'nao') return;
+    const sec = $('dashboard'); if (!sec) return;
+    const c = document.createElement('div'); c.id = 'appConvite'; c.className = 'app-convite';
+    c.innerHTML = `<img src="icone-192.png" alt=""><div><b>Instale o app KGL Gestão</b><small>Abre direto da tela inicial, em tela cheia.</small></div><button onclick="instalarApp()">Instalar</button><button class="app-x" aria-label="Agora não" onclick="localStorage.setItem('kgl_app_convite','nao');this.parentNode.remove()">✕</button>`;
+    sec.prepend(c);
+  }
+
+  /* ---- estoque em cartões no celular ---- */
+  const renderOriginal = window.renderDevices;
+  if (typeof renderOriginal === 'function') {
+    window.renderDevices = renderDevices = function () {
+      renderOriginal.apply(this, arguments);
+      const tw = $('deviceRows')?.closest('.tablewrap'); if (!tw) return;
+      let box = $('deviceCards'); if (!box) { box = document.createElement('div'); box.id = 'deviceCards'; box.className = 'app-cartoes'; tw.after(box); }
+      const q = ($('deviceSearch')?.value || '').toLowerCase(), f = $('deviceFilter')?.value || 'all', cf = $('deviceCat')?.value || 'all';
+      const arr = devices.filter(d => (d.status === 'in_stock' || d.status === 'reserved') && [d.brand, d.model, d.storage, d.color, d.imei, d.serial_number, d.tipo_eletronico].join(' ').toLowerCase().includes(q) && (f === 'all' || d.status === f) && (cf === 'all' || catDe(d) === cf));
+      box.innerHTML = arr.map(d => {
+        const foto = typeof devicePhotoUrls !== 'undefined' && devicePhotoUrls[d.id];
+        const lucro = Number(d.sale_price || 0) - Number(d.cost_price || 0);
+        return `<div class="app-cartao"><div class="app-cartao-topo" onclick="openDeviceEdit('${d.id}')">${foto ? `<img src="${foto}" alt="">` : '<span class="app-sem-foto">📱</span>'}
+          <div><b>${esc(nomeAparelho(d))}</b><small>${esc([catDe(d) === 'eletronico' ? d.tipo_eletronico : '', d.storage, d.color, d.battery_health != null ? d.battery_health + '% bateria' : ''].filter(Boolean).join(' • '))}</small>
+          <div class="app-precos"><span>Custo <b>${money(d.cost_price)}</b></span><span>Anúncio <b>${Number(d.sale_price) ? money(d.sale_price) : '—'}</b></span>${Number(d.sale_price) ? `<span class="${lucro >= 0 ? 'pos' : 'neg'}">${lucro >= 0 ? '+' : ''}${money(lucro)}</span>` : ''}</div></div></div>
+          <div class="app-cartao-botoes">${d.status === 'in_stock' ? `<button onclick="sellDevice('${d.id}')">💰 Vender</button>` : '<span class="pill amber">Reservado</span>'}<button class="secondary" onclick="openDeviceEdit('${d.id}')">✎ Editar</button><button class="secondary" onclick="viewDevice('${d.id}')">Ver</button></div></div>`;
+      }).join('') || '<p class="empty">Nenhum aparelho encontrado.</p>';
+    };
+  }
+
+  function iniciar() {
+    montarBarra(); montarAtalhos(); mostrarConvite(); marcarBarra('dashboard');
+    if (instalado()) document.documentElement.classList.add('app-instalado');
+    const acao = new URLSearchParams(location.search).get('acao');
+    if (acao) {
+      const t = setInterval(() => { if (typeof storeId !== 'undefined' && storeId && devices) { clearInterval(t); appAcao(acao === 'venda' ? 'venda' : 'compra'); } }, 400);
+      setTimeout(() => clearInterval(t), 15000);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
+})();
 
 </script>
 </body>

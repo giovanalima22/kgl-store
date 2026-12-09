@@ -36,6 +36,7 @@ Sou engenheira de dados, e desenvolvimento web foi o curso técnico que fiz na E
 | 🌐 **SEO**: Schema.org (Store/Product), sitemap, Open Graph, canonical | |
 
 ### Sistema (KGL Gestão)
+- **App no celular (PWA)**: instalável na tela inicial, barra inferior com botão ＋ (comprei / vendi / quanto pagar), estoque em cartões e atalhos de Compra e Venda no ícone
 - Painel com **faturamento, lucro, margem, ticket médio, tempo médio em estoque** e desempenho por canal
 - Estoque de **iPhones, Android e eletrônicos** (abas no cadastro, filtro por categoria) com fotos de **estado** (internas) × fotos de **anúncio** (públicas)
 - Venda com **desconto calculado sozinho** (preço anunciado − valor vendido)
