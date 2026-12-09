@@ -885,7 +885,7 @@ function restanteCrediario(saleId) { return parcelas.filter(p => p.sale_id === s
 
 async function loadParcelas() {
   if (!storeId) return;
-  const { data, error } = await sb.from('sale_installments').select('*').eq('store_id', storeId).order('vencimento');
+  const { data, error } = await sb.from('kgl_parcelas').select('*').eq('store_id', storeId).order('vencimento');
   if (error) { console.warn('KGL parcelas:', error.message); return; }
   parcelas = data || [];
   renderParcelasCaixa();
@@ -961,16 +961,16 @@ async function salvarCrediario(sale, d) {
   if (tv > 0) linhas.push({ numero: 0, tipo: 'troca', valor: tv, vencimento: d.sale_date, pago: true, pago_em: d.sale_date, descricao: 'Troca: ' + trocaNome(d) });
   if (ent > 0) linhas.push({ numero: 0, tipo: 'entrada', valor: ent, vencimento: d.sale_date, pago: true, pago_em: d.sale_date });
   for (let i = 1; i <= n; i++) linhas.push({ numero: i, tipo: 'parcela', valor: v, vencimento: addMes(d.cred_venc || addMes(d.sale_date, 1), i - 1), pago: false });
-  const { data, error } = await sb.from('sale_installments').insert(linhas.map(l => ({ ...l, store_id: storeId, sale_id: sale.id, created_by: user.id }))).select();
-  if (error) throw new Error('Venda registrada, mas não foi possível salvar as parcelas: ' + error.message + ' (rode o 4-supabase-crediario.sql)');
+  const { data, error } = await sb.from('kgl_parcelas').insert(linhas.map(l => ({ ...l, store_id: storeId, sale_id: sale.id, created_by: user.id }))).select();
+  if (error) throw new Error('Venda registrada, mas não foi possível salvar as parcelas: ' + error.message + ' (rode o 4-supabase-crediario.sql no Supabase)');
   const troca = (data || []).find(p => p.tipo === 'troca');
   if (troca) {
-    const { error: te } = await sb.from('cash_movements').insert({ store_id: storeId, description: `Troca recebida (${trocaNome(d)}) na venda: ${dev?.model || 'aparelho'}${d.customer ? ' – ' + d.customer : ''}`, movement_type: 'in', category: 'Venda parcelada', amount: tv, movement_date: d.sale_date, installment_id: troca.id, created_by: user.id });
+    const { error: te } = await sb.from('cash_movements').insert({ store_id: storeId, description: `Troca recebida (${trocaNome(d)}) na venda: ${dev?.model || 'aparelho'}${d.customer ? ' – ' + d.customer : ''}`, movement_type: 'in', category: 'Venda parcelada', amount: tv, movement_date: d.sale_date, parcela_id: troca.id, created_by: user.id });
     if (te) throw te;
   }
   const entrada = (data || []).find(p => p.tipo === 'entrada');
   if (entrada) {
-    const { error: ce } = await sb.from('cash_movements').insert({ store_id: storeId, description: `Entrada venda parcelada: ${dev?.model || 'aparelho'}${d.customer ? ' – ' + d.customer : ''}`, movement_type: 'in', category: 'Venda parcelada', amount: ent, movement_date: d.sale_date, installment_id: entrada.id, created_by: user.id });
+    const { error: ce } = await sb.from('cash_movements').insert({ store_id: storeId, description: `Entrada venda parcelada: ${dev?.model || 'aparelho'}${d.customer ? ' – ' + d.customer : ''}`, movement_type: 'in', category: 'Venda parcelada', amount: ent, movement_date: d.sale_date, parcela_id: entrada.id, created_by: user.id });
     if (ce) throw ce;
   }
 }
@@ -1017,10 +1017,10 @@ async function parcelaReceber(id) {
   const [dd, mm, aa] = quando.split('/'); const data = aa && mm && dd ? `${aa}-${mm.padStart(2, '0')}-${dd.padStart(2, '0')}` : xHoje();
   const s = sales.find(x => x.id === p.sale_id) || {}, dev = devices.find(x => x.sale_id === p.sale_id);
   const n = parcelas.filter(x => x.sale_id === p.sale_id && (x.tipo || 'parcela') === 'parcela').length;
-  const { error } = await sb.from('sale_installments').update({ pago: true, pago_em: data }).eq('id', id).eq('store_id', storeId);
+  const { error } = await sb.from('kgl_parcelas').update({ pago: true, pago_em: data }).eq('id', id).eq('store_id', storeId);
   if (error) return toast('Erro: ' + error.message);
-  const { error: ce } = await sb.from('cash_movements').insert({ store_id: storeId, description: `Parcela ${p.numero}/${n}: ${dev?.model || 'aparelho'}${s.customer ? ' – ' + s.customer : ''}`, movement_type: 'in', category: 'Venda parcelada', amount: Number(p.valor), movement_date: data, installment_id: id, created_by: user.id });
-  if (ce) { await sb.from('sale_installments').update({ pago: false, pago_em: null }).eq('id', id); return toast('Erro no caixa: ' + ce.message); }
+  const { error: ce } = await sb.from('cash_movements').insert({ store_id: storeId, description: `Parcela ${p.numero}/${n}: ${dev?.model || 'aparelho'}${s.customer ? ' – ' + s.customer : ''}`, movement_type: 'in', category: 'Venda parcelada', amount: Number(p.valor), movement_date: data, parcela_id: id, created_by: user.id });
+  if (ce) { await sb.from('kgl_parcelas').update({ pago: false, pago_em: null }).eq('id', id); return toast('Erro no caixa: ' + ce.message); }
   p.pago = true; p.pago_em = data;
   if (!parcelas.some(x => x.sale_id === p.sale_id && !x.pago)) {
     await sb.from('sales').update({ payment_status: 'paid' }).eq('id', p.sale_id).eq('store_id', storeId);
@@ -1030,8 +1030,8 @@ async function parcelaReceber(id) {
 }
 async function parcelaDesfazer(id) {
   const p = parcelas.find(x => x.id === id); if (!p || !confirm('Desfazer o recebimento desta parcela? O lançamento no caixa também será removido.')) return;
-  await sb.from('cash_movements').delete().eq('store_id', storeId).eq('installment_id', id);
-  const { error } = await sb.from('sale_installments').update({ pago: false, pago_em: null }).eq('id', id).eq('store_id', storeId);
+  await sb.from('cash_movements').delete().eq('store_id', storeId).eq('parcela_id', id);
+  const { error } = await sb.from('kgl_parcelas').update({ pago: false, pago_em: null }).eq('id', id).eq('store_id', storeId);
   if (error) return toast('Erro: ' + error.message);
   await sb.from('sales').update({ payment_status: 'pending' }).eq('id', p.sale_id).eq('store_id', storeId);
   await loadAll(); abrirParcelas(p.sale_id);
