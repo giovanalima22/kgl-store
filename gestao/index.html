@@ -34,6 +34,7 @@ button:focus-visible{outline:2px solid #d6b77e;outline-offset:3px}
 .tag-site,.tag-admin{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 7px;border-radius:999px;margin-left:6px;vertical-align:middle}.tag-site{background:#c9a45c;color:#17181b}.tag-admin{background:#3a3b41;color:#cfc9bd}
 .ad-photo-field{border-color:#c9a45c!important;background:#2f2a20!important}
 .periodo-online{width:auto!important;min-width:170px}.graf-caixa{margin-top:10px;background:#1c1d21;border:1px solid #34353b;border-radius:12px;padding:14px 14px 4px}.graf-visitas{width:100%;height:auto;display:block}.graf-linha{stroke:#34353b;stroke-dasharray:3 4}.graf-eixo{fill:#8d8a84;font-size:11px}.graf-visita{fill:#4a4b52}.graf-pessoa{fill:#c9a45c}.graf-clique{fill:#25d366}.graf-legenda{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:14px;font-size:12px;color:#cfc9bd}.graf-legenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}.lg-pessoa{background:#c9a45c}.lg-visita{background:#4a4b52}.lg-clique{background:#25d366;border-radius:50%!important}
+.label-acao{display:flex!important;flex-direction:row!important;justify-content:space-between;align-items:center;gap:10px}.btn-gerar{width:auto!important;margin:0!important;padding:6px 12px!important;font-size:12px!important;background:#c9a45c!important;color:#17181b!important;border-radius:999px!important}.calc-res{background:#1c1d21;border:1px solid #c9a45c;border-radius:14px;padding:16px;margin-top:6px}.calc-res .grande{font-size:28px;font-weight:900;color:#e7cf9a}.calc-linhas{display:grid;grid-template-columns:1fr auto;gap:4px 14px;font-size:13px;margin-top:10px;color:#cfc9bd}.calc-linhas b{color:#fff;text-align:right}.calc-alerta{color:#ffb38a;font-weight:700}
 .troca-box{border:1px solid #45464c;border-radius:12px;padding:14px;background:#1f2024}.troca-box>label{color:#e9e4da}.troca-box select{margin-top:6px}.crediario-box{border:1px solid #c9a45c;border-radius:12px;padding:14px;background:#2a2519}.crediario-box>label{color:#e7cf9a}.crediario-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.crediario-resumo{margin-top:10px;color:#e9e4da;font-size:13px}.crediario-aviso{color:#ffb38a}.cards-mini{grid-template-columns:1fr 1fr!important;margin:10px 0}@media(max-width:520px){.crediario-grid{grid-template-columns:1fr}}
 .photo-kind{display:flex;flex-direction:column;align-items:stretch;gap:5px;width:104px}.photo-group{width:100%;display:grid;gap:6px;margin-bottom:12px}.photo-group b{font-size:12px;color:#e9e4da}.photo-group small{color:#9a958c;font-size:11px}.photo-row{display:flex;flex-wrap:wrap;gap:10px}.photo-thumb{position:relative;width:104px;height:130px;border-radius:10px;overflow:hidden;background:#2a2b30}.photo-thumb img{width:100%!important;height:100%!important;object-fit:cover;margin:0!important;border-radius:0!important}.photo-num{position:absolute;top:5px;left:5px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:1px 7px}.photo-capa{position:absolute;bottom:5px;left:5px;background:#c9a45c;color:#17181b;font-size:10px;font-weight:800;border-radius:999px;padding:2px 7px;text-transform:uppercase}.photo-ord{display:flex;gap:4px}.photo-ord button{flex:1;width:auto!important;margin:0!important;padding:5px 0!important;font-size:11px;background:#34353b!important;color:#eee9df!important}.photo-ord button:disabled{opacity:.35}.photo-kind .tag-site,.photo-kind .tag-admin{margin-left:0}.photo-move{width:auto!important;padding:5px 8px!important;font-size:11px;margin:0!important;background:#34353b!important;color:#eee9df!important;text-align:center!important}
 .navcards{grid-template-columns:repeat(4,minmax(0,1fr))}.nav-badge{font-style:normal;background:#c9a45c;color:#17181b;border-radius:999px;padding:1px 7px;font-size:11px;margin-left:4px}.nav-badge[hidden]{display:none}
@@ -186,9 +187,9 @@ button:focus-visible{outline:2px solid #d6b77e;outline-offset:3px}
    </div>
    <div class="panel"><div class="panelhead"><h2>Últimas movimentações</h2><button class="secondary" onclick="showPage('cash')">Ver caixa</button></div><div class="tablewrap"><table><thead><tr><th>Data</th><th>Movimentação</th><th>Valor</th><th>Status</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
   </section>
-  <section id="devices" class="page"><div class="panel"><div class="panelhead"><div><h2>Estoque de iPhones</h2><div class="notice">Cada aparelho é controlado individualmente pelo IMEI.</div></div><button onclick="openForm('purchase')">＋ Registrar compra</button></div><div class="filters"><input id="deviceSearch" placeholder="Buscar modelo, IMEI, cor..." oninput="renderDevices()"><select id="deviceFilter" onchange="renderDevices()"><option value="all">Todos</option><option value="in_stock">Disponíveis</option><option value="reserved">Reservados</option></select></div><div class="tablewrap"><table><thead><tr><th>Nº</th><th>Foto</th><th>Aparelho</th><th>IMEI</th><th>Bateria</th><th>Custo</th><th>Preço desejado</th><th>Status</th><th></th></tr></thead><tbody id="deviceRows"></tbody></table></div></div></section>
+  <section id="devices" class="page"><div class="panel"><div class="panelhead"><div><h2>Estoque de iPhones</h2><div class="notice">Cada aparelho é controlado individualmente pelo IMEI.</div></div><button class="secondary" onclick="calculadoraCompra()">🧮 Quanto pagar?</button> <button onclick="openForm('purchase')">＋ Registrar compra</button></div><div class="filters"><input id="deviceSearch" placeholder="Buscar modelo, IMEI, cor..." oninput="renderDevices()"><select id="deviceFilter" onchange="renderDevices()"><option value="all">Todos</option><option value="in_stock">Disponíveis</option><option value="reserved">Reservados</option></select></div><div class="tablewrap"><table><thead><tr><th>Nº</th><th>Foto</th><th>Aparelho</th><th>IMEI</th><th>Bateria</th><th>Custo</th><th>Preço desejado</th><th>Status</th><th></th></tr></thead><tbody id="deviceRows"></tbody></table></div></div></section>
   <section id="sales" class="page"><div class="panel"><div class="panelhead"><div><h2>Vendas</h2><div class="notice">Faturamento, custo e lucro por aparelho.</div></div><button onclick="openForm('sale')">＋ Registrar venda</button></div><div class="sales-filters"><div class="field"><label>Buscar aparelho / cliente</label><input id="salesSearch" placeholder="Modelo, IMEI ou cliente" oninput="renderSales()"></div><div class="field"><label>Canal</label><select id="salesChannelFilter" onchange="renderSales()"><option value="">Todos</option><option>OLX</option><option>Site</option><option>WhatsApp</option><option>Instagram</option><option>Facebook Marketplace</option><option>Indicação</option><option>Outro</option></select></div><div class="field"><label>Pagamento</label><select id="salesPaymentFilter" onchange="renderSales()"><option value="">Todos</option><option value="Pix">Pix</option><option value="Dinheiro">Dinheiro</option><option value="Cartão de débito">Cartão de débito</option><option value="Cartão de crédito">Cartão de crédito</option><option value="Transferência">Transferência</option><option value="Outro">Outro</option></select></div><div class="field"><label>Recebimento</label><select id="salesStatusFilter" onchange="renderSales()"><option value="">Todos</option><option value="paid">Recebido</option><option value="pending">Pendente</option></select></div><div class="field"><label>De</label><input id="salesFrom" type="date" onchange="renderSales()"></div><div class="field"><label>Até</label><input id="salesTo" type="date" onchange="renderSales()"></div><div class="field"><label>Vendedor</label><select id="salesSellerFilter" onchange="renderSales()"><option value="">Todos</option></select></div><button class="secondary" onclick="clearSalesFilters()">Limpar filtros</button><button class="secondary" onclick="exportSalesCsv()">Exportar CSV</button></div><div class="tablewrap"><table><thead><tr><th>Data</th><th>Aparelho</th><th>Cliente</th><th>Canal</th><th>Venda</th><th>Líquido</th><th>Custo</th><th>Lucro líquido</th><th>Recebimento</th><th>Ações</th></tr></thead><tbody id="salesRows"></tbody></table></div></div></section>
-  <section id="purchases" class="page"><div class="panel"><div class="panelhead"><div><h2>Compras</h2><div class="notice">Histórico de aparelhos adquiridos.</div></div><button onclick="openForm('purchase')">＋ Registrar compra</button></div><div class="tablewrap"><table><thead><tr><th>Data</th><th>Aparelho</th><th>Fornecedor</th><th>Custo</th><th>Pagamento</th></tr></thead><tbody id="purchaseRows"></tbody></table></div></div></section>
+  <section id="purchases" class="page"><div class="panel"><div class="panelhead"><div><h2>Compras</h2><div class="notice">Histórico de aparelhos adquiridos.</div></div><button class="secondary" onclick="calculadoraCompra()">🧮 Quanto pagar?</button> <button onclick="openForm('purchase')">＋ Registrar compra</button></div><div class="tablewrap"><table><thead><tr><th>Data</th><th>Aparelho</th><th>Fornecedor</th><th>Custo</th><th>Pagamento</th></tr></thead><tbody id="purchaseRows"></tbody></table></div></div></section>
   <section id="cash" class="page"><div class="cards"><div class="metric"><label>Entradas recebidas</label><strong id="cIn">R$ 0,00</strong><small>Vendas recebidas + capital + outras entradas</small></div><div class="metric"><label>Saídas pagas</label><strong id="cOut">R$ 0,00</strong><small>Compras de aparelhos + despesas pagas</small></div><div class="metric"><label>Dinheiro disponível</label><strong id="cBalance">R$ 0,00</strong><small>Saldo após entradas e saídas registradas</small></div><div class="metric"><label>A receber</label><strong id="cPending">R$ 0,00</strong><small>Vendas pendentes</small></div></div><div class="panel"><div class="panelhead"><div><h2>Movimentações do caixa</h2><div class="notice">Registre o capital que vocês colocaram para iniciar a loja. Isso evita que o saldo fique negativo por falta do aporte inicial.</div></div><div><button class="secondary" onclick="openInitialCapitalForm()">＋ Capital inicial</button> <button class="secondary" onclick="openForm('income')">＋ Entrada</button> <button onclick="openForm('expense')">− Despesa</button></div></div><div class="tablewrap"><table><thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Valor</th><th>Tipo</th></tr></thead><tbody id="cashRows"></tbody></table></div></div>
    <div class="panel"><div class="panelhead"><h2>Simulador de taxas de cartão</h2><span class="pill">Simulação</span></div><div class="formgrid"><div class="field"><label>Quanto você quer receber líquido? (R$)</label><input id="feeDesiredNet" type="number" min="0.01" step=".01" value="3750" oninput="calcCardFee()"></div><div class="field"><label>Tipo</label><select id="feeType" onchange="calcCardFee()"><option>Débito</option><option selected>Crédito</option></select></div><div class="field"><label>Parcelas</label><select id="feeInstallments" onchange="calcCardFee()"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>10</option><option>12</option></select></div><div class="field"><label>Taxa total do plano (%)</label><input id="feePercent" type="number" min="0" step=".01" value="4" oninput="calcCardFee()"></div></div><div class="cards"><div class="metric"><label>Taxa em R$</label><strong id="feeValue">R$ 0,00</strong></div><div class="metric"><label>Valor que cobrar do cliente</label><strong id="feeGrossOut">R$ 0,00</strong></div><div class="metric"><label>Parcela do cliente</label><strong id="feeEach">R$ 0,00</strong></div><div class="metric"><label>Você recebe líquido</label><strong id="feeNet">R$ 0,00</strong></div></div><p class="notice">Informe a taxa efetiva total do plano conforme o contrato da adquirente. O simulador calcula o valor bruto necessário para que, após o desconto da taxa, você receba o líquido desejado. Confirme também o prazo de recebimento com a operadora.</p></div>
   </section>
@@ -294,8 +295,8 @@ function renderRecent(){const rows=[...sales.map(s=>({date:s.sale_date,desc:'Ven
 function renderChart(){let now=new Date(),a=[];for(let i=5;i>=0;i--){let d=new Date(now.getFullYear(),now.getMonth()-i,1),k=d.toISOString().slice(0,7),ss=sales.filter(s=>s.sale_date.startsWith(k)),rev=ss.reduce((x,s)=>x+Number(s.total_amount),0);let ids=ss.map(s=>s.id),cost=devices.filter(x=>ids.includes(x.sale_id)).reduce((x,d)=>x+Number(d.cost_price),0);a.push({l:d.toLocaleDateString('pt-BR',{month:'short'}),r:rev,p:rev-cost})}let max=Math.max(1,...a.map(x=>x.r));$('chart').innerHTML=a.map(x=>`<div class="barcol"><div style="height:100%;display:flex;align-items:end;gap:3px"><div class="bar rev" style="height:${x.r/max*100}%" title="${money(x.r)}"></div><div class="bar" style="height:${Math.max(0,x.p)/max*100}%" title="${money(x.p)}"></div></div><span>${x.l}</span></div>`).join('')}
 function field(n,l,t='text',req=true,extra=''){return `<div class="field"><label>${l}</label><input name="${n}" type="${t}" ${req?'required':''} ${extra}></div>`}
 const CHECK_ITEMS=['Face ID / Touch ID','Câmeras','Tela e touch','Som e microfones','Botões','Wi-Fi e Bluetooth','Carregamento','Sinal / chip','Sem bloqueio iCloud','IMEI regular (Anatel)'];
-function siteFields(d={}){const pub=d.site_publicar!==false;const ck=Array.isArray(d.site_checklist)?d.site_checklist:[];const cons=['Excelente','Muito bom','Bom','Com marcas de uso'];return `<div class="field full site-box"><label>🌐 Site KGL Store</label><small class="site-hint">Estes campos aparecem no anúncio do site. Custo, IMEI e fornecedor nunca aparecem.</small></div><div class="field"><label>Mostrar no site?</label><select name="site_publicar"><option value="true" ${pub?'selected':''}>Sim, publicar enquanto estiver disponível</option><option value="false" ${pub?'':'selected'}>Não publicar</option></select></div><div class="field"><label>Conservação (site)</label><select name="site_conservacao"><option value="">— não informar —</option>${cons.map(c=>`<option ${d.site_conservacao===c?'selected':''}>${c}</option>`).join('')}</select></div><div class="field full"><label>Acompanha (separe por vírgula)</label><input name="site_acessorios" placeholder="Ex.: Caixa original, Cabo original, Nota fiscal" value="${esc(d.site_acessorios||'')}"></div><div class="field full"><label>Descrição do anúncio</label><textarea name="site_descricao" rows="3" placeholder="Ex.: Sem arranhões na tela e na traseira. Face ID e câmeras 100%.">${esc(d.site_descricao||'')}</textarea></div><div class="field"><label>Destaque na página inicial</label><select name="site_destaque"><option value="">Sem destaque</option>${['Oferta','Novidade'].map(x=>`<option ${d.site_destaque===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="field full"><label>Laudo KGL: o que foi testado e está OK <small class="site-hint">(aparece no anúncio)</small></label><div class="checkgrid">${CHECK_ITEMS.map(x=>`<label class="checkitem"><input type="checkbox" name="site_check" value="${esc(x)}" ${ck.includes(x)?'checked':''}> ${esc(x)}</label>`).join('')}</div></div>`}
-function siteData(d){return {site_destaque:d.site_destaque||null,site_checklist:[...document.querySelectorAll('#formFields [name=site_check]:checked')].map(x=>x.value),site_publicar:d.site_publicar!=='false',site_conservacao:d.site_conservacao||null,site_acessorios:(d.site_acessorios||'').trim()||null,site_descricao:(d.site_descricao||'').trim()||null}}
+function siteFields(d={}){const pub=d.site_publicar!==false;const ck=Array.isArray(d.site_checklist)?d.site_checklist:[];const cons=['Excelente','Muito bom','Bom','Com marcas de uso'];return `<div class="field full site-box"><label>🌐 Site KGL Store</label><small class="site-hint">Estes campos aparecem no anúncio do site. Custo, IMEI e fornecedor nunca aparecem.</small></div><div class="field"><label>Mostrar no site?</label><select name="site_publicar"><option value="true" ${pub?'selected':''}>Sim, publicar enquanto estiver disponível</option><option value="false" ${pub?'':'selected'}>Não publicar</option></select></div><div class="field"><label>Conservação (site)</label><select name="site_conservacao"><option value="">— não informar —</option>${cons.map(c=>`<option ${d.site_conservacao===c?'selected':''}>${c}</option>`).join('')}</select></div><div class="field full"><label>Acompanha (separe por vírgula)</label><input name="site_acessorios" placeholder="Ex.: Caixa original, Cabo original, Nota fiscal" value="${esc(d.site_acessorios||'')}"></div><div class="field"><label>Peças trocadas?</label><select name="site_pecas_status">${['','Nenhuma troca (tudo original de fábrica)','Sim, em assistência autorizada Apple (peças originais)','Sim, em assistência independente'].map(x=>`<option value="${x}" ${(d.site_pecas_status||'')===x?'selected':''}>${x||'— não informar —'}</option>`).join('')}</select></div><div class="field"><label>Quais peças?</label><input name="site_pecas_quais" placeholder="Ex.: Bateria" value="${esc(d.site_pecas_quais||'')}"></div><div class="field full"><label>Procedência</label><input name="site_procedencia" list="procedenciaLista" placeholder="Ex.: Comprado na loja com nota fiscal" value="${esc(d.site_procedencia||'')}"><datalist id="procedenciaLista"><option>Comprado na Apple, com nota fiscal</option><option>Comprado em loja, com nota fiscal</option><option>Único dono, sem nota fiscal</option><option>Recebido na troca, conferido pela KGL</option><option>Aparelho nacional (Anatel)</option></datalist></div><div class="field full"><label class="label-acao">Descrição do anúncio <button type="button" class="btn-gerar" onclick="gerarDescricao()">✨ Gerar descrição</button></label><textarea name="site_descricao" rows="3" placeholder="Ex.: Sem arranhões na tela e na traseira. Face ID e câmeras 100%.">${esc(d.site_descricao||'')}</textarea></div><div class="field"><label>Destaque na página inicial</label><select name="site_destaque"><option value="">Sem destaque</option>${['Oferta','Novidade'].map(x=>`<option ${d.site_destaque===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="field full"><label>Laudo KGL: o que foi testado e está OK <small class="site-hint">(aparece no anúncio)</small></label><div class="checkgrid">${CHECK_ITEMS.map(x=>`<label class="checkitem"><input type="checkbox" name="site_check" value="${esc(x)}" ${ck.includes(x)?'checked':''}> ${esc(x)}</label>`).join('')}</div></div>`}
+function siteData(d){return {site_pecas_status:d.site_pecas_status||null,site_pecas_quais:(d.site_pecas_quais||'').trim()||null,site_procedencia:(d.site_procedencia||'').trim()||null,site_destaque:d.site_destaque||null,site_checklist:[...document.querySelectorAll('#formFields [name=site_check]:checked')].map(x=>x.value),site_publicar:d.site_publicar!=='false',site_conservacao:d.site_conservacao||null,site_acessorios:(d.site_acessorios||'').trim()||null,site_descricao:(d.site_descricao||'').trim()||null}}
 function select(n,l,opts){return `<div class="field"><label>${l}</label><select name="${n}" required>${opts}</select></div>`}
 const MODEL_OPTIONS=['iPhone 11','iPhone 11 Pro','iPhone 11 Pro Max','iPhone 12 mini','iPhone 12','iPhone 12 Pro','iPhone 12 Pro Max','iPhone 13 mini','iPhone 13','iPhone 13 Pro','iPhone 13 Pro Max','iPhone 14','iPhone 14 Plus','iPhone 14 Pro','iPhone 14 Pro Max','iPhone 15','iPhone 15 Plus','iPhone 15 Pro','iPhone 15 Pro Max','iPhone 16e','iPhone 16','iPhone 16 Plus','iPhone 16 Pro','iPhone 16 Pro Max','iPhone 17','iPhone 17 Air','iPhone 17 Pro','iPhone 17 Pro Max','iPhone SE (2022)','Outro'];
 const STORAGE_OPTIONS=['64 GB','128 GB','256 GB','512 GB','1 TB','2 TB','Outro'];
@@ -1052,6 +1053,128 @@ function renderParcelasCaixa() {
    ${abertas.slice(0, 12).map(p => { const s = sales.find(x => x.id === p.sale_id) || {}, dev = devices.find(x => x.sale_id === p.sale_id); const at = p.vencimento < hojeISO;
      return `<tr><td>${xDataBR(p.vencimento)}</td><td>${esc(s.customer || '—')}</td><td>${esc(dev?.model || '—')}</td><td>${p.numero === 0 ? 'Entrada' : p.numero + '/' + (contagem[p.sale_id] || '?')}</td><td><b>${money(p.valor)}</b></td><td>${at ? '<span class="pill red">Atrasada</span>' : '<span class="pill amber">A receber</span>'}</td><td class="acc-acoes"><button onclick="parcelaReceber('${p.id}')">Recebi</button><button class="secondary" onclick="abrirParcelas('${p.sale_id}')">Ver todas</button></td></tr>`; }).join('')}
    </tbody></table></div>`;
+}
+
+/* =====================================================================
+   GERAR DESCRIÇÃO DO ANÚNCIO (a partir do que foi preenchido)
+   ===================================================================== */
+function gerarDescricao() {
+  const f = $('dataForm'); if (!f) return;
+  const v = n => (f[n] && f[n].value || '').trim();
+  const modelo = v('model') === 'Outro' ? v('model_custom') : v('model');
+  const gb = v('storage') === 'Outro' ? v('storage_custom') : v('storage');
+  const cor = v('color') === 'Outro' ? v('color_custom') : v('color');
+  const bat = v('battery_health'), cons = v('site_conservacao'), pecas = v('site_pecas_status'), quais = v('site_pecas_quais');
+  const proc = v('site_procedencia'), acomp = v('site_acessorios').replace(/^acompanha\s*/i, '');
+  const nota = f.has_invoice && (f.has_invoice.value === 'true' || f.has_invoice.value === 'sim');
+  const checks = [...f.querySelectorAll('[name=site_check]:checked')].map(x => x.value);
+  const frases = [];
+  let abre = [modelo || 'iPhone', gb ? 'de ' + gb : '', cor && cor !== 'Não informado' ? 'na cor ' + cor : ''].filter(Boolean).join(' ');
+  frases.push(abre + (cons ? `, em estado ${cons.toLowerCase()}.` : ', seminovo e conferido pela KGL Store.'));
+  if (bat) {
+    let b = `Saúde da bateria em ${bat}%`;
+    if (/bateria/i.test(quais) && /autorizada/i.test(pecas)) b += ' (bateria trocada na assistência autorizada Apple, peça original)';
+    frases.push(b + '.');
+  }
+  if (/nenhuma/i.test(pecas)) frases.push('Nenhuma peça trocada: tudo original de fábrica.');
+  else if (/autorizada/i.test(pecas) && !(/bateria/i.test(quais) && bat)) frases.push(`${quais || 'Peças'} trocada(s) em assistência autorizada Apple, com peças originais.`);
+  else if (/independente/i.test(pecas)) frases.push(`${quais || 'Peças'} trocada(s) em assistência independente.`);
+  const NOMES = { 'Face ID / Touch ID': 'Face ID', 'Câmeras': 'câmeras', 'Tela e touch': 'tela/touch', 'Som e microfones': 'som/microfones', 'Botões': 'botões', 'Wi-Fi e Bluetooth': 'Wi-Fi/Bluetooth', 'Carregamento': 'carregamento', 'Sinal / chip': 'sinal do chip' };
+  const lista = checks.filter(c => NOMES[c]).map(c => NOMES[c]);
+  if (lista.length) { const ult = lista.pop(); frases.push(`Testado e funcionando: ${lista.length ? lista.join(', ') + ' e ' + ult : ult}.`); }
+  const extras = [];
+  if (checks.includes('Sem bloqueio iCloud')) extras.push('livre de bloqueio no iCloud');
+  if (checks.includes('IMEI regular (Anatel)')) extras.push('com IMEI regular na Anatel');
+  if (extras.length) frases.push(extras.join(' e ').replace(/^./, m => m.toUpperCase()) + '.');
+  if (acomp) frases.push('Acompanha ' + acomp.replace(/\.$/, '') + '.');
+  if (proc) frases.push('Procedência: ' + proc.replace(/\.$/, '') + '.');
+  else if (nota) frases.push('Acompanha nota fiscal.');
+  frases.push('Fotos reais desta unidade. Tire suas dúvidas pelo WhatsApp!');
+  const alvo = f.site_descricao;
+  if (alvo.value.trim() && !confirm('Substituir a descrição atual pela gerada?')) return;
+  alvo.value = frases.join(' ');
+  alvo.focus();
+}
+
+/* =====================================================================
+   CALCULADORA: QUANTO PAGAR NUM APARELHO
+   Parte do preço que vocês costumam vender, desconta o que o aparelho
+   tem de "problema", os custos para deixar pronto e a margem desejada.
+   ===================================================================== */
+const CALC_PADRAO = { margem: 20, custos: 60, bateria: 350, tela: 600 };
+function calcConfig() { try { return { ...CALC_PADRAO, ...JSON.parse(localStorage.getItem('kgl_calc') || '{}') }; } catch (e) { return { ...CALC_PADRAO }; } }
+function referenciaVenda(modelo, gb) {
+  const vendidos = devices.filter(d => d.model === modelo && (!gb || d.storage === gb) && d.status === 'sold' && d.sale_id);
+  const valores = vendidos.map(d => Number((sales.find(s => s.id === d.sale_id) || {}).total_amount || 0)).filter(x => x > 0);
+  if (valores.length) return { valor: Math.round(valores.reduce((a, b) => a + b, 0) / valores.length), txt: `média de ${valores.length} venda(s) sua(s) deste modelo` };
+  const anunciados = devices.filter(d => d.model === modelo && (!gb || d.storage === gb) && Number(d.sale_price) > 0).map(d => Number(d.sale_price));
+  if (anunciados.length) return { valor: Math.round(anunciados.reduce((a, b) => a + b, 0) / anunciados.length), txt: 'preço que vocês anunciaram este modelo' };
+  return null;
+}
+function calculadoraCompra() {
+  const c = calcConfig();
+  const sel = (n, l, ops) => `<div class="field"><label>${l}</label><select name="${n}">${ops.map(o => `<option value="${o[0]}">${o[1]}</option>`).join('')}</select></div>`;
+  const html = `<p class="notice">Preencha o que você sabe do aparelho. O cálculo atualiza na hora.</p>
+  <div class="formgrid">
+    ${presetSelect('c_model', 'Modelo', MODEL_OPTIONS.filter(x => x !== 'Outro')).replace(' required', '')}
+    ${presetSelect('c_storage', 'Armazenamento', STORAGE_OPTIONS.filter(x => x !== 'Outro')).replace(' required', '')}
+    <div class="field full"><label>Por quanto vocês conseguem vender? (R$) <small id="cRefTxt" class="site-hint"></small></label><input name="c_venda" type="number" min="0" step="10" placeholder="Ex.: 3500"></div>
+    <div class="field"><label>Saúde da bateria (%)</label><input name="c_bateria" type="number" min="0" max="100" value="90"></div>
+    ${sel('c_estado', 'Estado', [['0', 'Excelente (sem marcas)'], ['3', 'Muito bom (marcas leves)'], ['7', 'Com marcas de uso'], ['tela', 'Tela ou traseira trincada']])}
+    ${sel('c_pecas', 'Peças trocadas', [['0', 'Nenhuma (tudo original)'], ['3', 'Sim, na autorizada Apple'], ['12', 'Sim, em assistência independente'], ['15', 'Tela não original']])}
+    ${sel('c_faceid', 'Face ID / Touch ID', [['ok', 'Funcionando'], ['falha', 'Com defeito']])}
+    ${sel('c_caixa', 'Acompanha caixa?', [['sim', 'Sim'], ['nao', 'Não']])}
+    ${sel('c_nota', 'Nota fiscal?', [['sim', 'Sim'], ['nao', 'Não']])}
+    ${sel('c_icloud', 'iCloud / conta Apple', [['livre', 'Livre, desvinculado'], ['preso', 'Ainda vinculado / bloqueado']])}
+    <div class="field"><label>Margem de lucro desejada (%)</label><input name="c_margem" type="number" min="0" max="80" value="${c.margem}"></div>
+    <div class="field"><label>Custos para deixar pronto (R$)</label><input name="c_custos" type="number" min="0" step="10" value="${c.custos}" title="Película, capinha, limpeza, deslocamento..."></div>
+    <div class="field"><label>Troca de bateria custa (R$)</label><input name="c_cbat" type="number" min="0" step="10" value="${c.bateria}"></div>
+    <div class="field"><label>Reparo de tela/traseira (R$)</label><input name="c_ctela" type="number" min="0" step="10" value="${c.tela}"></div>
+    <div class="field full"><div class="calc-res" id="calcRes">Escolha o modelo e informe o preço de venda.</div></div>
+  </div>`;
+  xModal('Quanto pagar neste aparelho?', html, async () => {
+    const f = $('xForm'), r = calcularCompra(f);
+    if (!r) throw new Error('Informe por quanto vocês vendem esse modelo.');
+    xClose(); openForm('purchase');
+    setTimeout(() => {
+      const p = $('dataForm'); if (!p) return;
+      if (p.model) p.model.value = f.c_model.value; if (p.storage) p.storage.value = f.c_storage.value;
+      if (p.battery_health) p.battery_health.value = f.c_bateria.value;
+      if (p.cost_price) p.cost_price.value = r.maximo; if (p.sale_price) p.sale_price.value = r.venda;
+    }, 60);
+  }, 'Registrar compra com esses dados');
+  const f = $('xForm');
+  const ref = () => { const r = referenciaVenda(f.c_model.value, f.c_storage.value); $('cRefTxt').textContent = r ? `sugestão: ${money(r.valor)}, ${r.txt}` : ''; if (r && !f.c_venda.dataset.mexeu) f.c_venda.value = r.valor; };
+  f.c_model.onchange = () => { ref(); calcularCompra(f); }; f.c_storage.onchange = f.c_model.onchange;
+  f.c_venda.oninput = () => { f.c_venda.dataset.mexeu = '1'; };
+  f.oninput = () => calcularCompra(f); f.onchange = f.oninput;
+}
+function calcularCompra(f) {
+  const n = x => Number(f[x].value || 0), venda = n('c_venda'), out = $('calcRes');
+  try { localStorage.setItem('kgl_calc', JSON.stringify({ margem: n('c_margem'), custos: n('c_custos'), bateria: n('c_cbat'), tela: n('c_ctela') })); } catch (e) { }
+  if (!(venda > 0)) { out.innerHTML = 'Informe por quanto vocês conseguem vender esse modelo.'; return null; }
+  if (f.c_icloud.value === 'preso') { out.innerHTML = '<span class="calc-alerta">⛔ Não compre: aparelho vinculado a conta Apple/iCloud não pode ser revendido. Peça para o dono remover da conta na sua frente.</span>'; return null; }
+  const linhas = [['Preço de venda estimado', venda]];
+  let desc = 0;
+  const pct = (txt, p) => { if (p > 0) { const v = venda * p / 100; desc += v; linhas.push([`${txt} (−${p}%)`, -v]); } };
+  const fixo = (txt, v) => { if (v > 0) { desc += v; linhas.push([txt, -v]); } };
+  const bat = n('c_bateria');
+  if (bat && bat < 80) fixo('Bateria abaixo de 80%: troca', n('c_cbat'));
+  else if (bat && bat < 85) pct('Bateria entre 80% e 84%', 3);
+  if (f.c_estado.value === 'tela') fixo('Reparo de tela/traseira', n('c_ctela')); else pct('Estado', Number(f.c_estado.value));
+  pct('Peças trocadas', Number(f.c_pecas.value));
+  if (f.c_faceid.value === 'falha') pct('Face ID com defeito', 30);
+  if (f.c_caixa.value === 'nao') fixo('Sem caixa', 40);
+  if (f.c_nota.value === 'nao') pct('Sem nota fiscal', 2);
+  fixo('Custos para deixar pronto', n('c_custos'));
+  const margem = venda * n('c_margem') / 100; linhas.push([`Sua margem (${n('c_margem')}%)`, -margem]);
+  const maximo = Math.max(0, Math.floor((venda - desc - margem) / 10) * 10);
+  const oferta = Math.max(0, Math.floor(maximo * 0.9 / 50) * 50);
+  const lucro = venda - desc - maximo;
+  out.innerHTML = `<div style="display:flex;gap:24px;flex-wrap:wrap"><div><small>Pague no máximo</small><div class="grande">${money(maximo)}</div></div><div><small>Comece oferecendo</small><div class="grande" style="color:#fff">${money(oferta)}</div></div></div>
+    <div class="calc-linhas">${linhas.map(l => `<span>${l[0]}</span><b>${l[1] < 0 ? '− ' + money(-l[1]) : money(l[1])}</b>`).join('')}<span><b style="text-align:left">Lucro se pagar o máximo</b></span><b>${money(lucro)}</b></div>
+    ${maximo <= 0 ? '<p class="calc-alerta">Com esses dados não vale a pena comprar.</p>' : ''}`;
+  return { maximo, oferta, venda };
 }
 
 </script>
