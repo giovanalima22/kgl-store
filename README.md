@@ -36,6 +36,9 @@ Sou engenheira de dados, e desenvolvimento web foi o curso técnico que fiz na E
 | 🌐 **SEO**: Schema.org (Store/Product), sitemap, Open Graph, canonical | |
 
 ### Sistema (KGL Gestão)
+- **Meta mensal de lucro** na tela inicial com barra de progresso, ritmo do mês e histórico por mês
+- **Parcelas com caixa de seleção**: marcar como paga lança no caixa; resumo de pagas, recebido e saldo pendente
+- **IMEI 1 e IMEI 2** por aparelho
 - **App no celular (PWA)**: instalável na tela inicial, barra inferior com botão ＋ (comprei / vendi / quanto pagar), estoque em cartões e atalhos de Compra e Venda no ícone
 - Painel com **faturamento, lucro, margem, ticket médio, tempo médio em estoque** e desempenho por canal
 - Estoque de **iPhones, Android e eletrônicos** (abas no cadastro, filtro por categoria) com fotos de **estado** (internas) × fotos de **anúncio** (públicas)
@@ -128,7 +131,7 @@ testes/               testes de ponta a ponta com Playwright
 ## 🚀 Como rodar
 
 1. Crie um projeto no [Supabase](https://supabase.com).
-2. Rode no **SQL Editor**, nesta ordem, `supabase/01-vitrine.sql`, `supabase/02-acessorios-e-melhorias.sql` `supabase/03-visitantes.sql`, `supabase/04-crediario.sql`, `supabase/05-pecas-procedencia.sql` e `supabase/06-android-eletronicos.sql`.
+2. Rode no **SQL Editor**, nesta ordem, `supabase/01-vitrine.sql`, `supabase/02-acessorios-e-melhorias.sql` `supabase/03-visitantes.sql`, `supabase/04-crediario.sql`, `supabase/05-pecas-procedencia.sql` e `supabase/06-android-eletronicos.sql` e `supabase/07-imei2-metas.sql`.
    > Os scripts complementam o esquema base do sistema (lojas, aparelhos, compras, vendas, caixa), que não está incluído neste repositório.
 3. Preencha a URL e a chave **publishable** em `site/js/conexao.js` e em `gestao/index.html`.
 4. Sirva a pasta `site/` (ex.: `python -m http.server`) ou envie para a hospedagem.
