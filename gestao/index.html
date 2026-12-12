@@ -1785,6 +1785,120 @@ function kglRecarregar(p) {
 (function () { const sp = window.showPage; if (typeof sp !== 'function') return;
   window.showPage = showPage = function (p) { sp.apply(this, arguments); document.querySelectorAll('#appBarra [data-ir]').forEach(x => x.classList.toggle('ativo', x.dataset.ir === p)); }; })();
 
+
+/* =====================================================================
+   TRANSFORMAR UMA VENDA JÁ REGISTRADA EM PARCELADA (crediário)
+   Para vendas lançadas antes, como "Pix" + "A receber" + 5x.
+   ===================================================================== */
+let cvParc = null;
+function configurarParcelas(saleId) {
+  const s = sales.find(x => x.id === saleId); if (!s) return;
+  if (parcelas.some(p => p.sale_id === saleId)) return abrirParcelas(saleId);
+  const n = Math.max(1, Number(s.installments || 1)), total = Number(s.total_amount || 0);
+  cvParc = { saleId };
+  const html = `<p class="notice">Venda de <b>${money(total)}</b> para <b>${esc(s.customer || 'cliente')}</b> em ${xDataBR(s.sale_date)}. Diga como o cliente está pagando:</p>
+    <div class="formgrid">
+      <div class="field"><label>Entrada já recebida (R$)</label><input name="cv_entrada" type="number" min="0" step="0.01" value="0"></div>
+      <div class="field"><label>Data da entrada</label><input name="cv_entrada_data" type="date" value="${s.sale_date || xHoje()}"></div>
+      <div class="field"><label>Aparelho na troca (R$)</label><input name="cv_troca" type="number" min="0" step="0.01" value="0"></div>
+      <div class="field"><label>Qual aparelho veio na troca?</label><input name="cv_troca_desc" placeholder="Ex.: iPhone 13 128 GB"></div>
+      <div class="field full" id="cvTrocaCaixaBox" hidden><label class="edp-check"><input type="checkbox" name="cv_troca_caixa"> Lançar o valor da troca como entrada no caixa</label>
+        <small class="site-hint">Marque só se o aparelho da troca já foi cadastrado em Compras como <b>pago</b>: assim a saída e a entrada se anulam e o caixa fica certo. Se ele ainda não foi cadastrado, deixe desmarcado.</small></div>
+      <div class="field"><label>Nº de parcelas</label><input name="cv_n" type="number" min="1" max="36" value="${n}"></div>
+      <div class="field"><label>Valor de cada parcela (R$)</label><input name="cv_valor" type="number" min="0.01" step="0.01"></div>
+      <div class="field"><label>1º vencimento</label><input name="cv_venc" type="date" value="${addMes(s.sale_date || xHoje(), 1)}"></div>
+    </div>
+    <p class="crediario-resumo" id="cvResumo"></p><div id="cvLista" class="cred-lista"></div>`;
+  xModal('Configurar parcelas da venda', html, async d => { await cvSalvar(d); }, 'Salvar parcelas');
+  $('xForm').oninput = e => { if (e.target.name === 'cv_valor') e.target.dataset.mexeu = '1'; cvAtualizar(); };
+  cvAtualizar();
+}
+function cvAtualizar() {
+  const f = $('xForm'); if (!f?.cv_n || !cvParc) return;
+  const s = sales.find(x => x.id === cvParc.saleId), total = Number(s?.total_amount || 0);
+  const ent = Number(f.cv_entrada.value || 0), tv = Number(f.cv_troca.value || 0), n = Math.max(1, Math.min(36, Number(f.cv_n.value || 1)));
+  $('cvTrocaCaixaBox').hidden = !(tv > 0);
+  if (!f.cv_valor.dataset.mexeu) f.cv_valor.value = total > ent + tv ? ((total - ent - tv) / n).toFixed(2) : '';
+  const v = Number(f.cv_valor.value || 0), soma = Math.round((ent + tv + n * v) * 100) / 100, dif = Math.round((soma - total) * 100) / 100;
+  $('cvResumo').innerHTML = `${tv ? `Troca <b>${money(tv)}</b> + ` : ''}${ent ? `Entrada <b>${money(ent)}</b> + ` : ''}<b>${n}x ${money(v)}</b> = <b>${money(soma)}</b>` +
+    (Math.abs(dif) >= 0.01 ? `<br><span class="crediario-aviso">⚠ A soma ficou ${dif > 0 ? 'maior' : 'menor'} que o valor da venda (${money(total)}) em ${money(Math.abs(dif))}.</span>` : ' <span class="edp-ok">✓ bate com a venda</span>');
+  const marcadas = new Set([...f.querySelectorAll('#cvLista input:checked')].map(x => x.name));
+  const v1 = f.cv_venc.value || addMes(xHoje(), 1);
+  $('cvLista').innerHTML = `<div class="cred-lista-topo">Parcelas <small>marque as que o cliente já pagou</small></div>` + Array.from({ length: n }, (_, k) => {
+    const nome = 'cv_paga_' + (k + 1);
+    return `<label class="cred-linha"><input type="checkbox" name="${nome}" ${marcadas.has(nome) ? 'checked' : ''}><span>Parcela ${k + 1}/${n}</span><span>${xDataBR(addMes(v1, k))}</span><b>${money(v)}</b></label>`;
+  }).join('');
+}
+async function cvSalvar(d) {
+  const s = sales.find(x => x.id === cvParc?.saleId); if (!s) throw new Error('Venda não encontrada.');
+  const dev = devices.find(x => x.sale_id === s.id), nomeDev = dev?.model || 'aparelho';
+  const ent = Number(d.cv_entrada || 0), tv = Number(d.cv_troca || 0), n = Math.max(1, Math.min(36, Number(d.cv_n || 1))), v = Number(d.cv_valor || 0);
+  if (!(v > 0)) throw new Error('Informe o valor das parcelas.');
+  /* venda marcada como recebida: tira o lançamento cheio do caixa antes (as parcelas entram uma a uma) */
+  if (s.payment_status === 'paid') {
+    if (!confirm('Esta venda está como "Recebido", com o valor cheio no caixa. Para parcelar, esse lançamento será trocado pelas parcelas. Continuar?')) throw new Error('Cancelado.');
+    const { error } = await sb.rpc('kgl_set_sale_payment_status', { p_store_id: storeId, p_sale_id: s.id, p_payment_status: 'pending', p_movement_date: xHoje() });
+    if (error) throw error;
+  }
+  const hoje = xHoje(), linhas = [];
+  if (tv > 0) linhas.push({ numero: 0, tipo: 'troca', valor: tv, vencimento: s.sale_date, pago: true, pago_em: s.sale_date, descricao: 'Troca: ' + (d.cv_troca_desc || 'aparelho') });
+  if (ent > 0) linhas.push({ numero: 0, tipo: 'entrada', valor: ent, vencimento: d.cv_entrada_data || s.sale_date, pago: true, pago_em: d.cv_entrada_data || s.sale_date });
+  for (let i = 1; i <= n; i++) {
+    const venc = addMes(d.cv_venc || addMes(s.sale_date, 1), i - 1), ja = !!d['cv_paga_' + i];
+    linhas.push({ numero: i, tipo: 'parcela', valor: v, vencimento: venc, pago: ja, pago_em: ja ? (venc < hoje ? venc : hoje) : null });
+  }
+  const { data, error } = await sb.from('kgl_parcelas').insert(linhas.map(l => ({ ...l, store_id: storeId, sale_id: s.id, created_by: user.id }))).select();
+  if (error) throw error;
+  const quem = s.customer ? ' – ' + s.customer : '';
+  for (const p of data || []) {
+    if (!p.pago) continue;
+    if (p.tipo === 'troca' && !d.cv_troca_caixa) continue;
+    const desc = p.tipo === 'troca' ? `Troca recebida (${d.cv_troca_desc || 'aparelho'}) na venda: ${nomeDev}` : p.tipo === 'entrada' ? `Entrada venda parcelada: ${nomeDev}` : `Parcela ${p.numero}/${n}: ${nomeDev}`;
+    const { error: ce } = await sb.from('cash_movements').insert({ store_id: storeId, description: desc + quem, movement_type: 'in', category: 'Venda parcelada', amount: Number(p.valor), movement_date: p.pago_em, parcela_id: p.id, created_by: user.id });
+    if (ce) throw ce;
+  }
+  const tudoPago = (data || []).every(p => p.pago);
+  const { error: se } = await sb.from('sales').update({ payment_method: CREDIARIO, installments: n, payment_status: tudoPago ? 'paid' : 'pending' }).eq('id', s.id).eq('store_id', storeId);
+  if (se) throw se;
+  const id = s.id; cvParc = null;
+  await loadAll(); await loadExtras();
+  setTimeout(() => abrirParcelas(id), 300);
+}
+/* onde aparece o botão: na visualização da venda e nos cartões do celular */
+(function () {
+  const vs = window.viewSale;
+  if (typeof vs === 'function') window.viewSale = viewSale = function (id) {
+    vs.apply(this, arguments);
+    const s = sales.find(x => x.id === id);
+    if (!s || parcelas.some(p => p.sale_id === id)) return;
+    const caixa = $('saleViewModal')?.querySelector('.dialog'); if (!caixa) return;
+    const sec = document.createElement('div'); sec.className = 'venda-parcelas';
+    sec.innerHTML = `<h3>Parcelas</h3><p class="notice">${Number(s.installments) > 1 || s.payment_status !== 'paid' ? 'Esta venda ainda não tem as parcelas cadastradas.' : 'Venda recebida à vista.'} Para acompanhar parcela por parcela (marcar as pagas, editar valores e datas), configure as parcelas.</p>
+      <button type="button" onclick="document.getElementById('saleViewModal').classList.remove('open');configurarParcelas('${id}')">💸 Configurar parcelas</button>`;
+    const alvo = caixa.querySelector('.formactions, .actions, .modal-actions');
+    alvo ? caixa.insertBefore(sec, alvo) : caixa.appendChild(sec);
+  };
+  const rs = window.renderSales;
+  if (typeof rs === 'function') window.renderSales = renderSales = function () {
+    rs.apply(this, arguments);
+    /* computador: botão "Parcelar" nas vendas a receber sem parcelas */
+    document.querySelectorAll('#salesRows .sale-actions').forEach(td => {
+      const m = td.innerHTML.match(/viewSale\('([^']+)'\)/); if (!m) return;
+      const id = m[1], s = sales.find(x => x.id === id);
+      if (!s || s.payment_status === 'paid' || parcelas.some(p => p.sale_id === id) || td.querySelector('.btn-parcelar')) return;
+      const b = document.createElement('button'); b.className = 'secondary btn-parcelar'; b.textContent = 'Parcelar'; b.onclick = () => configurarParcelas(id); td.appendChild(b);
+    });
+    /* celular */
+    document.querySelectorAll('#salesCards .venda-cartao').forEach(c => {
+      const m = c.innerHTML.match(/viewSale\('([^']+)'\)/); if (!m) return;
+      const id = m[1], s = sales.find(x => x.id === id);
+      if (!s || s.payment_status === 'paid' || parcelas.some(p => p.sale_id === id)) return;
+      const bx = c.querySelector('.app-cartao-botoes'); if (!bx || bx.querySelector('.btn-parcelar')) return;
+      const b = document.createElement('button'); b.className = 'secondary btn-parcelar'; b.textContent = 'Parcelar'; b.onclick = () => configurarParcelas(id); bx.appendChild(b);
+    });
+  };
+})();
+
 </script>
 </body>
 </html>
