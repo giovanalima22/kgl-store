@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#17181b">
+<meta name="kgl-versao" content="12/12/2026 · 01h30">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icone-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -250,6 +251,7 @@ input[type=file]{width:100%;max-width:100%;font-size:14px!important;overflow:hid
 #dashChannelRows td:nth-child(3)::before{content:"Faturamento ";color:var(--muted)}
 #dashChannelRows td:nth-child(4){text-align:right}#dashChannelRows td:nth-child(4)::before{content:"Lucro ";color:var(--muted)}
 }
+.app-versao{text-align:center;color:var(--muted);font-size:12px;margin:14px 0 0}
 </style>
 </head>
 <body>
@@ -282,7 +284,7 @@ input[type=file]{width:100%;max-width:100%;font-size:14px!important;overflow:hid
    <button data-page="suppliers">♙ Fornecedores</button>
    <button data-page="accessories">◈ Acessórios</button>    <button data-page="online">◎ Loja online</button>    <button data-page="backup">⇩ Backup</button>
   </nav>
-  <div class="sidebottom">KGL Gestão • Dados sincronizados na nuvem.<br>Use sempre seu próprio login.</div>
+  <div class="sidebottom">KGL Gestão • versão 12/12/2026 · 01h30<br>Dados sincronizados na nuvem.<br>Use sempre seu próprio login.</div>
  </aside>
  <main class="main">
   <header class="top"><div><div class="eyebrow" id="storeName">KGL GESTÃO</div><h1 id="pageTitle">Visão geral</h1><div class="userline" id="userEmail"></div></div><div class="topright"><button class="secondary back-dashboard" id="backDashboard" type="button" aria-label="Voltar ao painel">← Painel</button><a class="secondary ver-site" href="../" title="Abrir o site KGL Store">Ver site ↗</a><div class="avatar" id="avatar">V</div><button class="secondary" id="logoutBtn">Sair</button></div></header>
@@ -1561,7 +1563,9 @@ function calcularCompra(f) {
   let pedidoInstalar = null;
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});
+    let recarregou = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (recarregou) return; recarregou = true; location.reload(); });
   }
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedidoInstalar = e; mostrarConvite(); });
   window.addEventListener('appinstalled', () => { pedidoInstalar = null; const c = $('appConvite'); if (c) c.remove(); toast('App instalado! Procure o ícone KGL Gestão na tela inicial.'); });
@@ -1596,7 +1600,7 @@ function calcularCompra(f) {
     ['cash', '◉', 'Caixa'], ['results', '▤', 'Resultado'], ['intelligence', '✦', 'Inteligência'], ['goals', '◎', 'Metas'],
     ['suppliers', '♙', 'Fornecedores'], ['accessories', '◈', 'Acessórios'], ['online', '◎', 'Loja online'], ['backup', '⇩', 'Backup']
   ].map(([p, i, t]) => `<button onclick="appIr('${p}')"><span>${i}</span>${t}</button>`).join('')}</div>
-    <div class="app-linhas"><a href="../" class="app-linha">🌐 Ver o site</a>${instalado() ? '' : '<button class="app-linha" onclick="instalarApp()">📲 Instalar o app no celular</button>'}</div>`);
+    <div class="app-linhas"><a href="../" class="app-linha">🌐 Ver o site</a><button class="app-linha" onclick="location.reload()">↻ Atualizar o app</button>${instalado() ? '' : '<button class="app-linha" onclick="instalarApp()">📲 Instalar o app no celular</button>'}</div><p class="app-versao">Versão ${document.querySelector('meta[name=kgl-versao]')?.content || '—'}</p>`);
   window.appNovo = () => folha('O que você quer registrar?', `<div class="app-acoes">
     <button onclick="appAcao('compra')"><b>📦 Comprei um aparelho</b><small>iPhone, Android ou eletrônico</small></button>
     <button onclick="appAcao('venda')"><b>💰 Vendi um aparelho</b><small>desconto e parcelas calculados sozinhos</small></button>
