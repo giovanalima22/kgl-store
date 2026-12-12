@@ -39,6 +39,7 @@ Sou engenheira de dados, e desenvolvimento web foi o curso técnico que fiz na E
 - **Meta mensal de lucro** na tela inicial com barra de progresso, ritmo do mês e histórico por mês
 - **Parcelas com caixa de seleção**: marcar como paga lança no caixa; resumo de pagas, recebido e saldo pendente
 - **IMEI 1 e IMEI 2** por aparelho
+- **Editar parcelas** em aberto (valor, vencimento, quantidade, dividir o saldo) com atualização opcional do valor da venda
 - **App no celular (PWA)**: instalável na tela inicial, barra inferior com botão ＋ (comprei / vendi / quanto pagar), estoque em cartões e atalhos de Compra e Venda no ícone
 - Painel com **faturamento, lucro, margem, ticket médio, tempo médio em estoque** e desempenho por canal
 - Estoque de **iPhones, Android e eletrônicos** (abas no cadastro, filtro por categoria) com fotos de **estado** (internas) × fotos de **anúncio** (públicas)
