@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#17181b">
-<meta name="kgl-versao" content="30/12/2026 · nova página inicial">
+<meta name="kgl-versao" content="30/12/2026 · novo visual">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icone-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -15,6 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="KGL Gestão">
 <title>KGL Gestão | Gestão inteligente</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#17181b;--card:#25262b;--ink:#f2f0eb;--muted:#b5b1a9;--line:#3b3b40;--green:#c9a66b;--dark:#17181b;--pale:#343036;--red:#e27d7d;--amber:#c9a66b;--shadow:0 12px 32px #0005}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;background:#b9975b;color:#17181b;font-weight:750}button:disabled{opacity:.55;cursor:not-allowed}.secondary{background:#34353b;color:#eee9df;border:1px solid #44454b}.danger{background:#452a2a;color:#ffaaaa}.app{min-height:100vh;display:block}.side{display:none}.brand{font-size:21px;font-weight:850;padding:0 12px 28px;letter-spacing:-.5px}.brand span{color:#c9a66b}.brand small{display:block;color:#c9a66b;font-size:10px;letter-spacing:1.5px;margin-top:5px}.navlabel{font-size:10px;color:#89a69d;letter-spacing:1.5px;font-weight:800;padding:8px 12px}.nav button{width:100%;text-align:left;background:transparent;color:#c2d2cc;padding:12px;margin:3px 0;font-weight:550}.nav button.active,.nav button:hover{background:#1c3b32;color:#fff}.sidebottom{margin-top:auto;padding:12px;color:#a9c0b8;font-size:11px;line-height:1.5}.main{padding:30px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:23px}.eyebrow{font-size:10px;color:#c9a66b;letter-spacing:1.4px;font-weight:800;text-transform:uppercase}.top h1{font-size:26px;margin:5px 0}.userline{font-size:11px;color:#b5b1a9}.topright{display:flex;align-items:center;gap:9px}.avatar{background:#39332a;color:#e4c58e;border-radius:50%;width:36px;height:36px;display:grid;place-items:center;font-weight:800}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:16px}.metric,.panel{background:var(--card);border:1px solid #33343a;border-radius:17px;box-shadow:var(--shadow)}.metric{padding:17px}.metric label{font-size:12px;color:#b5b1a9}.metric strong{display:block;font-size:24px;margin:11px 0 5px;letter-spacing:-.6px}.metric small{font-size:11px;color:var(--muted)}.panel{padding:18px;margin-bottom:16px;min-width:0}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.panel h2{font-size:15px;margin:0}.grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:15px}.bars{height:170px;display:flex;align-items:end;gap:12px;padding:10px 6px 0;border-bottom:1px solid var(--line)}.barcol{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px}.bar{width:22px;min-height:2px;background:#c9a66b;border-radius:5px 5px 0 0}.bar.rev{background:#8f7449}.barcol span{font-size:10px;color:var(--muted)}.legend{font-size:11px;color:var(--muted);display:flex;gap:14px;margin-top:11px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#8f7449;margin-right:5px}.dot2{background:#c9a66b}.quick{display:grid;grid-template-columns:1fr 1fr;gap:9px}.quick button{text-align:left;background:#34353b;color:#f2f0eb;padding:15px;border:1px solid #414249}.quick small{display:block;color:#aaa7a0;font-weight:450;margin-top:4px}.page{display:none}.page.active{display:block}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}.filters input,.filters select{max-width:240px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.field label{font-size:11px;font-weight:750;color:#d0cabe}.field input,.field select,.field textarea,.filters input,.filters select{width:100%;border:1px solid #45464c;border-radius:9px;padding:11px;background:#1c1d21;color:var(--ink);min-width:0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.7px;padding:10px 9px;border-bottom:1px solid var(--line)}td{padding:12px 9px;border-bottom:1px solid #263238;font-size:12px}tr:last-child td{border-bottom:0}.pill{display:inline-block;padding:4px 8px;border-radius:30px;background:#40372a;color:#e5c58c;font-size:10px;font-weight:750}.pill.red{background:#452a2a;color:#ffaaaa}.pill.amber{background:#40372a;color:#e5c58c}.empty{text-align:center;color:var(--muted);padding:25px}.muted{color:var(--muted)}.positive{color:#d2b47e}.negative{color:var(--red)}.notice{font-size:11px;color:#b5b1a9;line-height:1.55}.modal{position:fixed;inset:0;background:#08090bd9;display:none;align-items:center;justify-content:center;padding:15px;z-index:10}.modal.open{display:flex}.dialog{background:#25262b;border-radius:17px;padding:22px;width:min(620px,100%);max-height:92vh;overflow:auto}.dialoghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.dialoghead h2{font-size:18px;margin:0}.x{background:#393a40;color:#eee9df;padding:7px 11px}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#b9975b;color:#17181b;padding:12px 18px;border-radius:12px;box-shadow:var(--shadow);z-index:30;display:none;max-width:90%;font-size:13px}.toast.show{display:block}.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 20% 10%,#343037,#17181b 60%)}.loginbox{background:#151d22;color:#edf3f1;width:min(420px,100%);border-radius:20px;padding:28px;box-shadow:0 20px 70px #0003}.loginbox .brand{color:#edf3f1;padding:0 0 22px}.loginbox .brand span{color:#c9a66b}.loginbox h1{font-size:22px;margin:0 0 7px}.loginbox p{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 20px}.loginbox button{width:100%;margin-top:7px}.hidden{display:none!important}.balance{font-size:23px;font-weight:800}.summaryline{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px;color:#d5d1c9}.summaryline b{color:#f4f0e8}.summaryline:last-child{border:0}.capital-panel{background:#25262b!important;border-color:#3b3b40!important;color:#f2f0eb}.capital-panel h2{color:#f2f0eb}.capital-panel .notice{color:#b5b1a9}.capital-panel .eyebrow{color:#c9a66b}.capital-panel .gold-value{color:#d6b77e}.capital-panel .pill{background:#40372a;color:#e5c58c}.mobilebar{display:none}
@@ -296,6 +297,180 @@ td.pos{color:#8fd19e}td.neg{color:#e38b7f}button.mini{padding:6px 10px!important
 .foto-cat{font-size:14px!important;padding:8px!important}
 .photo-ord button,.photo-move{font-size:13px!important;padding:8px 6px!important}
 }
+
+/* ===================== NOVO VISUAL 30/12/2026 ===================== */
+:root{--bg:#0b0b0d;--card:#16161a;--card2:#1b1b20;--ink:#f4f0e8;--muted:#a19c93;--mut2:#77726a;--line:#ffffff12;--green:#c9a45c;--gold:#c9a45c;--gold2:#e9cf94;--gold3:#8a6c38;--ok:#7fd19b;--red:#ea8a7e;--shadow:0 18px 40px #0006}
+body{background:radial-gradient(1200px 600px at 85% -10%,#2a2215 0,transparent 60%),var(--bg);background-attachment:fixed;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+.ic{display:inline-flex;width:18px;height:18px;vertical-align:-3px}.ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+button{border-radius:12px;background:linear-gradient(180deg,#e2c487,#b8914f);color:#17130b;font-weight:700;box-shadow:0 6px 18px #c9a45c22}
+button:hover{filter:brightness(1.06)}
+.secondary,button.secondary{background:#ffffff0a;color:var(--ink);border:1px solid #ffffff17;box-shadow:none}
+.secondary:hover{background:#ffffff12;filter:none}
+.danger{background:#3a1f1c;color:#ffb3a8;box-shadow:none}
+.metric,.panel{background:linear-gradient(180deg,#18181c,#141417);border:1px solid #ffffff10;border-radius:22px;box-shadow:none}
+.panel{padding:22px}.metric{padding:20px}
+.metric label{color:var(--muted);font-size:13px}.metric strong{font-size:26px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.panel h2{font-size:17px;font-weight:650;letter-spacing:-.01em}
+.field label{color:#c9c3b8;font-weight:600}
+.field input,.field select,.field textarea,.filters input,.filters select,.formgrid .field input,.formgrid .field select{background:#0f0f12;border:1px solid #ffffff17;border-radius:12px;color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);outline:3px solid #c9a45c26}
+th{color:var(--mut2);font-weight:650;letter-spacing:.08em;border-bottom:1px solid #ffffff10}
+td{border-bottom:1px solid #ffffff0b;font-size:13px}
+tbody tr:hover td{background:#ffffff04}
+.pill{background:#2b2618;color:#e9cf94;border:1px solid #4b3d23;padding:4px 10px;font-weight:650}
+.pill.amber{background:#2b2618;color:#e9cf94}.pill.red{background:#3a1f1c;color:#ffb3a8;border-color:#5a2e28}
+.positive,.pos{color:var(--ok)!important}.negative,.neg{color:var(--red)!important}
+.dialog{background:#141418;border:1px solid #ffffff14;border-radius:24px}.dialoghead{background:#141418;border-bottom:1px solid #ffffff10}
+.x{background:#ffffff0d;color:var(--ink);box-shadow:none}
+.toast{background:linear-gradient(180deg,#e2c487,#b8914f);border-radius:14px}
+.login{background:radial-gradient(900px 500px at 80% 0,#2a2215,transparent 60%),#0b0b0d}.loginbox{background:#141418;border:1px solid #ffffff12}
+.main{max-width:1480px;padding:22px 32px 40px}
+.top{border-bottom:0;padding-bottom:0;margin-bottom:18px}.top h1{font-size:28px;font-weight:700;letter-spacing:-.03em}.eyebrow{color:var(--gold)}
+
+/* topo do computador */
+.kgl-topo{display:flex;align-items:center;gap:18px;background:linear-gradient(180deg,#17171b,#131316);border:1px solid #ffffff10;border-radius:22px;padding:12px 14px 12px 20px;margin-bottom:22px;position:sticky;top:12px;z-index:20;backdrop-filter:blur(10px)}
+.kgl-marca{display:flex;align-items:center;gap:10px;cursor:pointer;min-width:120px}.kgl-marca img{width:34px;height:34px;border-radius:10px}.kgl-marca b{display:block;font-size:17px;letter-spacing:-.02em;line-height:1}.kgl-marca small{display:block;color:var(--gold);font-size:9.5px;letter-spacing:.3em;font-weight:700;margin-top:4px}
+.kgl-abas{flex:1;display:flex;justify-content:center;align-items:center;gap:2px;background:#ffffff06;border:1px solid #ffffff0b;border-radius:15px;padding:4px;margin:0 auto;max-width:max-content}
+.kgl-aba{background:transparent;color:#a9a399;box-shadow:none;padding:9px 15px;border-radius:11px;font-weight:600;font-size:14px;white-space:nowrap}
+.kgl-aba:hover{color:var(--ink);background:#ffffff08;filter:none}.kgl-aba.active{background:#ffffff14;color:var(--ink)}
+.kgl-aba .ic{width:14px;height:14px;vertical-align:-2px}
+.kgl-mais-wrap{position:relative}.kgl-mais-menu{display:none;position:absolute;right:0;top:calc(100% + 10px);background:#17171b;border:1px solid #ffffff17;border-radius:16px;padding:6px;min-width:210px;box-shadow:var(--shadow);z-index:30}
+.kgl-mais-menu.aberto{display:block}.kgl-mais-menu button,.kgl-mais-menu a{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);box-shadow:none;padding:10px 12px;border-radius:10px;font-weight:550;text-decoration:none;font-size:14px}
+.kgl-mais-menu button:hover,.kgl-mais-menu a:hover,.kgl-mais-menu button.active{background:#ffffff0d;filter:none}
+.kgl-direita{display:flex;align-items:center;gap:12px}.kgl-registrar{padding:11px 18px;font-size:14px}
+.kgl-usuario{display:flex;align-items:center;gap:10px;cursor:pointer}.kgl-av{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#2b2618;color:var(--gold2);font-weight:800;border:1px solid #4b3d23}
+.kgl-usuario b{display:block;font-size:13.5px}.kgl-usuario small{color:var(--muted);font-size:12px}
+@media(min-width:761px){.top .topright,.userline{display:none}}
+body.na-home .main>.top{display:none}
+.navcards,.back-dashboard{display:none!important}
+
+/* página inicial */
+#homeSimples{display:block}
+.hn-esconde{display:none!important}
+.hn-l1{display:grid;grid-template-columns:1fr 1.55fr 1fr;gap:16px;margin-bottom:16px}
+.hn-l2{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;margin-bottom:20px}
+.hn-card{background:linear-gradient(180deg,#18181c,#141417);border:1px solid #ffffff10;border-radius:24px;padding:22px;min-width:0;position:relative}
+.hn-card[onclick]{cursor:pointer}
+.hn-topo{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.hn-tit{font-size:16px;font-weight:650;display:flex;align-items:center;gap:10px}
+.hn-edit{width:34px;height:34px;padding:0;border-radius:11px;background:#ffffff0a;color:var(--ink);border:1px solid #ffffff17;box-shadow:none}
+.hn-abrir{background:#ffffff08;border:1px solid #ffffff14;color:#cfc9bf;box-shadow:none;padding:7px 12px;font-size:12.5px;font-weight:600;border-radius:10px}
+.hn-pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:650;padding:4px 10px;border-radius:99px;background:#ffffff0c;color:#cfc9bf;border:1px solid #ffffff12}
+.hn-pill.ouro{background:#2b2618;color:var(--gold2);border-color:#4b3d23}
+.hn-valor{display:block;font-size:46px;font-weight:300;letter-spacing:-.04em;margin:14px 0 10px;line-height:1.05;white-space:nowrap}
+.hn-valor b{font-weight:700}.hn-valor .vg-c{font-weight:300}.hn-valor .vg-rs{font-weight:300}
+.hn-caixa{background:radial-gradient(420px 220px at 0 0,#3a2e18 0,transparent 70%),linear-gradient(180deg,#18181c,#141417);border-color:#4b3d2366}
+.hn-linhas{margin-top:6px}.hn-lin{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #ffffff0d;font-size:14px;color:var(--muted)}.hn-lin b{color:var(--ink);white-space:nowrap}
+.hn-lin.clicavel:hover span{color:var(--gold2)}
+.hn-sub{display:block;color:var(--mut2);font-size:12.5px;margin:-4px 0 4px;line-height:1.5}.ouro-t{color:var(--gold2)}
+.hn-gar{background:radial-gradient(520px 240px at 0 0,#16301f 0,transparent 70%),linear-gradient(180deg,#17191a,#131515);border-color:#244a3255}
+.hn-ico-g{width:30px;height:30px;border-radius:10px;background:#1b3526;color:var(--ok);display:inline-grid;place-items:center;padding:6px}
+.hn-gar-val{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.hn-gar-val .hn-valor{margin:8px 0}
+.hn-barra{height:10px;border-radius:99px;background:#5a2e28;overflow:hidden;margin:10px 0}.hn-barra i{display:block;height:100%;background:linear-gradient(90deg,#8a6c38,#e9cf94);border-radius:99px;border-right:3px solid #141417}
+.hn-barra.ouro{background:#ffffff10}.hn-barra.ouro i{border-right:0}
+.hn-leg{display:flex;gap:18px;font-size:12.5px;color:var(--muted);align-items:center}.hn-leg .dir{margin-left:auto}
+.d{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}.d.ouro{background:var(--gold)}.d.verde{background:var(--ok)}.d.verm{background:var(--red)}
+.hn-ult{display:flex;align-items:center;gap:12px;background:#ffffff06;border:1px solid #ffffff0c;border-radius:14px;padding:12px 14px;margin:14px 0}
+.hn-ult b{display:block;font-size:13.5px}.hn-ult small{color:var(--muted);font-size:12px}.hn-ult>div{flex:1;min-width:0}.hn-ult .neg{font-weight:700;white-space:nowrap}
+.hn-ult-ic{width:30px;height:30px;border-radius:9px;background:#3a1f1c;color:var(--red);display:grid;place-items:center;font-weight:800;flex:none}
+.hn-botoes{display:flex;gap:8px;flex-wrap:wrap}.hn-botoes button{padding:10px 14px;font-size:13.5px}
+.hn-gauge{position:relative;margin:4px auto 6px;max-width:260px}.hn-gauge svg{width:100%;display:block}
+.g-fundo{fill:none;stroke:#ffffff10;stroke-width:16;stroke-linecap:round}.g-valor{fill:none;stroke:url(#hnGg);stroke-width:16;stroke-linecap:round}
+.hn-gauge-txt{position:absolute;left:0;right:0;bottom:4px;text-align:center}.hn-gauge-txt b{display:block;font-size:40px;letter-spacing:-.04em;line-height:1}.hn-gauge-txt small{color:var(--muted);font-size:12.5px}
+.hn-meta-cel{display:none}
+.hn-modo{display:flex;background:#ffffff08;border:1px solid #ffffff10;border-radius:11px;padding:3px}.hn-modo button{background:transparent;color:var(--muted);box-shadow:none;padding:6px 10px;font-size:12px;border-radius:8px}.hn-modo button.on{background:#ffffff14;color:var(--ink)}
+.hn-legenda{display:flex;gap:16px;font-size:12.5px;color:var(--muted);margin:-4px 0 8px}
+.gl-svg{width:100%;height:auto;display:block;overflow:visible}.gl-grade{stroke:#ffffff0d}.gl-eixo{fill:#77726a;font-size:11px;font-family:Inter,sans-serif}
+.gl-tip{fill:#0b0b0d;stroke:#ffffff26}.gl-tip-t{fill:#f4f0e8;font-size:12px;font-weight:700;font-family:Inter,sans-serif}
+.hn-venda{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid #ffffff0b;cursor:pointer}.hn-venda:first-child{border-top:0}
+.hn-venda img,.hn-sem{width:44px;height:44px;border-radius:12px;object-fit:cover;flex:none;background:#ffffff0a;display:grid;place-items:center;color:var(--gold)}
+.hn-sem.ic{padding:11px}
+.hn-v-txt{flex:1;min-width:0}.hn-v-txt b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hn-v-txt small{color:var(--muted);font-size:12.5px}
+.hn-v-dir{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:5px}.hn-v-dir b{font-size:14px;white-space:nowrap}
+.hn-st{font-size:11.5px;font-weight:650;padding:3px 10px;border-radius:99px;white-space:nowrap}.hn-st::before{content:"●";margin-right:5px;font-size:9px;vertical-align:1px}
+.hn-st.verde{background:#16301f;color:var(--ok)}.hn-st.amar{background:#2b2618;color:var(--gold2)}
+.so-cel{display:none!important}
+.home-sub{font-size:15px;font-weight:650;margin:6px 0 12px;color:var(--ink)}
+.home-acessos button,.home-acessos .home-link{background:linear-gradient(180deg,#18181c,#141417);border:1px solid #ffffff10;border-radius:18px;font-size:14px;font-weight:650}
+.home-acessos button span,.home-acessos .home-link span{width:38px;height:38px;border-radius:12px;background:#2b2618;display:grid;place-items:center;font-size:18px}
+.home-acessos button:hover{border-color:#4b3d23;filter:none}
+
+/* Financeiro e garantia */
+.fin-abas{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+.fin-abas button{background:#ffffff08;border:1px solid #ffffff14;color:#cfc9bf;box-shadow:none;padding:9px 16px;font-weight:600;font-size:14px}
+.fin-abas button.on{background:#ffffff14;color:var(--ink)}.fin-abas button.on.g{background:#16301f;border-color:#2c5a3c;color:#e9f6ee}
+.fin-abas .ic{width:15px;height:15px;color:var(--ok)}
+.gar-cards{grid-template-columns:1.4fr 1fr 1fr 1fr}
+.gar-saldo{background:radial-gradient(420px 200px at 0 0,#16301f,transparent 70%),linear-gradient(180deg,#17191a,#131515)!important;border-color:#244a3277!important}
+.gar-saldo strong{font-size:36px;font-weight:300}.gar-saldo strong b{font-weight:700}
+.gar-cards small.hn-pill{margin-top:8px}
+.gar-grade{display:grid;grid-template-columns:1.75fr 1fr;gap:16px;align-items:start}
+.gar-botoes{display:flex;gap:8px;flex-wrap:wrap}.gar-botoes button{padding:9px 13px;font-size:13px}
+.gar-graf{margin:0 0 10px}
+.gar-tab tr.clicavel{cursor:pointer}.gar-tab tr.sel td{background:#ffffff07}.gar-tab tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--red)}
+.gar-tab .quebra{white-space:normal;min-width:200px}
+.tipo-g{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}.tipo-g.uso{background:#3a1f1c;color:#ffb3a8}.tipo-g.res{background:#2b2618;color:var(--gold2)}.tipo-g.ent{background:#ffffff0d;color:#e4dfd6}.tipo-g.lib{background:#16301f;color:var(--ok)}
+.gar-resp{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:99px;background:#3a1f1c;color:#ffb3a8;white-space:nowrap}.gar-resp.aparelho,.gar-resp.fornecedor{background:#2b2618;color:var(--gold2)}.gar-resp.cliente{background:#ffffff0d;color:#e4dfd6}
+.ficha-topo{display:flex;gap:12px;align-items:center;margin:4px 0 6px;padding:10px;border-radius:14px;background:#ffffff06;border:1px solid #ffffff0c}.ficha-topo img{width:44px;height:52px;border-radius:11px;object-fit:cover}.ficha-topo b{display:block;font-size:13.5px}.ficha-topo small{color:var(--muted);font-size:12px}
+.ficha{padding:10px 0;border-top:1px solid #ffffff0b}.ficha:first-of-type{border-top:0}.ficha span,.ficha-grade span{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut2);font-weight:700;margin-bottom:4px}.ficha p{margin:0;font-size:14px;line-height:1.5;color:#e4dfd6}
+.ficha-grade{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px;padding:10px 0;border-top:1px solid #ffffff0b}.ficha-grade b{font-size:13.5px}
+.aprendizado{margin-top:6px;font-size:13px;color:#e4dfd6;background:#2b2618;border:1px solid #4b3d23;border-radius:12px;padding:10px 12px;line-height:1.5}
+.ficha-acoes{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.gar-ajuda>div{display:flex;gap:12px;padding:12px 0;border-top:1px solid #ffffff0b}.gar-ajuda>div:first-child{border-top:0}.gar-ajuda b{display:block;font-size:14px}.gar-ajuda small{color:var(--muted);font-size:12.5px;line-height:1.5}
+.gi{width:32px;height:32px;border-radius:10px;background:#2b2618;color:var(--gold2);display:grid;place-items:center;flex:none;font-weight:800}.gi.verm{background:#3a1f1c;color:var(--red)}
+.gar-botoes-cel,.gar-lista-cel{display:none}
+.mini{padding:6px 10px!important;font-size:12px!important}
+
+/* folha "Registrar" também no computador */
+@media(min-width:761px){
+.app-folha-caixa{left:50%;right:auto;bottom:auto;top:50%;width:min(460px,92vw);border-radius:22px;transform:translate(-50%,-46%)!important;opacity:0;transition:.2s;border:1px solid #ffffff14}
+.app-folha.aberta .app-folha-caixa{transform:translate(-50%,-50%)!important;opacity:1}
+.app-folha-alca{display:none}
+}
+.app-folha-caixa{background:#141418}
+
+@media(max-width:1180px){.hn-l1{grid-template-columns:1fr 1fr}.hn-meta{grid-column:1/-1}.kgl-aba{padding:8px 10px;font-size:13px}.kgl-usuario div{display:none}.gar-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:980px){.hn-l2,.gar-grade{grid-template-columns:1fr}.kgl-abas{overflow-x:auto;justify-content:flex-start}.kgl-marca div{display:none}.kgl-marca{min-width:0}}
+
+/* celular */
+@media(max-width:760px){
+.kgl-topo{display:none}
+.visual-2027 .top .topright{display:flex}.top .avatar{display:none}
+body.na-home .main>.top{display:flex}
+.main{padding:14px 14px 24px}
+.top h1{font-size:24px}.top .eyebrow{text-transform:none;letter-spacing:0;font-size:13px;color:var(--muted);font-weight:500;order:2}
+.top>div:first-child{display:flex;flex-direction:column}.top h1{order:1;margin:0 0 2px}.userline{display:none}
+.so-pc{display:none!important}.so-cel{display:initial!important}
+.hn-l1,.hn-l2{grid-template-columns:1fr;gap:12px;margin-bottom:12px}
+.hn-card{padding:16px;border-radius:20px}
+.hn-valor{font-size:34px;margin:10px 0 8px}
+.hn-caixa .hn-pill{margin-bottom:2px}
+.hn-gar .hn-topo{margin-bottom:4px}.hn-gar .hn-valor{font-size:26px;margin:4px 0}.hn-usado{color:var(--muted);font-size:12.5px}
+.hn-gar .hn-barra{height:7px;margin:8px 0 0}
+.hn-tit{font-size:14.5px}.hn-ico-g{width:24px;height:24px;padding:4px}
+.hn-meta .hn-topo{margin-bottom:6px}.hn-meta-cel{display:flex!important;align-items:center;gap:10px}.hn-meta-cel .hn-barra{flex:1;margin:4px 0}.hn-meta-cel .pct{color:var(--gold2);font-size:14px}
+.hn-meta .hn-lin{padding:8px 0 4px;font-size:13px}
+.home-acessos{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.home-acessos button,.home-acessos .home-link{padding:12px 6px;align-items:center;text-align:center;font-size:11.5px;gap:7px;border-radius:16px}
+.home-acessos button span{width:34px;height:34px;font-size:16px}
+.hn-venda img,.hn-sem{width:40px;height:40px}
+.app-barra{background:#111114ee;border-top:1px solid #ffffff10;padding:6px 8px calc(8px + env(safe-area-inset-bottom))}
+.app-barra button{color:#77726a;font-size:10.5px;gap:4px}.app-barra button .ic{width:22px;height:22px}.app-barra button.ativo{color:var(--gold2)}
+.app-barra .app-mais-grande{width:58px;height:58px;justify-self:center;border-radius:19px;background:linear-gradient(180deg,#e2c487,#b8914f);color:#17130b;margin-top:-26px;box-shadow:0 10px 26px #c9a45c44;justify-content:center}
+.app-barra .app-mais-grande{display:flex;align-items:center;padding:0}.app-barra .app-mais-grande .ic{width:26px;height:26px;margin:0;background:none!important;box-shadow:none!important;border-radius:0;color:#17130b}.app-barra .app-mais-grande .ic svg{stroke-width:2.4}
+.fin-abas{overflow-x:auto;flex-wrap:nowrap;margin-bottom:12px}.fin-abas button{white-space:nowrap;padding:8px 12px;font-size:13px}
+.gar-cards{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}.gar-cards .metric{padding:12px}.gar-cards .metric strong{font-size:16px}.gar-cards .metric label{font-size:11.5px}.gar-cards small.hn-pill{display:none}.gar-saldo{grid-column:1/-1}.gar-saldo small.hn-pill{display:inline-flex!important}.gar-saldo strong{font-size:32px}
+.gar-botoes-cel{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 12px}
+.gar-botoes-cel button{background:#ffffff08;border:1px solid #ffffff12;color:var(--ink);box-shadow:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;font-size:11.5px;border-radius:16px}
+.gar-botoes-cel button:first-child{background:#2b2618;border-color:#4b3d23}
+.gar-botoes-cel span{font-size:18px;color:var(--gold2)}
+.gar-mov .gar-botoes,.gar-mov .tablewrap{display:none}
+.gar-lista-cel{display:block}
+.gar-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #ffffff0b}.gar-item:first-child{border-top:0}.gar-item>div{flex:1;min-width:0}.gar-item b{display:block;font-size:14px}.gar-item small{color:var(--muted);font-size:12px}.gar-item>span:last-child{font-weight:700;white-space:nowrap;font-size:13.5px}
+.gar-item.sel{background:#ffffff06;border-radius:12px;padding:12px 8px;margin:0 -8px}
+.ficha-grade{grid-template-columns:1fr 1fr}
+}
+
 </style>
 </head>
 <body>
@@ -2313,6 +2488,382 @@ function renderHome() {
   };
   if (Array.isArray(window.ACC_CATEGORIAS) || typeof ACC_CATEGORIAS !== 'undefined') ['Caixas de som', 'Smartwatches e pulseiras'].forEach(c => { if (!ACC_CATEGORIAS.includes(c)) ACC_CATEGORIAS.splice(ACC_CATEGORIAS.length - 1, 0, c); });
 })();
+
+/* =====================================================================
+   NOVO VISUAL (30/12/2026)
+   - computador: abas no topo, botão Registrar e menu "Mais"
+   - página inicial em cartões: caixa, garantia e meta lado a lado,
+     gráfico de faturamento e lucro e as últimas vendas
+   - Financeiro com abas: Caixa da loja / Caixa da garantia / Ajustes
+   - garantia com ficha de cada uso (script SQL 9)
+   ===================================================================== */
+const IC = {
+  inicio: '<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>',
+  estoque: '<svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg>',
+  vendas: '<svg viewBox="0 0 24 24"><path d="M3.5 16.5l5-5 4 4 7-7"/><path d="M14.5 8.5h5v5"/></svg>',
+  mais: '<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+  mais2: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+  escudo: '<svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12l2.2 2.2 4.4-4.4"/></svg>',
+  seta: '<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',
+  sino: '<svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0112 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/></svg>',
+  carteira: '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 9.5h18M16 14h2"/></svg>',
+  fone: '<svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>',
+  grafico: '<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  globo: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>',
+  carrinho: '<svg viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10.6L20.5 7H7"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg>',
+  config: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>'
+};
+const MAIS_PAGINAS = [['purchases', 'Compras'], ['garantia', 'Caixa da garantia'], ['goals', 'Metas'], ['intelligence', 'KGL Intelligence'], ['suppliers', 'Fornecedores'], ['config', 'Configurações'], ['backup', 'Backup']];
+const GAR_RESP = { loja: 'Da loja', aparelho: 'Do aparelho', cliente: 'Do cliente', fornecedor: 'Do fornecedor' };
+const GAR_RESP_LONGO = { loja: 'Responsabilidade da loja', aparelho: 'Defeito do aparelho', cliente: 'Responsabilidade do cliente', fornecedor: 'Responsabilidade do fornecedor' };
+let garFichaOk = true, garSel = null, homeGrafModo = 'semana';
+
+const ehCelular = () => window.matchMedia('(max-width: 760px)').matches;
+function primeiroNome() {
+  const m = user?.user_metadata || {};
+  const n = m.name || m.full_name || m.nome || String(user?.email || '').split('@')[0].replace(/[._\d]+/g, ' ').trim().split(' ')[0] || '';
+  return n ? n.charAt(0).toUpperCase() + n.slice(1) : '';
+}
+/* "R$ 8.015,50" com os centavos menores */
+function valorGrande(v) {
+  const n = Number(v || 0), neg = n < 0, s = Math.abs(n).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const [i, c] = s.split(',');
+  return `<span class="vg-rs">${neg ? '− ' : ''}R$</span> <b>${i}</b><span class="vg-c">,${c}</span>`;
+}
+const rsCurto = v => 'R$ ' + Math.round(Number(v || 0)).toLocaleString('pt-BR');
+const dm = iso => { const [a, m, d] = String(iso || '').slice(0, 10).split('-'); return d ? d + '/' + m : '—'; };
+const vendaDe = id => sales.find(s => s.id === id);
+const aparelhoDaVenda = s => s && devices.find(d => d.sale_id === s.id);
+function canalDe(s) { return s ? (s.channel === 'Outro' ? (s.channel_other || 'Outro') : (s.channel || '')) : ''; }
+
+/* ---------------- topo do computador ---------------- */
+function montarTopo() {
+  if ($('kglTopo')) return;
+  const main = document.querySelector('.main'); if (!main) return;
+  const t = document.createElement('header'); t.id = 'kglTopo'; t.className = 'kgl-topo';
+  const aba = (p, txt) => `<button class="kgl-aba" data-page="${p}" onclick="showPage('${p}')">${txt}</button>`;
+  t.innerHTML = `<div class="kgl-marca" onclick="showPage('dashboard')"><img src="icone-192.png" alt=""><div><b>KGL</b><small>GESTÃO</small></div></div>
+    <nav class="kgl-abas">${aba('dashboard', 'Visão geral')}${aba('devices', 'Estoque')}${aba('sales', 'Vendas')}${aba('cash', 'Financeiro')}${aba('results', 'Relatórios')}${aba('accessories', 'Acessórios')}${aba('online', 'Loja online <i class="nav-badge" data-online-badge hidden></i>')}
+      <div class="kgl-mais-wrap"><button class="kgl-aba" id="kglMaisBtn" onclick="event.stopPropagation();$('kglMaisMenu').classList.toggle('aberto')">Mais <span class="ic">${IC.seta}</span></button>
+      <div class="kgl-mais-menu" id="kglMaisMenu">${MAIS_PAGINAS.map(([p, n]) => `<button data-page="${p}" onclick="$('kglMaisMenu').classList.remove('aberto');showPage('${p}')">${n}</button>`).join('')}<a href="../" target="_blank" rel="noopener">Ver o site ↗</a></div></div></nav>
+    <div class="kgl-direita"><button class="kgl-registrar" onclick="appNovo()"><span class="ic">${IC.mais2}</span> Registrar</button>
+      <div class="kgl-usuario" title="Sair" onclick="if(confirm('Sair do Gestão?'))$('logoutBtn').click()"><span class="kgl-av" id="kglAvatar">K</span><div><b id="kglNome"></b><small>Sair</small></div></div></div>`;
+  main.prepend(t);
+  document.addEventListener('click', () => $('kglMaisMenu')?.classList.remove('aberto'));
+}
+function atualizarTopo(p) {
+  if (!$('kglTopo')) return;
+  const nome = primeiroNome();
+  $('kglNome').textContent = nome || 'Equipe';
+  $('kglAvatar').textContent = (nome || 'K').charAt(0).toUpperCase();
+  const pag = p || document.querySelector('.page.active')?.id || 'dashboard';
+  document.querySelectorAll('#kglTopo .kgl-aba[data-page]').forEach(b => b.classList.toggle('active', b.dataset.page === pag || (b.dataset.page === 'cash' && pag === 'garantia')));
+  $('kglMaisBtn')?.classList.toggle('active', MAIS_PAGINAS.some(([x]) => x === pag && x !== 'garantia'));
+  document.body.classList.toggle('na-home', pag === 'dashboard');
+}
+
+/* ---------------- barra do celular com ícones ---------------- */
+function barraNova() {
+  const b = $('appBarra'); if (!b || b.dataset.nova) return;
+  b.dataset.nova = '1';
+  b.innerHTML = `<button data-ir="dashboard" onclick="appIr('dashboard')"><span class="ic">${IC.inicio}</span>Início</button>
+    <button data-ir="devices" onclick="appIr('devices')"><span class="ic">${IC.estoque}</span>Estoque</button>
+    <button class="app-mais-grande" onclick="appNovo()" aria-label="Registrar"><span class="ic">${IC.mais2}</span></button>
+    <button data-ir="sales" onclick="appIr('sales')"><span class="ic">${IC.vendas}</span>Vendas</button>
+    <button onclick="appMais()"><span class="ic">${IC.mais}</span>Mais</button>`;
+  const p = document.querySelector('.page.active')?.id;
+  b.querySelectorAll('[data-ir]').forEach(x => x.classList.toggle('ativo', x.dataset.ir === p));
+}
+
+/* ---------------- abas do Financeiro ---------------- */
+function abasFinanceiro(atual) {
+  return `<div class="fin-abas"><button class="${atual === 'cash' ? 'on' : ''}" onclick="showPage('cash')">Caixa da loja</button><button class="${atual === 'garantia' ? 'on g' : ''}" onclick="showPage('garantia')"><span class="ic">${IC.escudo}</span> Caixa da garantia</button><button onclick="showPage('cash');setTimeout(()=>$('ajustesBox')?.scrollIntoView({behavior:'smooth'}),60)">Ajustes</button></div>`;
+}
+function montarAbasCaixa() {
+  const c = $('cash'); if (!c || $('finAbasCaixa')) return;
+  const d = document.createElement('div'); d.id = 'finAbasCaixa'; d.innerHTML = abasFinanceiro('cash'); c.prepend(d);
+}
+
+/* ---------------- gráfico de linhas (SVG) ---------------- */
+function graficoLinhas(series, labels, opts = {}) {
+  const W = opts.w || 760, H = opts.h || 250, pl = 42, pr = 18, pt = 26, pb = 28;
+  const max = Math.max(1, ...series.flatMap(s => s.valores)) * 1.12;
+  const bruto = max / 4, pot = Math.pow(10, Math.floor(Math.log10(bruto))), passo = [1, 2, 2.5, 5, 10].map(m => m * pot).find(v => v >= bruto);
+  const topo = Math.ceil(max / passo) * passo;
+  const n = labels.length, x = i => pl + (n < 2 ? (W - pl - pr) / 2 : i * (W - pl - pr) / (n - 1)), y = v => pt + (H - pt - pb) * (1 - v / topo);
+  const curva = vs => vs.map((v, i) => [x(i), y(v)]).reduce((p, [a, b], i, arr) => {
+    if (!i) return `M${a},${b}`;
+    const [pa, pb2] = arr[i - 1], cx = (pa + a) / 2;
+    return p + ` C${cx},${pb2} ${cx},${b} ${a},${b}`;
+  }, '');
+  let g = '';
+  for (let v = 0; v <= topo; v += passo) g += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" class="gl-grade"/><text x="${pl - 8}" y="${y(v) + 4}" text-anchor="end" class="gl-eixo">${v >= 1000 ? (v / 1000).toLocaleString('pt-BR') + 'k' : v}</text>`;
+  const pulo = Math.ceil(n / (opts.maxRotulos || 8));
+  labels.forEach((l, i) => { if (i !== n - 1 && (i % pulo || n - 1 - i < pulo)) return; g += `<text x="${x(i)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}" class="gl-eixo">${l}</text>`; });
+  series.forEach((s, k) => {
+    const d = curva(s.valores);
+    g += `<defs><linearGradient id="glg${k}${opts.id || ''}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.cor}" stop-opacity=".28"/><stop offset="1" stop-color="${s.cor}" stop-opacity="0"/></linearGradient></defs>`;
+    if (n > 1) g += `<path d="${d} L${x(n - 1)},${y(0)} L${x(0)},${y(0)} Z" fill="url(#glg${k}${opts.id || ''})"/>`;
+    g += `<path d="${d}" fill="none" stroke="${s.cor}" stroke-width="2.6" stroke-linecap="round"/>`;
+    const im = opts.marcarUltimo ? n - 1 : s.valores.indexOf(Math.max(...s.valores));
+    if (s.valores[im] > 0 || opts.marcarUltimo) {
+      const tx = rsCurto(s.valores[im]), lw = tx.length * 7.4 + 20, cxp = Math.min(W - pr - lw / 2, Math.max(pl + lw / 2, x(im)));
+      g += `<circle cx="${x(im)}" cy="${y(s.valores[im])}" r="5" fill="#0b0b0d" stroke="${s.cor}" stroke-width="2.4"/>
+        <rect x="${cxp - lw / 2}" y="${y(s.valores[im]) - 34}" width="${lw}" height="22" rx="11" class="gl-tip"/><text x="${cxp}" y="${y(s.valores[im]) - 19}" text-anchor="middle" class="gl-tip-t">${k ? '+ ' : ''}${tx}</text>`;
+    }
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" class="gl-svg">${g}</svg>`;
+}
+function dadosHome(modo) {
+  const hoje = new Date(xHoje() + 'T12:00:00'), labels = [], fat = [], luc = [];
+  if (modo === 'mes') {
+    for (let i = 5; i >= 0; i--) {
+      const d = new Date(hoje.getFullYear(), hoje.getMonth() - i, 1), ym = d.toISOString().slice(0, 7), r = resultadoMes(ym);
+      labels.push(MESES[d.getMonth()].slice(0, 3)); fat.push(r.faturamento); luc.push(Math.max(0, r.lucro));
+    }
+  } else {
+    const ini = new Date(hoje); ini.setDate(ini.getDate() - ((ini.getDay() + 6) % 7)); // segunda-feira
+    for (let i = 7; i >= 0; i--) {
+      const a = new Date(ini); a.setDate(a.getDate() - 7 * i); const b = new Date(a); b.setDate(b.getDate() + 6);
+      const ia = a.toISOString().slice(0, 10), ib = b.toISOString().slice(0, 10);
+      const ss = sales.filter(s => s.sale_date >= ia && s.sale_date <= ib);
+      labels.push(dm(ia)); fat.push(ss.reduce((t, s) => t + Number(s.total_amount || 0), 0)); luc.push(Math.max(0, ss.reduce((t, s) => t + lucroVenda(s), 0)));
+    }
+  }
+  return { labels, fat, luc };
+}
+window.homeGrafico = m => { homeGrafModo = m; desenharGraficoHome(); };
+function desenharGraficoHome() {
+  const box = $('hnGrafico'); if (!box) return;
+  const { labels, fat, luc } = dadosHome(homeGrafModo);
+  if (!box.clientWidth) { requestAnimationFrame(() => box.clientWidth && desenharGraficoHome()); return; }
+  const w = Math.max(300, Math.round(box.clientWidth));
+  box.innerHTML = graficoLinhas([{ valores: fat, cor: '#c9a45c' }, { valores: luc, cor: '#7fd19b' }], labels, { id: 'home', w, h: ehCelular() ? 200 : 250, maxRotulos: w < 500 ? 4 : 8 });
+  document.querySelectorAll('.hn-modo button').forEach(b => b.classList.toggle('on', b.dataset.m === homeGrafModo));
+}
+
+/* ---------------- página inicial nova ---------------- */
+function montarHomeNova() {
+  const h = $('homeSimples'); if (!h || h.dataset.novo) return;
+  h.dataset.novo = '1';
+  const badges = ACESSOS.map(([p, i, t]) => `<button onclick="showPage('${p}')"><span>${i}</span>${t}<i class="home-badge" data-badge="${p}" hidden></i></button>`).join('');
+  h.innerHTML = `
+  <div class="hn-l1">
+    <div class="hn-card hn-caixa" onclick="showPage('cash')">
+      <div class="hn-topo"><span class="hn-tit">Dinheiro em caixa</span><button class="hn-edit" title="Ajustar o dinheiro em caixa" onclick="event.stopPropagation();ajustarCaixa()">✎</button></div>
+      <span class="hn-pill ouro">● Disponível para comprar</span>
+      <strong class="hn-valor" id="hCaixa"></strong><small id="hCaixaInfo" class="hn-esconde"></small>
+      <div class="hn-linhas">
+        <div class="hn-lin clicavel" title="Ajustar o lucro acumulado" onclick="event.stopPropagation();ajustarLucro()"><span>Lucro acumulado ✎</span><b id="hLucro"></b></div>
+        <small id="hLucroInfo" class="hn-sub"></small>
+        <div class="hn-lin"><span>A receber (parcelas)</span><b id="hnReceber"></b></div>
+        <div class="hn-lin so-pc"><span id="hnEstoqueTxt">Estoque a custo</span><b id="hnEstoque"></b></div>
+      </div>
+    </div>
+    <div class="hn-card hn-gar" onclick="showPage('garantia')">
+      <div class="hn-topo"><span class="hn-tit"><span class="hn-ico-g ic">${IC.escudo}</span>Caixa da garantia</span><button class="hn-abrir" onclick="event.stopPropagation();showPage('garantia')">Abrir →</button></div>
+      <div class="hn-gar-val"><strong class="hn-valor" id="hGarantia"></strong><span class="hn-pill so-pc">Separado do caixa da loja</span><span class="hn-usado so-cel" id="hnGarUsadoCel"></span></div>
+      <small id="hGarantiaInfo" class="hn-esconde"></small>
+      <div class="hn-barra"><i id="hnGarBarra"></i></div>
+      <div class="hn-leg so-pc"><span><i class="d ouro"></i><span id="hnGarDisp"></span></span><span><i class="d verm"></i><span id="hnGarUsado"></span></span><span class="dir" id="hnGarTotal"></span></div>
+      <div id="hnGarUltimo" class="so-pc"></div>
+      <div class="hn-botoes so-pc"><button onclick="event.stopPropagation();garantiaForm('reserva')">＋ Reservar do caixa</button><button class="secondary" onclick="event.stopPropagation();garantiaForm('uso')">− Usar garantia</button><button class="secondary" onclick="event.stopPropagation();garantiaForm('liberacao')">↩ Devolver</button></div>
+    </div>
+    <div class="hn-card hn-meta" id="hnMeta"></div>
+  </div>
+  <div class="hn-l2">
+    <div class="hn-card hn-graf"><div class="hn-topo"><span class="hn-tit">Faturamento e lucro</span><div class="hn-modo"><button data-m="semana" onclick="homeGrafico('semana')">Por semana</button><button data-m="mes" onclick="homeGrafico('mes')">Por mês</button></div></div>
+      <div class="hn-legenda"><span><i class="d ouro"></i>Faturamento</span><span><i class="d verde"></i>Lucro</span></div><div id="hnGrafico"></div></div>
+    <div class="hn-card hn-vendas"><div class="hn-topo"><span class="hn-tit">Últimas vendas</span><button class="hn-abrir" onclick="showPage('sales')">Ver todas →</button></div><div id="hnVendas"></div></div>
+  </div>
+  <h3 class="home-sub">Acessos rápidos</h3>
+  <div class="home-acessos">${badges}</div>
+  <div id="homeMeta" class="hn-esconde"></div>`;
+}
+function pillVenda(s) {
+  if (typeof temCrediario === 'function' && temCrediario(s.id)) {
+    const ps = parcelas.filter(p => p.sale_id === s.id && p.tipo === 'parcela'), pagas = ps.filter(p => p.pago).length;
+    if (ps.length && pagas < ps.length) return `<span class="hn-st amar">Parcela ${pagas + 1} de ${ps.length}</span>`;
+  }
+  return s.payment_status === 'paid' ? '<span class="hn-st verde">Recebido</span>' : '<span class="hn-st amar">A receber</span>';
+}
+function desenharHomeNova() {
+  if (!$('hnMeta')) return;
+  const c = calc(), r = garantiaResumo();
+  $('hCaixa').innerHTML = valorGrande(c.cash);
+  $('hLucro').textContent = money(lucroAcumulado());
+  $('hnReceber').textContent = money(c.pending);
+  const un = devices.filter(d => d.status === 'in_stock' || d.status === 'reserved').length;
+  $('hnEstoqueTxt').textContent = `Estoque a custo · ${un} ${un === 1 ? 'aparelho' : 'aparelhos'}`;
+  $('hnEstoque').textContent = money(c.stock);
+  /* garantia */
+  if (garantiaOk) {
+    $('hGarantia').innerHTML = valorGrande(r.saldo);
+    const base = r.saldo + r.usado, pct = base > 0 ? r.saldo / base * 100 : 100;
+    $('hnGarBarra').style.width = Math.max(0, Math.min(100, pct)).toFixed(1) + '%';
+    $('hnGarDisp').textContent = 'Disponível ' + money(r.saldo);
+    $('hnGarUsado').textContent = 'Usado ' + money(r.usado);
+    $('hnGarTotal').textContent = 'Guardado no total ' + money(r.entrou);
+    $('hnGarUsadoCel').textContent = r.usado ? 'usado ' + money(r.usado) : '';
+    const u = garantia.find(m => m.tipo === 'uso');
+    if (u) {
+      const s = vendaDe(u.sale_id), d = aparelhoDaVenda(s);
+      $('hnGarUltimo').innerHTML = `<div class="hn-ult"><span class="hn-ult-ic">−</span><div><b>${esc(u.solucao || u.descricao || 'Uso da garantia')}${d ? ' · ' + esc(nomeAparelho(d)) : ''}</b><small>${esc([s?.customer, xDataBR(u.data), u.responsabilidade ? GAR_RESP_LONGO[u.responsabilidade] : ''].filter(Boolean).join(' · '))}</small></div><span class="neg">− ${money(u.valor)}</span></div>`;
+    } else $('hnGarUltimo').innerHTML = `<div class="hn-ult vazio"><div><b>Nenhum uso da garantia ainda</b><small>Quando precisar, toque em “Usar garantia” e descreva o que foi feito.</small></div></div>`;
+  } else {
+    $('hGarantia').textContent = '—';
+    $('hnGarUltimo').innerHTML = '<div class="hn-ult vazio"><div><b>Caixa da garantia desativado</b><small>Rode o script SQL 8 no Supabase.</small></div></div>';
+  }
+  /* meta */
+  const ym = xHoje().slice(0, 7), g = metaDoMes(ym), alvo = Number(g?.profit_target || 0), rm = resultadoMes(ym);
+  const pct = alvo ? rm.lucro / alvo * 100 : 0, pc = Math.max(0, Math.min(100, pct));
+  const arco = (raio, frac) => { const a0 = Math.PI, a1 = Math.PI * (1 - frac); return `M${100 - raio},100 A${raio},${raio} 0 0 1 ${(100 + raio * Math.cos(a1)).toFixed(2)},${(100 - raio * Math.sin(a1)).toFixed(2)}`; };
+  $('hnMeta').innerHTML = `<div class="hn-topo"><span class="hn-tit">Meta de ${MESES[Number(ym.slice(5)) - 1]}</span><button class="hn-abrir" onclick="definirMeta()">${alvo ? '✎ Alterar' : '🎯 Definir'}</button></div>
+    ${alvo ? `<div class="hn-gauge so-pc"><svg viewBox="0 0 200 112"><defs><linearGradient id="hnGg" x1="0" x2="1"><stop offset="0" stop-color="#8a6c38"/><stop offset="1" stop-color="#e9cf94"/></linearGradient></defs>
+      <path d="${arco(82, 1)}" class="g-fundo"/>${pc > 0 ? `<path d="${arco(82, pc / 100)}" class="g-valor"/>` : ''}</svg><div class="hn-gauge-txt"><b>${Math.max(0, Math.floor(pct))}%</b><small>da meta de lucro</small></div></div>
+      <div class="hn-meta-cel so-cel"><div class="hn-barra ouro"><i style="width:${pc.toFixed(1)}%"></i></div><b class="pct">${Math.max(0, Math.floor(pct))}%</b></div>
+      <div class="hn-lin"><span>Lucro do mês</span><b>${money(rm.lucro)} de ${money(alvo)}</b></div>
+      <small class="hn-sub">${pct >= 100 ? `Meta batida! ${money(rm.lucro - alvo)} acima 🎉` : `Faltam <b class="ouro-t">${money(Math.max(0, alvo - rm.lucro))}</b>`} · ${rm.vendas} ${rm.vendas === 1 ? 'venda' : 'vendas'} no mês</small>`
+    : `<p class="hn-sub" style="margin-top:14px">Lucro até agora: <b>${money(rm.lucro)}</b> em ${rm.vendas} ${rm.vendas === 1 ? 'venda' : 'vendas'}. Defina uma meta para acompanhar o progresso.</p>`}`;
+  /* últimas vendas */
+  const ult = [...sales].sort((a, b) => String(b.sale_date).localeCompare(String(a.sale_date)) || String(b.created_at || '').localeCompare(String(a.created_at || ''))).slice(0, 5);
+  $('hnVendas').innerHTML = ult.map(s => {
+    const d = aparelhoDaVenda(s), foto = d && devicePhotoUrls[d.id];
+    return `<div class="hn-venda" onclick="viewSale('${s.id}')">${foto ? `<img src="${foto}" alt="">` : `<span class="hn-sem ic">${IC.estoque}</span>`}
+      <div class="hn-v-txt"><b>${esc(d ? [nomeAparelho(d), d.storage].filter(Boolean).join(' · ') : 'Aparelho')}</b><small>${esc([s.customer, canalDe(s), dm(s.sale_date)].filter(Boolean).join(' · '))}</small></div>
+      <div class="hn-v-dir"><b>${money(s.total_amount)}</b>${pillVenda(s)}</div></div>`;
+  }).join('') || '<p class="empty">Nenhuma venda ainda.</p>';
+  desenharGraficoHome();
+}
+
+/* ---------------- caixa da garantia com ficha ---------------- */
+function linhaVendaGar(m) {
+  const s = vendaDe(m.sale_id), d = aparelhoDaVenda(s);
+  return s ? [d ? nomeAparelho(d) : 'Aparelho', s.customer].filter(Boolean).join(' · ') : '—';
+}
+function fichaHtml(m) {
+  if (!m) return `<div class="hn-topo"><span class="hn-tit">O que dá para fazer</span></div>
+    <div class="gar-ajuda"><div><span class="gi">＋</span><div><b>Reservar do caixa</b><small>Tira do caixa da loja e guarda para a garantia. Não muda o lucro.</small></div></div>
+    <div><span class="gi">＋</span><div><b>Saldo já separado</b><small>Para o dinheiro que já estava guardado fora do caixa.</small></div></div>
+    <div><span class="gi verm">−</span><div><b>Usar garantia</b><small>Peça, conserto, troca ou devolução. Você descreve o problema, a causa e o que foi feito.</small></div></div>
+    <div><span class="gi">↩</span><div><b>Devolver ao caixa</b><small>Volta para o caixa da loja o que não foi usado.</small></div></div></div>`;
+  const s = vendaDe(m.sale_id), d = aparelhoDaVenda(s), foto = d && devicePhotoUrls[d.id];
+  const campo = (rot, v) => `<div class="ficha"><span>${rot}</span><p>${v ? esc(v) : '<i class="muted">Não descrito ainda</i>'}</p></div>`;
+  return `<div class="hn-topo"><span class="hn-tit">Ficha da garantia</span>${m.responsabilidade ? `<span class="gar-resp ${m.responsabilidade}">${GAR_RESP_LONGO[m.responsabilidade]}</span>` : ''}</div>
+    ${s ? `<div class="ficha-topo">${foto ? `<img src="${foto}" alt="">` : `<span class="hn-sem ic">${IC.estoque}</span>`}<div><b>${esc(d ? [nomeAparelho(d), d.storage, d.color].filter(Boolean).join(' · ') : 'Aparelho')}</b><small>${esc([s.customer, 'vendido em ' + xDataBR(s.sale_date), canalDe(s) ? 'pela ' + canalDe(s) : ''].filter(Boolean).join(' · '))}</small></div></div>` : ''}
+    ${campo('Problema relatado', m.problema)}${campo('Causa', m.causa)}${campo('O que foi feito', m.solucao || m.descricao)}
+    <div class="ficha-grade"><div><span>Onde</span><b>${esc(m.local || '—')}</b></div><div><span>Data</span><b>${xDataBR(m.data)}</b></div><div><span>Custo</span><b class="neg">${money(m.valor)}</b></div></div>
+    ${m.aprendizado ? `<div class="aprendizado">💡 <b>Para não repetir:</b> ${esc(m.aprendizado)}</div>` : ''}
+    <div class="ficha-acoes"><button class="secondary" onclick="garantiaFicha('${m.id}')">✎ Editar ficha</button><button class="secondary" onclick="garantiaDesfazer('${m.id}')">Desfazer</button></div>`;
+}
+window.garVer = id => { garSel = id; renderGarantia(); if (ehCelular()) setTimeout(() => $('garFicha')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); };
+renderGarantia = window.renderGarantia = function () {
+  const sec = $('garantia'); if (!sec) return;
+  if (!garantiaOk) { sec.innerHTML = abasFinanceiro('garantia') + '<div class="panel"><h2>Caixa da garantia</h2><p class="notice">Para ativar, rode o script <b>8-supabase-garantia-ajustes.sql</b> no Supabase (SQL Editor) e recarregue o Gestão.</p></div>'; return; }
+  const r = garantiaResumo(), usos = garantia.filter(m => m.tipo === 'uso');
+  if (!garantia.some(m => m.id === garSel && m.tipo === 'uso')) garSel = usos[0]?.id || null;
+  /* saldo ao longo do tempo */
+  const asc = [...garantia].sort((a, b) => String(a.data).localeCompare(String(b.data)) || String(a.created_at || '').localeCompare(String(b.created_at || '')));
+  const pts = []; let saldo = 0;
+  asc.forEach(m => { saldo += (m.tipo === 'uso' || m.tipo === 'liberacao' ? -1 : 1) * Number(m.valor || 0); const k = dm(m.data); if (pts.length && pts[pts.length - 1][0] === k) pts[pts.length - 1][1] = saldo; else pts.push([k, saldo]); });
+  if (pts.length === 1) pts.unshift(['início', 0]);
+  const tipoPill = m => ({ uso: '<span class="tipo-g uso">− Usado</span>', reserva: '<span class="tipo-g res">＋ Reservado</span>', entrada: '<span class="tipo-g ent">＋ Saldo já separado</span>', liberacao: '<span class="tipo-g lib">↩ Devolvido</span>' })[m.tipo] || m.tipo;
+  const sel = garantia.find(m => m.id === garSel);
+  sec.innerHTML = abasFinanceiro('garantia') + `
+    <div class="cards gar-cards">
+      <div class="metric gar-saldo"><label>Saldo da garantia</label><strong>${valorGrande(r.saldo)}</strong><small class="hn-pill">Não entra no dinheiro em caixa</small></div>
+      <div class="metric"><label>Guardado no total</label><strong>${money(r.entrou)}</strong><small class="hn-pill ouro">reservas + saldo já separado</small></div>
+      <div class="metric"><label>Usado em garantias</label><strong class="neg">${money(r.usado)}</strong><small class="hn-pill">${usos.length} ${usos.length === 1 ? 'uso' : 'usos'}</small></div>
+      <div class="metric"><label>Devolvido ao caixa</label><strong>${money(r.devolvido)}</strong><small class="hn-pill">reservas que sobraram</small></div></div>
+    <div class="gar-botoes-cel"><button onclick="garantiaForm('reserva')"><span>＋</span>Reservar</button><button onclick="garantiaForm('entrada')"><span>＋</span>Já separado</button><button onclick="garantiaForm('uso')"><span>−</span>Usar</button><button onclick="garantiaForm('liberacao')"><span>↩</span>Devolver</button></div>
+    <div class="gar-grade">
+      <div class="panel gar-mov"><div class="panelhead"><h2>Movimentos da garantia</h2><div class="gar-botoes"><button onclick="garantiaForm('reserva')">＋ Reservar do caixa</button><button class="secondary" onclick="garantiaForm('entrada')">＋ Saldo já separado</button><button class="secondary" onclick="garantiaForm('uso')">− Usar garantia</button><button class="secondary" onclick="garantiaForm('liberacao')">↩ Devolver</button></div></div>
+        ${pts.length > 1 ? `<div class="gar-graf">${graficoLinhas([{ valores: pts.map(p => Math.max(0, p[1])), cor: '#c9a45c' }], pts.map(p => p[0]), { id: 'gar', w: ehCelular() ? 360 : 860, h: ehCelular() ? 170 : 190, marcarUltimo: true, maxRotulos: ehCelular() ? 4 : 8 })}</div>` : ''}
+        <div class="tablewrap"><table class="gar-tab"><thead><tr><th>Data</th><th>Tipo</th><th>O que foi feito</th><th>Venda</th><th style="text-align:right">Valor</th><th></th></tr></thead><tbody>${garantia.map(m => {
+          const sai = m.tipo === 'uso' || m.tipo === 'liberacao';
+          return `<tr class="${m.tipo === 'uso' ? 'clicavel' : ''} ${m.id === garSel ? 'sel' : ''}" ${m.tipo === 'uso' ? `onclick="garVer('${m.id}')"` : ''}><td>${xDataBR(m.data)}</td><td>${tipoPill(m)}</td>
+            <td class="quebra"><b>${esc(m.solucao || m.descricao || GAR_TIPOS[m.tipo] || '—')}</b>${m.tipo === 'uso' ? `<br><small class="muted">${m.problema ? esc(m.problema) : 'Ver ficha →'}</small>` : ''}</td>
+            <td>${esc(linhaVendaGar(m))}</td><td style="text-align:right" class="${sai ? 'neg' : 'pos'}">${sai ? '−' : '+'} ${money(m.valor)}</td>
+            <td>${m.tipo === 'uso' ? '' : `<button class="secondary mini" onclick="event.stopPropagation();garantiaDesfazer('${m.id}')">Desfazer</button>`}</td></tr>`;
+        }).join('') || '<tr><td colspan="6" class="empty">Nenhum lançamento ainda. Comece com “Saldo já separado” para o valor que vocês já guardaram.</td></tr>'}</tbody></table></div>
+        <div class="gar-lista-cel">${garantia.map(m => { const sai = m.tipo === 'uso' || m.tipo === 'liberacao'; return `<div class="gar-item ${m.id === garSel ? 'sel' : ''}" ${m.tipo === 'uso' ? `onclick="garVer('${m.id}')"` : ''}><span class="gi ${sai ? 'verm' : ''}">${m.tipo === 'liberacao' ? '↩' : sai ? '−' : '＋'}</span><div><b>${esc(m.solucao || m.descricao || GAR_TIPOS[m.tipo])}</b><small>${esc([linhaVendaGar(m) !== '—' ? linhaVendaGar(m) : '', dm(m.data)].filter(Boolean).join(' · '))}</small></div><span class="${sai ? 'neg' : 'pos'}">${sai ? '−' : '+'} ${money(m.valor)}</span></div>`; }).join('') || '<p class="empty">Nenhum lançamento ainda.</p>'}</div>
+      </div>
+      <div class="panel gar-ficha" id="garFicha">${fichaHtml(sel)}</div>
+    </div>`;
+};
+
+/* formulário do uso da garantia, com a ficha */
+function garantiaFicha(id) {
+  if (precisaSQL8()) return;
+  const m = id ? garantia.find(x => x.id === id) : null;
+  const saldoLivre = garantiaResumo().saldo + (m ? Number(m.valor) : 0);
+  const vendas = sales.slice().sort((a, b) => String(b.sale_date).localeCompare(String(a.sale_date))).map(s => { const d = aparelhoDaVenda(s); return `<option value="${s.id}" ${m?.sale_id === s.id ? 'selected' : ''}>${xDataBR(s.sale_date)} · ${esc(s.customer || 'Cliente')} · ${esc(d ? nomeAparelho(d) : 'aparelho')}</option>`; }).join('');
+  const v = k => esc(m?.[k] || '');
+  const html = `<p class="notice">${m ? 'Descreva o que aconteceu nessa garantia.' : `Gasto com peça, conserto, troca ou devolução, pago com o caixa da garantia (saldo ${money(saldoLivre)}). Diminui o lucro acumulado.`}</p>
+    <div class="formgrid">
+    <div class="field"><label>Custo (R$)</label><input name="valor" type="number" min="0.01" step="0.01" required value="${m ? Number(m.valor).toFixed(2) : ''}"></div>
+    <div class="field"><label>Data</label><input name="data" type="date" required value="${m?.data || xHoje()}"></div>
+    <div class="field full"><label>Venda / cliente</label><select name="sale_id"><option value="">— não ligar a uma venda —</option>${vendas}</select></div>
+    <div class="field full"><label>Problema relatado</label><input name="problema" value="${v('problema')}" placeholder="Ex.: parou de carregar alguns dias depois da compra"></div>
+    <div class="field full"><label>Causa</label><textarea name="causa" rows="2" placeholder="Ex.: o carregador de baixa qualidade que fornecemos danificou a placa de carregamento">${v('causa')}</textarea></div>
+    <div class="field full"><label>O que foi feito</label><input name="solucao" required value="${esc(m?.solucao || m?.descricao || '')}" placeholder="Ex.: reparo na placa de carregamento"></div>
+    <div class="field"><label>Onde foi feito</label><input name="local" value="${v('local')}" placeholder="Ex.: assistência técnica parceira"></div>
+    <div class="field"><label>Responsabilidade</label><select name="responsabilidade"><option value="">— escolher —</option>${Object.entries(GAR_RESP).map(([k, t]) => `<option value="${k}" ${m?.responsabilidade === k ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+    <div class="field full"><label>Para não repetir (opcional)</label><input name="aprendizado" value="${v('aprendizado')}" placeholder="Ex.: trocar o fornecedor de carregadores"></div></div>`;
+  xModal(m ? 'Ficha da garantia' : 'Usar a garantia', html, async d => {
+    const valor = Math.round(Number(d.valor) * 100) / 100;
+    if (!(valor > 0)) throw new Error('Informe o custo.');
+    if (!d.solucao?.trim()) throw new Error('Escreva o que foi feito.');
+    if (valor > saldoLivre + 0.001) throw new Error('O valor é maior que o saldo da garantia (' + money(saldoLivre) + ').');
+    const t = x => (x || '').trim() || null;
+    const base = { valor, data: d.data, sale_id: d.sale_id || null, descricao: t(d.solucao) };
+    const ficha = { problema: t(d.problema), causa: t(d.causa), solucao: t(d.solucao), local: t(d.local), responsabilidade: d.responsabilidade || null, aprendizado: t(d.aprendizado) };
+    const gravar = linha => m ? sb.from('kgl_garantia').update(linha).eq('store_id', storeId).eq('id', m.id) : sb.from('kgl_garantia').insert({ store_id: storeId, tipo: 'uso', created_by: user.id, ...linha }).select().single();
+    let res = await gravar({ ...base, ...ficha });
+    if (res.error && /column|coluna|schema cache|PGRST204|42703/i.test((res.error.message || '') + (res.error.code || ''))) {
+      garFichaOk = false;
+      const resumo = [ficha.problema && 'Problema: ' + ficha.problema, ficha.causa && 'Causa: ' + ficha.causa, ficha.local && 'Onde: ' + ficha.local].filter(Boolean).join(' · ');
+      res = await gravar({ ...base, descricao: [base.descricao, resumo].filter(Boolean).join(' — ') });
+      if (!res.error) setTimeout(() => toast('Salvo. Para guardar a ficha completa, rode o script SQL 9 no Supabase.'), 600);
+    }
+    if (res.error) throw res.error;
+    if (!m && res.data?.id) garSel = res.data.id;
+    await loadAll();
+  }, m ? 'Salvar ficha' : 'Salvar');
+}
+window.garantiaFicha = garantiaFicha;
+{
+  const gfOriginal = garantiaForm;
+  garantiaForm = window.garantiaForm = function (tipo) { return tipo === 'uso' ? garantiaFicha() : gfOriginal.apply(this, arguments); };
+}
+/* desfazer um uso não deixa ficha selecionada solta */
+{
+  const gdOriginal = garantiaDesfazer;
+  garantiaDesfazer = window.garantiaDesfazer = async function (id) { if (garSel === id) garSel = null; return gdOriginal.apply(this, arguments); };
+}
+
+/* ---------------- ligações ---------------- */
+{
+  const rhOriginal = renderHome;
+  renderHome = window.renderHome = function () {
+    montarHomeNova();
+    rhOriginal.apply(this, arguments);
+    try { desenharHomeNova(); montarTopo(); montarAbasCaixa(); barraNova(); atualizarTopo(); } catch (e) { console.error(e); }
+  };
+  const spOriginal = showPage;
+  window.showPage = showPage = function (p) {
+    spOriginal.apply(this, arguments);
+    if (p === 'dashboard' && $('pageTitle')) $('pageTitle').textContent = primeiroNome() ? `Olá, ${primeiroNome()} 👋` : 'Visão geral';
+    if ($('storeName')) $('storeName').textContent = p === 'dashboard' ? 'Resumo da KGL Store' : 'KGL Gestão';
+    atualizarTopo(p);
+    if (p === 'dashboard') setTimeout(desenharGraficoHome, 30);
+    document.querySelectorAll('#appBarra [data-ir]').forEach(x => x.classList.toggle('ativo', x.dataset.ir === p));
+  };
+  let tGraf = null;
+  window.addEventListener('resize', () => { clearTimeout(tGraf); tGraf = setTimeout(desenharGraficoHome, 200); });
+  const iniciarVisual = () => { montarTopo(); barraNova(); atualizarTopo(); document.documentElement.classList.add('visual-2027'); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciarVisual); else iniciarVisual();
+}
 
 </script>
 </body>

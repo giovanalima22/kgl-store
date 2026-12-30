@@ -2,7 +2,7 @@
    Sempre busca a versão nova do servidor, sem usar cópia guardada pelo
    navegador. A cópia salva aqui só é usada quando está sem internet.
    Dados (Supabase) nunca passam por aqui. */
-const CACHE = 'kgl-gestao-v2';
+const CACHE = 'kgl-gestao-v3';
 const BASE = ['./', './index.html', './manifest.json', './icone-192.png', './icone-512.png'];
 
 self.addEventListener('install', e => {
