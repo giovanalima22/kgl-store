@@ -521,6 +521,13 @@ body.na-home .main>.top{display:flex}
 /* janelas sempre por cima do topo fixo */
 .modal{z-index:80!important}.toast{z-index:90!important}.app-folha{z-index:85!important}.kgl-topo{z-index:15}
 body:has(.modal.open) .kgl-topo{visibility:hidden}
+/* arrastar fotos */
+#existingPhotoPreview .photo-thumb{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#existingPhotoPreview .photo-thumb img{pointer-events:none;-webkit-user-drag:none}
+.foto-card.arrastando{opacity:.3}
+.foto-fantasma{position:fixed!important;left:0;top:0;z-index:200;pointer-events:none;box-shadow:0 18px 40px #000a;border:2px solid var(--gold);cursor:grabbing}
+.dica-arrastar{color:var(--gold2);font-weight:600}
+.foto-enviando{color:var(--gold2);font-size:13px;font-weight:600}
 
 </style>
 </head>
@@ -3160,6 +3167,120 @@ function montarCalcPreco() {
   const ofp = openForm;
   openForm = window.openForm = function () { const r = ofp.apply(this, arguments); try { setTimeout(montarCalcPreco, 0); } catch (e) {} return r; };
   if (typeof openDeviceEdit === 'function') { const ode = openDeviceEdit; openDeviceEdit = window.openDeviceEdit = function () { const r = ode.apply(this, arguments); setTimeout(montarCalcPreco, 50); return r; }; }
+}
+
+/* =====================================================================
+   FOTOS: segurar e arrastar para mudar a ordem + envio na hora
+   - computador: clica e arrasta a foto
+   - celular: segura a foto um instante e arrasta
+   - na edição do aparelho, escolheu a foto no arquivo, ela já sobe
+   ===================================================================== */
+const caminhoDoCard = c => { const b = c.querySelector('.foto-excluir'); const m = b && b.getAttribute('onclick').match(/fotoExcluir\('((?:\\.|[^'])*)'\)/); return m ? m[1].replace(/\\'/g, "'").replace(/\\\\/g, '\\') : null; };
+{
+  const rep = renderExistingPhotos;
+  renderExistingPhotos = window.renderExistingPhotos = function () {
+    rep.apply(this, arguments);
+    const box = $('existingPhotoPreview'); if (!box) return;
+    box.querySelectorAll('.foto-card').forEach(c => { c.dataset.path = caminhoDoCard(c) || ''; });
+    box.querySelectorAll('.photo-group > small').forEach(s => { if (!s.querySelector('.dica-arrastar')) s.insertAdjacentHTML('beforeend', ' <b class="dica-arrastar">Dica: segure e arraste a foto para mudar a ordem.</b>'); });
+  };
+}
+let arr = null;
+document.addEventListener('touchmove', e => { if (arr?.ativo) e.preventDefault(); }, { passive: false });
+document.addEventListener('pointerdown', e => {
+  const th = e.target.closest?.('#existingPhotoPreview .photo-thumb'); if (!th || e.button > 0) return;
+  const card = th.closest('.foto-card'), row = card?.closest('.photo-row'); if (!card || !row || row.children.length < 2) return;
+  arr = { card, row, x0: e.clientX, y0: e.clientY, id: e.pointerId, toque: e.pointerType !== 'mouse', ativo: false, ordem0: [...row.children].map(c => c.dataset.path).join('|') };
+  if (arr.toque) arr.timer = setTimeout(() => ativarArraste(e.clientX, e.clientY), 280);
+  if (!arr.toque) e.preventDefault();
+});
+function ativarArraste(x, y) {
+  if (!arr || arr.ativo) return;
+  arr.ativo = true;
+  const r = arr.card.getBoundingClientRect();
+  const g = arr.card.querySelector('.photo-thumb').cloneNode(true); g.className = 'photo-thumb foto-fantasma';
+  g.style.width = r.width + 'px'; g.style.height = arr.card.querySelector('.photo-thumb').offsetHeight + 'px';
+  document.body.appendChild(g); arr.ghost = g; arr.dx = x - r.left; arr.dy = y - r.top;
+  arr.card.classList.add('arrastando');
+  moverFantasma(x, y);
+  if (navigator.vibrate) try { navigator.vibrate(15); } catch (e) {}
+}
+function moverFantasma(x, y) { if (arr?.ghost) arr.ghost.style.transform = `translate(${x - arr.dx}px, ${y - arr.dy}px) rotate(2deg)`; }
+document.addEventListener('pointermove', e => {
+  if (!arr || e.pointerId !== arr.id) return;
+  if (!arr.ativo) {
+    const d = Math.hypot(e.clientX - arr.x0, e.clientY - arr.y0);
+    if (arr.toque) { if (d > 10) { clearTimeout(arr.timer); arr = null; } return; }
+    if (d < 6) return;
+    ativarArraste(e.clientX, e.clientY);
+  }
+  moverFantasma(e.clientX, e.clientY);
+  arr.ghost.style.visibility = 'hidden';
+  const alvo = document.elementFromPoint(e.clientX, e.clientY)?.closest('.foto-card');
+  arr.ghost.style.visibility = '';
+  if (alvo && alvo !== arr.card && alvo.parentNode === arr.row) {
+    const r = alvo.getBoundingClientRect(), depois = e.clientX > r.left + r.width / 2;
+    arr.row.insertBefore(arr.card, depois ? alvo.nextSibling : alvo);
+  }
+  const m = 60; if (e.clientY < m) window.scrollBy(0, -12); else if (e.clientY > innerHeight - m) window.scrollBy(0, 12);
+  const dlg = arr.row.closest('.dialog'); if (dlg) { const rd = dlg.getBoundingClientRect(); if (e.clientY < rd.top + m) dlg.scrollTop -= 12; else if (e.clientY > rd.bottom - m) dlg.scrollTop += 12; }
+});
+async function soltarArraste(e) {
+  if (!arr || (e && e.pointerId !== arr.id)) return;
+  clearTimeout(arr.timer);
+  const a = arr; arr = null;
+  if (!a.ativo) return;
+  a.ghost?.remove(); a.card.classList.remove('arrastando');
+  const caminhos = [...a.row.children].map(c => c.dataset.path);
+  if (caminhos.join('|') === a.ordem0) return;
+  const lista = caminhos.map(p => photoState.items.find(x => x.storage_path === p)).filter(Boolean);
+  if (await gravarOrdem(lista)) toast('Ordem das fotos salva.');
+}
+document.addEventListener('pointerup', soltarArraste);
+document.addEventListener('pointercancel', e => { if (arr && !arr.ativo) { clearTimeout(arr.timer); arr = null; } else soltarArraste(e); });
+document.addEventListener('contextmenu', e => { if (e.target.closest?.('#existingPhotoPreview .photo-thumb')) e.preventDefault(); });
+
+/* envio na hora, na edição do aparelho */
+document.addEventListener('change', async e => {
+  const inp = e.target; if (!inp || (inp.id !== 'editPhotos' && inp.id !== 'editAdPhotos')) return;
+  const f = $('dataForm'), deviceId = f?.dataset.deviceId; if (!deviceId || !inp.files?.length) return;
+  const files = [...inp.files], anuncio = inp.id === 'editAdPhotos';
+  const ruim = files.find(x => !x.type.startsWith('image/') || x.size > 8 * 1024 * 1024);
+  if (ruim) { toast(ruim.type.startsWith('image/') ? `A imagem ${ruim.name} passa de 8 MB.` : 'Envie somente imagens.'); inp.value = ''; return; }
+  const prev = $(anuncio ? 'editAdPhotoPreview' : 'editPhotoPreview');
+  setTimeout(() => { if (prev) prev.innerHTML = `<span class="foto-enviando">⏳ Enviando ${files.length} ${files.length === 1 ? 'foto' : 'fotos'}…</span>`; }, 30);
+  inp.disabled = true;
+  try {
+    if (anuncio) {
+      for (let i = 0; i < files.length; i += 8) await uploadAdPhotos(deviceId, files.slice(i, i + 8));
+    } else {
+      const cat = f.photo_category?.value || 'Detalhes'; let base = baseFotosEstado(deviceId);
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i], ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+        const path = storeId + '/' + deviceId + '/' + Date.now() + '_' + i + '.' + ext;
+        const { error: up } = await sb.storage.from('kgl-device-photos').upload(path, file, { contentType: file.type, upsert: false });
+        if (up) throw new Error('Falha ao enviar a foto: ' + up.message);
+        const { error: meta } = await sb.from('device_photos').insert({ store_id: storeId, device_id: deviceId, storage_path: path, caption: cat, sort_order: base + i, para_anuncio: false, created_by: user.id });
+        if (meta) { await sb.storage.from('kgl-device-photos').remove([path]); throw new Error('Não foi possível registrar a foto: ' + meta.message); }
+      }
+    }
+    inp.value = ''; if (prev) prev.innerHTML = '';
+    await loadExistingDevicePhotos(deviceId);
+    try { atualizarMiniatura(); } catch (x) {}
+    toast(`${files.length} ${files.length === 1 ? 'foto enviada' : 'fotos enviadas'}${anuncio ? ' para o anúncio' : ''}.`);
+    $('existingPhotoPreview')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  } catch (err) { console.error(err); toast('Erro: ' + (err.message || err)); if (prev) prev.innerHTML = ''; inp.value = ''; }
+  finally { inp.disabled = false; }
+});
+{
+  const ofe = openForm;
+  openForm = window.openForm = function (tipo) {
+    const r = ofe.apply(this, arguments);
+    if (tipo === 'editDevice') setTimeout(() => {
+      [['editPhotos', 'Escolha as fotos: elas já sobem na hora, sem precisar salvar.'], ['editAdPhotos', 'Escolha as fotos do anúncio: elas já sobem na hora.']].forEach(([id, t]) => { const s = $(id)?.parentNode.querySelector('small'); if (s) s.textContent = t; });
+    }, 0);
+    return r;
+  };
 }
 
 </script>
