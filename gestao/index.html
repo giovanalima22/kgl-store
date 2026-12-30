@@ -554,6 +554,29 @@ body:has(.modal.open) .kgl-topo{visibility:hidden}
 .gal-rodape{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center;background:#16161add;border:1px solid #ffffff1a;border-radius:99px;padding:8px 16px;font-size:13px;color:#cfc9bf;white-space:nowrap}
 .gal-rodape b{color:var(--gold2)}.gal-rodape:empty{display:none}
 @media(max-width:760px){.gal-seta{width:44px;height:44px;font-size:28px}.gal-seta.esq{left:8px}.gal-seta.dir{right:8px}}
+/* financeiro em dois lugares */
+.f2-topo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:12px}
+.f2-card .hn-valor{font-size:40px;margin:6px 0 8px}
+.f2-exp{color:var(--muted);font-size:13.5px;line-height:1.5;margin:0 0 10px}.f2-exp b{color:var(--ink)}
+.f2-lucro{background:radial-gradient(420px 220px at 0 0,#16301f 0,transparent 70%),linear-gradient(180deg,#17191a,#131515);border-color:#244a3255}
+.f2-gar{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border-radius:12px;background:#ffffff06;border:1px solid #ffffff0d;cursor:pointer;font-size:13.5px;color:#cfc9bf}.f2-gar b{margin-left:auto;color:var(--ink)}.f2-abrir{color:var(--gold2);font-size:12.5px}
+.f2-exemplo{font-size:13px;color:var(--muted);background:#ffffff05;border:1px dashed #ffffff17;border-radius:12px;padding:10px 14px;margin-bottom:16px}.f2-exemplo b{color:var(--ink)}
+.f2-mov{margin-bottom:16px}.f2-movtopo{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}.f2-movtopo .fin-mes{margin:0}
+.f2-lados{display:flex;gap:8px}.f2-lados button{background:#ffffff08;border:1px solid #ffffff12;color:#cfc9bf;box-shadow:none;padding:9px 14px;font-size:13.5px}.f2-lados button b{margin-left:6px}
+.f2-lados button.on.e{background:#16301f;border-color:#2c5a3c;color:#e9f6ee}.f2-lados button.on.e b{color:var(--ok)}.f2-lados button.on.s{background:#2a1a18;border-color:#5a2e28;color:#f6e9e7}.f2-lados button.on.s b{color:var(--red)}
+.f2-grupo{margin-top:14px}.f2-gtit{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#e4dfd6;padding:8px 0;border-bottom:1px solid #ffffff12}
+.f2-grupo .fin-mov{padding:10px 0 10px 4px}
+#crediarioPainel{margin-bottom:12px}
+/* compra de lote */
+.lote-dialog{width:min(1000px,calc(100vw - 28px))!important}
+.lote-cab,.lote-item{display:grid;grid-template-columns:105px 1.6fr .8fr .9fr 1.2fr 100px 100px 34px;gap:6px;align-items:center}
+.lote-cab{font-size:11px;color:var(--mut2);text-transform:uppercase;letter-spacing:.05em;margin:4px 0}
+.lote-item{margin-bottom:6px}.lote-item input,.lote-item select{min-height:0!important;padding:8px!important;background:#0b0b0d!important;font-size:13px}
+.lote-custo{text-align:right;font-size:13px;color:var(--gold2);white-space:nowrap}
+.lote-rm{width:34px!important;height:34px;padding:0!important}
+@media(max-width:760px){.f2-topo{grid-template-columns:1fr;gap:12px}.f2-card .hn-valor{font-size:32px}.f2-lados{width:100%}.f2-lados button{flex:1;font-size:12.5px;padding:8px}.f2-lados button b{display:block;margin:2px 0 0}
+.lote-cab{display:none}.lote-item{grid-template-columns:1fr 1fr;background:#ffffff05;border:1px solid #ffffff0d;border-radius:12px;padding:8px}.lote-item [data-l=modelo]{grid-column:1/-1}.lote-custo{text-align:left}.lote-rm{justify-self:end}}
+.f2-auto{display:block;margin-top:6px;color:var(--gold2);font-size:12.5px}
 
 </style>
 </head>
@@ -2661,7 +2684,7 @@ function barraNova() {
 
 /* ---------------- abas do Financeiro ---------------- */
 function abasFinanceiro(atual) {
-  return `<div class="fin-abas"><button class="${atual === 'cash' ? 'on' : ''}" onclick="showPage('cash')">Caixa da loja</button><button class="${atual === 'garantia' ? 'on g' : ''}" onclick="showPage('garantia')"><span class="ic">${IC.escudo}</span> Caixa da garantia</button><button onclick="showPage('cash');setTimeout(()=>$('ajustesBox')?.scrollIntoView({behavior:'smooth'}),60)">Ajustes</button></div>`;
+  return `<div class="fin-abas"><button class="${atual === 'cash' ? 'on' : ''}" onclick="showPage('cash')">Caixa e lucros</button><button class="${atual === 'garantia' ? 'on g' : ''}" onclick="showPage('garantia')"><span class="ic">${IC.escudo}</span> Caixa da garantia</button><button onclick="showPage('cash');setTimeout(()=>$('ajustesBox')?.scrollIntoView({behavior:'smooth'}),60)">Ajustes</button></div>`;
 }
 function montarAbasCaixa() {
   const c = $('cash'); if (!c || $('finAbasCaixa')) return;
@@ -2911,7 +2934,11 @@ function garantiaFicha(id) {
       if (!res.error) setTimeout(() => toast('Salvo. Para guardar a ficha completa, rode o script SQL 9 no Supabase.'), 600);
     }
     if (res.error) throw res.error;
-    if (!m && res.data?.id) garSel = res.data.id;
+    if (!m && res.data?.id) {
+      garSel = res.data.id;
+      const { data: mv } = await sb.from('cash_movements').insert({ store_id: storeId, description: 'Garantia: ' + base.descricao, movement_type: 'out', category: 'Uso da garantia', amount: valor, movement_date: d.data, created_by: user.id }).select().single();
+      if (mv) await sb.from('kgl_garantia').update({ cash_movement_id: mv.id }).eq('store_id', storeId).eq('id', res.data.id);
+    }
     await loadAll();
   }, m ? 'Salvar ficha' : 'Salvar');
 }
@@ -2985,7 +3012,7 @@ renderParcelasCaixa = window.renderParcelasCaixa = function () {
 };
 renderAjustes = window.renderAjustes = function () { $('ajustesBox')?.remove(); };
 abasFinanceiro = function (atual) {
-  return `<div class="fin-abas"><button class="${atual === 'cash' ? 'on' : ''}" onclick="showPage('cash')">Caixa da loja</button><button class="${atual === 'garantia' ? 'on g' : ''}" onclick="showPage('garantia')"><span class="ic">${IC.escudo}</span> Caixa da garantia</button></div>`;
+  return `<div class="fin-abas"><button class="${atual === 'cash' ? 'on' : ''}" onclick="showPage('cash')">Caixa e lucros</button><button class="${atual === 'garantia' ? 'on g' : ''}" onclick="showPage('garantia')"><span class="ic">${IC.escudo}</span> Caixa da garantia</button></div>`;
 };
 function editarNoValor() {
   const m = $('cBalance')?.closest('.metric'); if (!m || m.querySelector('.hn-edit')) return;
@@ -3449,6 +3476,280 @@ document.addEventListener('keydown', e => {
   if (!$('photoLightbox')?.classList.contains('open')) return;
   if (e.key === 'ArrowRight') galIr(1); else if (e.key === 'ArrowLeft') galIr(-1); else if (e.key === 'Escape') galFechar();
 });
+
+/* =====================================================================
+   FINANCEIRO EM DOIS LUGARES (30/12 tarde)
+   CAIXA PARA COMPRAS: capital + o CUSTO de cada aparelho vendido volta
+                       para cá; compras de aparelhos saem daqui.
+   LUCROS: o LUCRO de cada venda entra aqui; despesas, reserva da garantia
+           e retiradas saem daqui. "Passar para o caixa" reinveste.
+   Exemplo: comprou por 2.200 e vendeu por 2.400 → 2.200 voltam para o
+   caixa e 200 entram nos lucros.
+   ===================================================================== */
+const REINV = 'Reinvestido no caixa';
+function margemVenda(s) { const t = Number(s?.total_amount || 0); return t > 0 ? lucroVenda(s) / t : 0; }
+function vendaDoMov(m) {
+  if (m.sale_id) return vendaDe(m.sale_id);
+  if (m.parcela_id && typeof parcelas !== 'undefined') { const p = parcelas.find(x => x.id === m.parcela_id); if (p) return vendaDe(p.sale_id); }
+  return null;
+}
+function grupoMov2(m) {
+  const c = String(m.category || '');
+  if (/retirada de lucro/i.test(c)) return 'retirada';
+  if (/garantia/i.test(c)) return 'garantia';
+  if (/ajuste de caixa/i.test(c)) return 'ajuste';
+  if (m.movement_type === 'in' && vendaDoMov(m)) return 'vendas';
+  if (m.movement_type === 'in' && /venda|parcela/i.test(c)) return 'vendas';
+  if (m.movement_type === 'out' && (m.purchase_id || /compra de (aparelho|mercadoria)|^compra/i.test(c))) return 'compras';
+  if (/capital|aporte/i.test(c)) return 'capital';
+  return m.movement_type === 'out' ? 'despesas' : 'outras';
+}
+/* quanto de uma entrada de venda é lucro */
+function lucroDoMov(m) { if (m.movement_type !== 'in') return 0; const s = vendaDoMov(m); return s ? Number(m.amount || 0) * margemVenda(s) : 0; }
+function contas(ate) {
+  const ms = ate ? moves.filter(m => String(m.movement_date) <= ate) : moves;
+  const soma = f => ms.filter(f).reduce((t, m) => t + Number(m.amount || 0), 0);
+  const total = soma(m => m.movement_type === 'in') - soma(m => m.movement_type === 'out');
+  const lucroVendas = ms.filter(m => grupoMov2(m) === 'vendas').reduce((t, m) => t + lucroDoMov(m), 0);
+  const despesas = soma(m => m.movement_type === 'out' && grupoMov2(m) === 'despesas');
+  const retiradas = soma(m => grupoMov2(m) === 'retirada');
+  /* garantia: o que está guardado dentro do dinheiro total */
+  const gm = ms.filter(m => grupoMov2(m) === 'garantia');
+  const garMov = gm.reduce((t, m) => { const c = String(m.category || ''), v = Number(m.amount || 0); return t + (/reserva/i.test(c) ? v : /devolu/i.test(c) ? -v : m.movement_type === 'in' ? v : -v); }, 0);
+  const g = garantia.filter(x => !x.cash_movement_id && (!ate || String(x.data) <= ate)), sg = t => g.filter(x => x.tipo === t).reduce((s, x) => s + Number(x.valor || 0), 0);
+  const reservado = sg('reserva') - sg('liberacao');
+  const garantiaNoTotal = garMov + reservado;
+  /* as reservas antigas (feitas do caixa) e devoluções antigas mexeram no caixa, não no lucro */
+  const garCaixaAntigo = gm.reduce((t, m) => { const c = String(m.category || ''), v = Number(m.amount || 0); return t + (/reserva/i.test(c) ? v : /devolu/i.test(c) ? -v : 0); }, 0);
+  const aj = ajustes.filter(a => a.tipo === 'lucro' && (!ate || String(a.data) <= ate));
+  const reinvestido = -aj.filter(a => String(a.motivo || '').startsWith(REINV)).reduce((t, a) => t + Number(a.valor || 0), 0);
+  const ajLucro = aj.filter(a => !String(a.motivo || '').startsWith(REINV)).reduce((t, a) => t + Number(a.valor || 0), 0);
+  let lucros = lucroVendas + ajLucro - despesas - retiradas - reservado - reinvestido;
+  let caixa = total - lucros - garantiaNoTotal, autoReinv = 0;
+  void garCaixaAntigo;
+  /* se o caixa não deu para as compras, a diferença saiu dos lucros (está em aparelhos) */
+  if (caixa < 0) { autoReinv = -caixa; lucros += caixa; caixa = 0; }
+  const r2 = x => Math.round(x * 100) / 100;
+  return { total: r2(total), caixa: r2(caixa), lucros: r2(lucros), garantiaNoTotal: r2(garantiaNoTotal), lucroVendas: r2(lucroVendas), despesas: r2(despesas), retiradas: r2(retiradas), reservado: r2(reservado), reinvestido: r2(reinvestido), autoReinv: r2(autoReinv), ajLucro: r2(ajLucro) };
+}
+lucroAcumulado = window.lucroAcumulado = () => contas().lucros;
+
+/* ✎ do caixa: corrige o caixa para compras */
+ajustarCaixa = window.ajustarCaixa = function () {
+  const atual = contas().caixa;
+  xModal('Ajustar caixa para compras', `<p class="notice">Hoje o Gestão calcula <b>${money(atual)}</b> no caixa para compras. Digite o valor certo: a diferença entra como <b>ajuste de caixa</b>, com o motivo. Os lucros não mudam.</p>
+    <div class="formgrid"><div class="field"><label>Valor certo do caixa (R$)</label><input name="valor" type="number" step="0.01" required value="${atual.toFixed(2)}"></div>
+    <div class="field"><label>Data</label><input name="data" type="date" required value="${xHoje()}"></div>
+    <div class="field full"><label>Motivo</label><input name="motivo" required placeholder="Ex.: conferência com o extrato do banco"></div>
+    <div class="field full"><small class="site-hint" id="ajCaixaDif"></small></div>${historicoAjustes('caixa')}</div>`, async d => {
+    const dif = Math.round((Number(d.valor) - contas().caixa) * 100) / 100;
+    if (!d.motivo?.trim()) throw new Error('Escreva o motivo do ajuste.');
+    if (Math.abs(dif) < 0.01) throw new Error('O valor é igual ao atual: nada para ajustar.');
+    const { error } = await sb.from('cash_movements').insert({ store_id: storeId, description: 'Ajuste de caixa: ' + d.motivo.trim(), movement_type: dif > 0 ? 'in' : 'out', category: 'Ajuste de caixa', amount: Math.abs(dif), movement_date: d.data, created_by: user.id });
+    if (error) throw error; await loadAll();
+  }, 'Salvar ajuste');
+  const mostra = () => { const f = $('xForm'), dif = Math.round((Number(f.valor.value || 0) - atual) * 100) / 100; $('ajCaixaDif').textContent = Math.abs(dif) < 0.01 ? 'Sem diferença.' : `Vai lançar ${dif > 0 ? 'uma entrada' : 'uma saída'} de ${money(Math.abs(dif))} (Ajuste de caixa).`; };
+  $('xForm').oninput = mostra; mostra();
+};
+/* lucros: retirar e passar para o caixa */
+window.lucroRetirar = () => {
+  const l = contas().lucros;
+  xModal('Retirar lucro', `<p class="notice">Registra o dinheiro que vocês tiraram dos lucros (para vocês). Sai dos lucros, o caixa para compras não muda. Lucros hoje: <b>${money(l)}</b>.</p><div class="formgrid">
+    <div class="field"><label>Valor (R$)</label><input name="valor" type="number" min="0.01" step="0.01" required></div><div class="field"><label>Data</label><input name="data" type="date" required value="${xHoje()}"></div>
+    <div class="field full"><label>Para quê? (opcional)</label><input name="motivo" placeholder="Ex.: retirada de dezembro"></div></div>`, async d => {
+    const v = Math.round(Number(d.valor) * 100) / 100; if (!(v > 0)) throw new Error('Informe o valor.');
+    if (v > contas().lucros + 0.001 && !confirm('O valor é maior que os lucros (' + money(contas().lucros) + '). Registrar mesmo assim?')) throw new Error('Cancelado.');
+    const { error } = await sb.from('cash_movements').insert({ store_id: storeId, description: 'Retirada de lucro' + (d.motivo ? ': ' + d.motivo.trim() : ''), movement_type: 'out', category: 'Retirada de lucro', amount: v, movement_date: d.data, created_by: user.id });
+    if (error) throw error; await loadAll();
+  }, 'Registrar retirada');
+};
+window.lucroReinvestir = () => {
+  if (precisaSQL8()) return;
+  const l = contas().lucros;
+  xModal('Passar lucro para o caixa', `<p class="notice">Passa uma parte dos lucros (<b>${money(l)}</b>) para o caixa para compras, para reinvestir em aparelhos. O dinheiro total não muda.</p><div class="formgrid">
+    <div class="field"><label>Valor (R$)</label><input name="valor" type="number" min="0.01" step="0.01" required></div><div class="field"><label>Data</label><input name="data" type="date" required value="${xHoje()}"></div></div>`, async d => {
+    const v = Math.round(Number(d.valor) * 100) / 100; if (!(v > 0)) throw new Error('Informe o valor.');
+    if (v > contas().lucros + 0.001) throw new Error('O valor é maior que os lucros (' + money(contas().lucros) + ').');
+    const { error } = await sb.from('kgl_ajustes').insert({ store_id: storeId, tipo: 'lucro', valor: -v, motivo: REINV, data: d.data, created_by: user.id });
+    if (error) throw error; await loadAll();
+  }, 'Passar para o caixa');
+};
+
+/* garantia: o uso e o saldo já separado passam a lançar no dinheiro */
+{
+  const gf3 = garantiaForm;
+  garantiaForm = window.garantiaForm = function (tipo) {
+    if (tipo !== 'entrada') return gf3.apply(this, arguments);
+    if (precisaSQL8()) return;
+    xModal('Saldo que já estava separado', '<p class="notice">Para o dinheiro que vocês já tinham guardado para garantia. Entra direto no caixa da garantia (não mexe no caixa para compras nem nos lucros).</p><div class="formgrid"><div class="field"><label>Valor (R$)</label><input name="valor" type="number" min="0.01" step="0.01" required></div><div class="field"><label>Data</label><input name="data" type="date" required value="' + xHoje() + '"></div><div class="field full"><label>Descrição</label><input name="descricao" placeholder="Ex.: caixinha da garantia"></div></div>', async d => {
+      const v = Math.round(Number(d.valor) * 100) / 100; if (!(v > 0)) throw new Error('Informe o valor.');
+      const { data: mv, error: e1 } = await sb.from('cash_movements').insert({ store_id: storeId, description: 'Garantia: saldo já separado' + (d.descricao ? ' – ' + d.descricao : ''), movement_type: 'in', category: 'Garantia (saldo separado)', amount: v, movement_date: d.data, created_by: user.id }).select().single();
+      if (e1) throw e1;
+      const { error } = await sb.from('kgl_garantia').insert({ store_id: storeId, tipo: 'entrada', valor: v, data: d.data, descricao: d.descricao || null, cash_movement_id: mv?.id || null, created_by: user.id });
+      if (error) { if (mv) await sb.from('cash_movements').delete().eq('id', mv.id); throw error; }
+      await loadAll();
+    }, 'Salvar');
+  };
+}
+/* depois de salvar um uso da garantia, lança a saída (ou corrige o valor) */
+async function garantiaLigarSaida() {
+  for (const u of garantia.filter(x => x.tipo === 'uso' && x.cash_movement_id)) {
+    const mv = moves.find(m => m.id === u.cash_movement_id);
+    if (mv && (Number(mv.amount) !== Number(u.valor) || mv.movement_date !== u.data)) { await sb.from('cash_movements').update({ amount: Number(u.valor), movement_date: u.data }).eq('store_id', storeId).eq('id', mv.id); mv.amount = u.valor; mv.movement_date = u.data; }
+  }
+}
+{
+  const le2 = loadExtras;
+  loadExtras = window.loadExtras = async function () { const r = await le2.apply(this, arguments); try { await garantiaLigarSaida(); renderHome(); } catch (e) { console.error(e); } return r; };
+}
+
+/* ---- página Financeiro ---- */
+const G2 = { vendas: ['💰', 'Vendas e parcelas'], capital: ['🏦', 'Capital / aporte'], outras: ['➕', 'Outras entradas'], garantia: ['🛡', 'Garantia'], ajuste: ['✎', 'Ajuste de caixa'], compras: ['📦', 'Compras de aparelhos'], despesas: ['🧾', 'Despesas'], retirada: ['👛', 'Retiradas de lucro'] };
+let finLado = 'saidas';
+window.finLadoVer = l => { finLado = l; renderFinanceiro(); };
+renderFinanceiro = window.renderFinanceiro = function () {
+  const sec = $('cash'); if (!sec) return;
+  if (!finMes) finMes = xHoje().slice(0, 7);
+  sec.querySelectorAll(':scope > .cards, :scope > .capital-panel').forEach(e => e.classList.add('fin-oculto'));
+  $('cashRows')?.closest('.panel')?.classList.add('fin-oculto');
+  const sim = [...sec.querySelectorAll(':scope > .panel')].find(p => /Simulador de taxas/.test(p.querySelector('h2')?.textContent || ''));
+  if (sim && $('config')) { sim.classList.add('fin-sim'); $('config').appendChild(sim); }
+  let box = $('finNovo');
+  if (!box) { box = document.createElement('div'); box.id = 'finNovo'; const ab = $('finAbasCaixa'); ab ? ab.after(box) : sec.prepend(box); }
+  const k = contas(), r = garantiaResumo(), [ano, mes] = finMes.split('-');
+  const nomeM = (MESES[Number(mes) - 1] + (ano !== xHoje().slice(0, 4) ? ' de ' + ano : '')).replace(/^./, x => x.toUpperCase());
+  const doMes = moves.filter(m => String(m.movement_date).slice(0, 7) === finMes);
+  const lucroMes = doMes.filter(m => grupoMov2(m) === 'vendas').reduce((t, m) => t + lucroDoMov(m), 0);
+  const lista = lado => {
+    const ms = doMes.filter(m => (m.movement_type === 'in') === (lado === 'entradas')).sort((a, b) => String(b.movement_date).localeCompare(String(a.movement_date)) || String(b.created_at || '').localeCompare(String(a.created_at || '')));
+    const grupos = {}; ms.forEach(m => { (grupos[grupoMov2(m)] = grupos[grupoMov2(m)] || []).push(m); });
+    const tot = ms.reduce((t, m) => t + Number(m.amount || 0), 0);
+    const titulo = m => { const t = String(m.description || '').replace(/^Ajuste de caixa:\s*\.?\s*$/, 'Ajuste de caixa').trim(); return t || G2[grupoMov2(m)][1]; };
+    return { tot, n: ms.length, html: Object.entries(grupos).sort((a, b) => b[1].reduce((t, m) => t + +m.amount, 0) - a[1].reduce((t, m) => t + +m.amount, 0)).map(([g, itens]) => `<div class="f2-grupo"><div class="f2-gtit"><span>${G2[g][0]} ${G2[g][1]}</span><b>${money(itens.reduce((t, m) => t + Number(m.amount || 0), 0))}</b></div>
+      ${itens.map(m => { const l = g === 'vendas' ? lucroDoMov(m) : 0; return `<div class="fin-mov"><div class="fin-mov-txt"><b>${esc(titulo(m))}</b><small>${xDataBR(m.movement_date)}${g === 'vendas' ? ` · ${money(Number(m.amount) - l)} volta ao caixa · <span class="pos">${money(l)} de lucro</span>` : g === 'despesas' || g === 'retirada' ? ' · saiu dos lucros' : g === 'compras' ? ' · saiu do caixa' : g === 'garantia' ? (lado === 'entradas' ? ' · entrou na garantia' : ' · saiu da garantia') : ''}</small></div><b class="${lado === 'entradas' ? 'pos' : 'neg'}">${lado === 'entradas' ? '+' : '−'} ${money(m.amount)}</b></div>`; }).join('')}</div>`).join('') || `<p class="fin-vazio">Nenhuma ${lado === 'entradas' ? 'entrada' : 'saída'} em ${nomeM}.</p>` };
+  };
+  const E = lista('entradas'), S = lista('saidas');
+  box.innerHTML = `
+  <div class="f2-topo">
+    <div class="hn-card hn-caixa f2-card"><div class="hn-topo"><span class="hn-tit">📦 Caixa para compras</span><button class="hn-edit" title="Ajustar" onclick="ajustarCaixa()">✎</button></div>
+      <strong class="hn-valor">${valorGrande(k.caixa)}</strong>
+      <p class="f2-exp">Dinheiro para comprar aparelhos. Quando você vende, o <b>custo do aparelho volta para cá</b>.</p>
+      <div class="fin-acoes"><button onclick="openForm('purchase')">＋ Comprar aparelho</button><button class="secondary" onclick="compraLote()">📦 Compra de lote</button><button class="secondary" onclick="openForm('income')">＋ Capital / entrada</button></div></div>
+    <div class="hn-card f2-card f2-lucro"><div class="hn-topo"><span class="hn-tit">💰 Lucros</span><button class="hn-edit" title="Ajustar" onclick="ajustarLucro()">✎</button></div>
+      <strong class="hn-valor">${valorGrande(k.lucros)}</strong>
+      <p class="f2-exp">O <b>lucro de cada venda entra aqui</b>. Despesas, garantia e retiradas saem daqui. Lucro das vendas em ${nomeM}: <b class="pos">${money(lucroMes)}</b>.${k.autoReinv > 0 ? ` <span class="f2-auto">${money(k.autoReinv)} dos lucros estão aplicados em aparelhos (foram usados em compras quando o caixa não tinha o suficiente).</span>` : ''}</p>
+      <div class="fin-acoes"><button class="secondary" onclick="openForm('expense')">− Despesa</button><button class="secondary" onclick="lucroRetirar()">👛 Retirar lucro</button><button class="secondary" onclick="lucroReinvestir()">↪ Passar para o caixa</button></div>
+      <div class="f2-gar" onclick="showPage('garantia')"><span>🛡 Separado para a garantia</span><b>${garantiaOk ? money(r.saldo) : '—'}</b><span class="f2-abrir">Abrir →</span></div></div>
+  </div>
+  <div class="f2-exemplo">Exemplo: comprou por <b>R$ 2.200</b> e vendeu por <b>R$ 2.400</b> → <b>R$ 2.200</b> voltam para o caixa e <b class="pos">R$ 200</b> entram nos lucros.</div>
+  <div class="hn-card f2-mov">
+    <div class="f2-movtopo"><div class="fin-mes"><button class="secondary" onclick="finIrMes(-1)" aria-label="Mês anterior">‹</button><b>${nomeM}</b><button class="secondary" onclick="finIrMes(1)" aria-label="Próximo mês" ${finMes >= xHoje().slice(0, 7) ? 'disabled' : ''}>›</button></div>
+      <div class="f2-lados"><button class="${finLado === 'entradas' ? 'on e' : ''}" onclick="finLadoVer('entradas')">Entradas <b>+ ${money(E.tot)}</b></button><button class="${finLado === 'saidas' ? 'on s' : ''}" onclick="finLadoVer('saidas')">Saídas <b>− ${money(S.tot)}</b></button></div></div>
+    <div class="f2-lista">${finLado === 'entradas' ? E.html : S.html}</div>
+  </div>`;
+  const par = $('crediarioPainel'); if (par) box.querySelector('.f2-topo').after(par);
+};
+/* página inicial: caixa para compras e lucros */
+{
+  const rh9 = renderHome;
+  renderHome = window.renderHome = function () {
+    rh9.apply(this, arguments);
+    try {
+      const k = contas();
+      if ($('hCaixa')) $('hCaixa').innerHTML = valorGrande(k.caixa);
+      if ($('hLucro')) $('hLucro').textContent = money(k.lucros);
+      if ($('hLucroInfo')) $('hLucroInfo').textContent = ['lucro que entrou das vendas, menos despesas' + (k.reservado > 0 ? ' e garantia' : '') + (k.retiradas > 0 ? ' e retiradas' : '')].join('');
+      const t = document.querySelector('#homeSimples .hn-caixa .hn-tit'); if (t) t.textContent = 'Caixa para compras';
+      const ll = document.querySelector('#homeSimples .hn-lin.clicavel span'); if (ll) ll.textContent = 'Lucros ✎';
+    } catch (e) { console.error(e); }
+  };
+}
+
+/* =====================================================================
+   COMPRA DE LOTE: valor total pago + impostos, frete e taxas,
+   dividido entre os aparelhos na proporção do valor de cada um
+   ===================================================================== */
+function loteLinha() {
+  return `<div class="lote-item"><select data-l="cat"><option value="iphone">iPhone</option><option value="android">Android</option><option value="eletronico">Eletrônico</option></select>
+    <input data-l="modelo" list="loteModelos" placeholder="Modelo (ex.: iPhone 13)"><input data-l="arm" placeholder="Armaz." list="loteArm"><input data-l="cor" placeholder="Cor"><input data-l="imei" inputmode="numeric" placeholder="IMEI">
+    <input data-l="ref" type="number" min="0" step="0.01" placeholder="Valor (R$)"><b class="lote-custo">—</b><button type="button" class="secondary lote-rm" onclick="this.closest('.lote-item').remove();loteCalc()">✕</button></div>`;
+}
+window.loteAdd = () => { $('loteItens').insertAdjacentHTML('beforeend', loteLinha()); loteCalc(); };
+function loteLer() {
+  const f = $('xForm'), n = x => Math.max(0, Number(f[x]?.value || 0));
+  const itens = [...document.querySelectorAll('#loteItens .lote-item')].map(r => ({ cat: r.querySelector('[data-l=cat]').value, modelo: r.querySelector('[data-l=modelo]').value.trim(), arm: r.querySelector('[data-l=arm]').value.trim(), cor: r.querySelector('[data-l=cor]').value.trim(), imei: r.querySelector('[data-l=imei]').value.trim(), ref: Math.max(0, Number(r.querySelector('[data-l=ref]').value || 0)), el: r }));
+  const produtos = n('produtos'), extras = n('impostos') + n('frete') + n('taxas'), total = produtos + extras;
+  const somaRef = itens.reduce((t, i) => t + i.ref, 0);
+  let acum = 0;
+  itens.forEach((i, k) => {
+    const parte = somaRef > 0 ? i.ref / somaRef : 1 / (itens.length || 1);
+    i.custo = k === itens.length - 1 ? Math.round((total - acum) * 100) / 100 : Math.round(total * parte * 100) / 100;
+    acum += i.custo;
+  });
+  return { itens, produtos, extras, total, somaRef };
+}
+function loteCalc() {
+  const L = loteLer(); if (!L) return;
+  L.itens.forEach(i => { i.el.querySelector('.lote-custo').textContent = L.total > 0 ? money(i.custo) : '—'; });
+  const av = $('loteResumo'); if (!av) return;
+  const dif = L.somaRef && L.produtos ? Math.round((L.somaRef - L.produtos) * 100) / 100 : 0;
+  av.innerHTML = `<div class="pv-lin"><span>Produtos</span><b>${money(L.produtos)}</b></div><div class="pv-lin"><span>Impostos, frete e taxas</span><b>${money(L.extras)}</b></div><div class="pv-lin forte"><span>Total do lote (${L.itens.length} ${L.itens.length === 1 ? 'aparelho' : 'aparelhos'})</span><b>${money(L.total)}</b></div>
+    <small class="hn-sub">O total é dividido entre os aparelhos na proporção do valor de cada um${L.somaRef ? '' : ' (sem valores: divide igual)'}. Esse vira o custo de cada aparelho no estoque.${dif ? ` <span class="${Math.abs(dif) > 0.009 ? 'negative' : ''}">A soma dos valores dos aparelhos (${money(L.somaRef)}) está diferente do valor dos produtos.</span>` : ''}</small>`;
+}
+window.compraLote = function () {
+  const html = `<p class="notice">Para quando vocês compram vários aparelhos de uma vez. Coloque o valor total pago nos produtos e o que pagou de imposto, frete e taxas: o sistema divide tudo entre os aparelhos e cria cada um no estoque.</p>
+    <datalist id="loteModelos">${(typeof MODEL_OPTIONS !== 'undefined' ? MODEL_OPTIONS : []).map(m => `<option value="${esc(m)}">`).join('')}</datalist><datalist id="loteArm"><option value="64 GB"><option value="128 GB"><option value="256 GB"><option value="512 GB"><option value="1 TB"></datalist>
+    <div class="formgrid">
+      <div class="field"><label>Fornecedor</label><input name="fornecedor" list="loteForn" placeholder="De quem comprou"><datalist id="loteForn">${suppliers.map(s => `<option value="${esc(s.name)}">`).join('')}</datalist></div>
+      <div class="field"><label>Data da compra</label><input name="data" type="date" required value="${xHoje()}"></div>
+      <div class="field"><label>Valor total pago nos produtos (R$)</label><input name="produtos" type="number" min="0" step="0.01" required placeholder="0,00"></div>
+      <div class="field"><label>Impostos (R$)</label><input name="impostos" type="number" min="0" step="0.01" value="0"></div>
+      <div class="field"><label>Frete (R$)</label><input name="frete" type="number" min="0" step="0.01" value="0"></div>
+      <div class="field"><label>Outras taxas (R$)</label><input name="taxas" type="number" min="0" step="0.01" value="0"></div>
+      <div class="field"><label>Pagamento</label><select name="pagamento"><option value="paid">Pago</option><option value="pending">Pendente</option></select></div>
+      <div class="field"><label>Condição</label><select name="condicao"><option>Usado</option><option>Novo</option><option>Seminovo</option></select></div>
+      <div class="field full"><label>Aparelhos do lote</label><div class="lote-cab"><span>Tipo</span><span>Modelo</span><span>Armaz.</span><span>Cor</span><span>IMEI</span><span>Valor</span><span>Custo final</span><span></span></div><div id="loteItens">${loteLinha()}${loteLinha()}</div>
+        <button type="button" class="secondary pv-add" onclick="loteAdd()">＋ Adicionar aparelho</button></div>
+      <div class="field full pv-box" id="loteResumo"></div></div>`;
+  xModal('Compra de lote', html, async () => {
+    const f = $('xForm'), L = loteLer();
+    if (!L.itens.length) throw new Error('Adicione pelo menos um aparelho.');
+    if (L.itens.some(i => !i.modelo)) throw new Error('Preencha o modelo de todos os aparelhos.');
+    if (!(L.total > 0)) throw new Error('Informe o valor pago nos produtos.');
+    const pago = f.pagamento.value, data = f.data.value, forn = f.fornecedor.value.trim();
+    const { data: p, error: pe } = await sb.from('purchases').insert({ store_id: storeId, supplier: forn || null, purchase_date: data, total_amount: L.total, payment_status: pago, created_by: user.id }).select().single();
+    if (pe) throw pe;
+    const criados = [];
+    try {
+      for (const i of L.itens) {
+        const marca = i.cat === 'iphone' ? 'Apple' : (i.modelo.split(' ')[0] || 'Outro');
+        const dev = { store_id: storeId, purchase_id: p.id, brand: marca, ...(i.cat !== 'iphone' ? { categoria: i.cat, ...(i.cat === 'eletronico' ? { tipo_eletronico: 'Outro' } : {}) } : {}), model: i.modelo, storage: i.arm || null, color: i.cor || null, imei: i.imei || null, condition: f.condicao.value, has_invoice: false, cost_price: i.custo, sale_price: 0, status: 'in_stock', site_publicar: false };
+        const { data: c, error } = await sb.from('devices').insert(dev).select().single();
+        if (error) throw error; criados.push(c.id);
+      }
+      if (pago === 'paid') {
+        const det = [`produtos ${money(L.produtos)}`, Number(f.impostos.value) ? `impostos ${money(f.impostos.value)}` : '', Number(f.frete.value) ? `frete ${money(f.frete.value)}` : '', Number(f.taxas.value) ? `taxas ${money(f.taxas.value)}` : ''].filter(Boolean).join(' + ');
+        const { error: ce } = await sb.from('cash_movements').insert({ store_id: storeId, description: `Compra de lote (${L.itens.length} aparelhos${forn ? ' · ' + forn : ''}): ${det}`, movement_type: 'out', category: 'Compra de mercadoria', amount: L.total, movement_date: data, purchase_id: p.id, created_by: user.id });
+        if (ce) throw ce;
+      }
+    } catch (e) {
+      if (criados.length) await sb.from('devices').delete().in('id', criados).catch?.(() => {});
+      await sb.from('purchases').delete().eq('id', p.id); throw e;
+    }
+    await loadAll();
+    setTimeout(() => toast(`${L.itens.length} aparelhos entraram no estoque. Edite cada um para colocar fotos e publicar no site.`), 700);
+  }, 'Salvar lote');
+  $('xForm').oninput = loteCalc; loteCalc();
+  $('xModal').querySelector('.dialog')?.classList.add('lote-dialog');
+};
+{
+  const an = appNovo;
+  window.appNovo = appNovo = function () {
+    an.apply(this, arguments);
+    const c = document.querySelector('#appFolha .app-acoes');
+    if (c && !c.querySelector('.lote-op')) { const b = document.createElement('button'); b.className = 'lote-op'; b.innerHTML = '<b>📦📦 Compra de lote</b><small>vários aparelhos, com impostos e frete</small>'; b.onclick = () => { fecharFolha(); compraLote(); }; c.children[0].after(b); }
+  };
+}
 
 </script>
 </body>
