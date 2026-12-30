@@ -470,6 +470,44 @@ body.na-home .main>.top{display:flex}
 .gar-item.sel{background:#ffffff06;border-radius:12px;padding:12px 8px;margin:0 -8px}
 .ficha-grade{grid-template-columns:1fr 1fr}
 }
+/* parcelas e ajustes simplificados */
+#crediarioPainel.pr-painel{padding:0!important;overflow:hidden}
+.pr-resumo{display:flex;align-items:center;gap:16px;padding:18px 22px;cursor:pointer}
+@media(hover:hover){.pr-resumo:hover{background:#ffffff04}}
+.pr-ic{width:44px;height:44px;border-radius:14px;background:#2b2618;color:var(--gold2);display:grid;place-items:center;padding:11px;flex:none}.pr-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.pr-txt{flex:1;min-width:0}.pr-txt span{display:block;color:var(--muted);font-size:13px}.pr-txt b{display:block;font-size:24px;letter-spacing:-.02em;margin:2px 0}.pr-txt small{color:var(--muted);font-size:12.5px}
+.pr-btn{white-space:nowrap}.pr-btn .ic{width:14px;height:14px;transition:.2s}
+.pr-lista{border-top:1px solid #ffffff0d;padding:4px 22px 10px}
+.pr-item{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid #ffffff0b}.pr-item:first-child{border-top:0}
+.pr-item-txt{flex:1;min-width:0}.pr-item-txt b{display:block;font-size:14px}.pr-item-txt small{color:var(--muted);font-size:12.5px}
+.pr-falta{white-space:nowrap;font-size:15px}.pr-acoes{display:flex;gap:6px}.pr-acoes button{padding:8px 12px;font-size:13px}
+.metric:has(.metric-edit) label{display:block;padding-right:36px}.metric-edit{position:absolute;top:14px;right:14px;width:30px;height:30px;font-size:13px}
+.aj-hist{margin-top:6px}.aj-linha{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #ffffff0d;font-size:13px}.aj-linha span{flex:1;color:var(--muted)}.aj-linha b{white-space:nowrap}
+@media(max-width:760px){.pr-resumo{flex-wrap:wrap;padding:14px 16px;gap:12px}.pr-btn{width:100%;justify-content:center}.pr-txt b{font-size:21px}.pr-lista{padding:2px 16px 8px}.pr-item{flex-wrap:wrap;gap:8px}.pr-acoes{width:100%}.pr-acoes button{flex:1}}
+/* Financeiro reorganizado */
+.fin-oculto{display:none!important}
+.fin-l1{display:grid;grid-template-columns:minmax(320px,1fr) 2fr;gap:16px;margin-bottom:16px;align-items:start}
+.fin-caixa .hn-valor{font-size:42px}
+.fin-acoes{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}.fin-acoes button{padding:10px 14px;font-size:13.5px}
+.fin-como{background:none;box-shadow:none;color:var(--gold2);padding:8px 0;font-weight:600;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.fin-calc{display:none}.fin-calc.aberto{display:block}
+.fin-mes{display:flex;align-items:center;gap:10px;margin-bottom:12px}.fin-mes b{font-size:18px;min-width:120px;text-align:center}.fin-mes button{width:36px;height:36px;padding:0;font-size:20px;line-height:1}
+.fin-tres{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
+.fin-mini{padding:16px 18px}.fin-mini span{display:block;color:var(--muted);font-size:13px}.fin-mini b{display:block;font-size:22px;letter-spacing:-.02em;margin:6px 0 2px;white-space:nowrap}.fin-mini small{color:var(--mut2);font-size:12px}
+.fin-onde{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fin-onde .hn-card{padding:18px}.fin-onde .hn-tit{margin-bottom:10px;font-size:15px}
+.fb-lin{margin:10px 0}.fb-top{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:5px}.fb-top b{color:var(--ink)}
+.fb-barra{height:7px;border-radius:99px;background:#ffffff0d;overflow:hidden}.fb-barra i{display:block;height:100%;border-radius:99px}.fb-barra.verde i{background:linear-gradient(90deg,#3f7a54,#7fd19b)}.fb-barra.verm i{background:linear-gradient(90deg,#8a4a40,#ea8a7e)}
+.fin-desp{margin-top:8px}.fin-vazio{color:var(--mut2);font-size:13px;margin:8px 0}
+.fin-movs{margin-bottom:16px}
+.fin-chips{display:flex;gap:6px;flex-wrap:wrap}.fin-chips button{background:#ffffff08;border:1px solid #ffffff12;color:#cfc9bf;box-shadow:none;padding:7px 12px;font-size:12.5px;border-radius:99px}.fin-chips button.on{background:#2b2618;border-color:#4b3d23;color:var(--gold2)}
+.fin-dia{margin-top:8px}.fin-dia-tit{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--mut2);text-transform:uppercase;padding:12px 0 6px;border-bottom:1px solid #ffffff0d}
+.fin-mov{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #ffffff08}.fin-mov:last-child{border-bottom:0}
+.fin-ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:16px;flex:none}.fin-ic.in{background:#16301f}.fin-ic.out{background:#2a1a18}
+.fin-mov-txt{flex:1;min-width:0}.fin-mov-txt b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fin-mov-txt small{color:var(--muted);font-size:12px}
+.fin-mov>b{white-space:nowrap;font-size:14px}
+#crediarioPainel{margin-bottom:16px}
+@media(max-width:1100px){.fin-l1{grid-template-columns:1fr}}
+@media(max-width:760px){.fin-tres{grid-template-columns:1fr 1fr;gap:8px}.fin-tres .fin-mini:last-child{grid-column:1/-1}.fin-mini{padding:12px 14px}.fin-mini b{font-size:17px}.fin-onde{grid-template-columns:1fr}.fin-caixa .hn-valor{font-size:34px}.fin-movs .hn-topo{flex-direction:column;align-items:flex-start}.fin-chips{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:2px}.fin-chips button{white-space:nowrap}.fin-mes{justify-content:space-between}}
 
 </style>
 </head>
@@ -2662,12 +2700,12 @@ function montarHomeNova() {
     </div>
     <div class="hn-card hn-gar" onclick="showPage('garantia')">
       <div class="hn-topo"><span class="hn-tit"><span class="hn-ico-g ic">${IC.escudo}</span>Caixa da garantia</span><button class="hn-abrir" onclick="event.stopPropagation();showPage('garantia')">Abrir →</button></div>
-      <div class="hn-gar-val"><strong class="hn-valor" id="hGarantia"></strong><span class="hn-pill so-pc">Separado do caixa da loja</span><span class="hn-usado so-cel" id="hnGarUsadoCel"></span></div>
+      <div class="hn-gar-val"><strong class="hn-valor" id="hGarantia"></strong><span class="hn-pill so-pc">Separado do lucro</span><span class="hn-usado so-cel" id="hnGarUsadoCel"></span></div>
       <small id="hGarantiaInfo" class="hn-esconde"></small>
       <div class="hn-barra"><i id="hnGarBarra"></i></div>
       <div class="hn-leg so-pc"><span><i class="d ouro"></i><span id="hnGarDisp"></span></span><span><i class="d verm"></i><span id="hnGarUsado"></span></span><span class="dir" id="hnGarTotal"></span></div>
       <div id="hnGarUltimo" class="so-pc"></div>
-      <div class="hn-botoes so-pc"><button onclick="event.stopPropagation();garantiaForm('reserva')">＋ Reservar do caixa</button><button class="secondary" onclick="event.stopPropagation();garantiaForm('uso')">− Usar garantia</button><button class="secondary" onclick="event.stopPropagation();garantiaForm('liberacao')">↩ Devolver</button></div>
+      <div class="hn-botoes so-pc"><button onclick="event.stopPropagation();garantiaForm('reserva')">＋ Reservar do lucro</button><button class="secondary" onclick="event.stopPropagation();garantiaForm('uso')">− Usar garantia</button><button class="secondary" onclick="event.stopPropagation();garantiaForm('liberacao')">↩ Devolver</button></div>
     </div>
     <div class="hn-card hn-meta" id="hnMeta"></div>
   </div>
@@ -2743,10 +2781,10 @@ function linhaVendaGar(m) {
 }
 function fichaHtml(m) {
   if (!m) return `<div class="hn-topo"><span class="hn-tit">O que dá para fazer</span></div>
-    <div class="gar-ajuda"><div><span class="gi">＋</span><div><b>Reservar do caixa</b><small>Tira do caixa da loja e guarda para a garantia. Não muda o lucro.</small></div></div>
+    <div class="gar-ajuda"><div><span class="gi">＋</span><div><b>Reservar do lucro</b><small>Separa uma parte do lucro acumulado para a garantia. O dinheiro em caixa não muda.</small></div></div>
     <div><span class="gi">＋</span><div><b>Saldo já separado</b><small>Para o dinheiro que já estava guardado fora do caixa.</small></div></div>
     <div><span class="gi verm">−</span><div><b>Usar garantia</b><small>Peça, conserto, troca ou devolução. Você descreve o problema, a causa e o que foi feito.</small></div></div>
-    <div><span class="gi">↩</span><div><b>Devolver ao caixa</b><small>Volta para o caixa da loja o que não foi usado.</small></div></div></div>`;
+    <div><span class="gi">↩</span><div><b>Devolver ao lucro</b><small>Volta para o lucro acumulado o que não foi usado.</small></div></div></div>`;
   const s = vendaDe(m.sale_id), d = aparelhoDaVenda(s), foto = d && devicePhotoUrls[d.id];
   const campo = (rot, v) => `<div class="ficha"><span>${rot}</span><p>${v ? esc(v) : '<i class="muted">Não descrito ainda</i>'}</p></div>`;
   return `<div class="hn-topo"><span class="hn-tit">Ficha da garantia</span>${m.responsabilidade ? `<span class="gar-resp ${m.responsabilidade}">${GAR_RESP_LONGO[m.responsabilidade]}</span>` : ''}</div>
@@ -2771,13 +2809,13 @@ renderGarantia = window.renderGarantia = function () {
   const sel = garantia.find(m => m.id === garSel);
   sec.innerHTML = abasFinanceiro('garantia') + `
     <div class="cards gar-cards">
-      <div class="metric gar-saldo"><label>Saldo da garantia</label><strong>${valorGrande(r.saldo)}</strong><small class="hn-pill">Não entra no dinheiro em caixa</small></div>
+      <div class="metric gar-saldo"><label>Saldo da garantia</label><strong>${valorGrande(r.saldo)}</strong><small class="hn-pill">Separado do lucro</small></div>
       <div class="metric"><label>Guardado no total</label><strong>${money(r.entrou)}</strong><small class="hn-pill ouro">reservas + saldo já separado</small></div>
       <div class="metric"><label>Usado em garantias</label><strong class="neg">${money(r.usado)}</strong><small class="hn-pill">${usos.length} ${usos.length === 1 ? 'uso' : 'usos'}</small></div>
-      <div class="metric"><label>Devolvido ao caixa</label><strong>${money(r.devolvido)}</strong><small class="hn-pill">reservas que sobraram</small></div></div>
+      <div class="metric"><label>Devolvido ao lucro</label><strong>${money(r.devolvido)}</strong><small class="hn-pill">reservas que sobraram</small></div></div>
     <div class="gar-botoes-cel"><button onclick="garantiaForm('reserva')"><span>＋</span>Reservar</button><button onclick="garantiaForm('entrada')"><span>＋</span>Já separado</button><button onclick="garantiaForm('uso')"><span>−</span>Usar</button><button onclick="garantiaForm('liberacao')"><span>↩</span>Devolver</button></div>
     <div class="gar-grade">
-      <div class="panel gar-mov"><div class="panelhead"><h2>Movimentos da garantia</h2><div class="gar-botoes"><button onclick="garantiaForm('reserva')">＋ Reservar do caixa</button><button class="secondary" onclick="garantiaForm('entrada')">＋ Saldo já separado</button><button class="secondary" onclick="garantiaForm('uso')">− Usar garantia</button><button class="secondary" onclick="garantiaForm('liberacao')">↩ Devolver</button></div></div>
+      <div class="panel gar-mov"><div class="panelhead"><h2>Movimentos da garantia</h2><div class="gar-botoes"><button onclick="garantiaForm('reserva')">＋ Reservar do lucro</button><button class="secondary" onclick="garantiaForm('entrada')">＋ Saldo já separado</button><button class="secondary" onclick="garantiaForm('uso')">− Usar garantia</button><button class="secondary" onclick="garantiaForm('liberacao')">↩ Devolver</button></div></div>
         ${pts.length > 1 ? `<div class="gar-graf">${graficoLinhas([{ valores: pts.map(p => Math.max(0, p[1])), cor: '#c9a45c' }], pts.map(p => p[0]), { id: 'gar', w: ehCelular() ? 360 : 860, h: ehCelular() ? 170 : 190, marcarUltimo: true, maxRotulos: ehCelular() ? 4 : 8 })}</div>` : ''}
         <div class="tablewrap"><table class="gar-tab"><thead><tr><th>Data</th><th>Tipo</th><th>O que foi feito</th><th>Venda</th><th style="text-align:right">Valor</th><th></th></tr></thead><tbody>${garantia.map(m => {
           const sai = m.tipo === 'uso' || m.tipo === 'liberacao';
@@ -2799,7 +2837,7 @@ function garantiaFicha(id) {
   const saldoLivre = garantiaResumo().saldo + (m ? Number(m.valor) : 0);
   const vendas = sales.slice().sort((a, b) => String(b.sale_date).localeCompare(String(a.sale_date))).map(s => { const d = aparelhoDaVenda(s); return `<option value="${s.id}" ${m?.sale_id === s.id ? 'selected' : ''}>${xDataBR(s.sale_date)} · ${esc(s.customer || 'Cliente')} · ${esc(d ? nomeAparelho(d) : 'aparelho')}</option>`; }).join('');
   const v = k => esc(m?.[k] || '');
-  const html = `<p class="notice">${m ? 'Descreva o que aconteceu nessa garantia.' : `Gasto com peça, conserto, troca ou devolução, pago com o caixa da garantia (saldo ${money(saldoLivre)}). Diminui o lucro acumulado.`}</p>
+  const html = `<p class="notice">${m ? 'Descreva o que aconteceu nessa garantia.' : `Gasto com peça, conserto, troca ou devolução, pago com o caixa da garantia (saldo ${money(saldoLivre)}). O lucro já foi descontado quando o valor foi reservado.`}</p>
     <div class="formgrid">
     <div class="field"><label>Custo (R$)</label><input name="valor" type="number" min="0.01" step="0.01" required value="${m ? Number(m.valor).toFixed(2) : ''}"></div>
     <div class="field"><label>Data</label><input name="data" type="date" required value="${m?.data || xHoje()}"></div>
@@ -2864,6 +2902,204 @@ window.garantiaFicha = garantiaFicha;
   const iniciarVisual = () => { montarTopo(); barraNova(); atualizarTopo(); document.documentElement.classList.add('visual-2027'); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciarVisual); else iniciarVisual();
 }
+
+/* ---------------- Financeiro mais simples (30/12) ----------------
+   - parcelas: um cartão com o total; apertando, abre o que falta por cliente
+   - sem o painel de ajustes: o ✎ fica em cima dos valores, e o histórico
+     do ajuste (com desfazer) aparece dentro da janela de editar
+   ------------------------------------------------------------------ */
+let parcelasAbertas = false;
+window.parcelasAlternar = () => { parcelasAbertas = !parcelasAbertas; renderParcelasCaixa(); };
+renderParcelasCaixa = window.renderParcelasCaixa = function () {
+  const sec = $('cash'); if (!sec) return;
+  let box = $('crediarioPainel');
+  if (!box) { box = document.createElement('div'); box.id = 'crediarioPainel'; const cards = sec.querySelector('.cards'); cards ? cards.after(box) : sec.prepend(box); }
+  box.className = 'panel pr-painel';
+  const cardsTopo = sec.querySelector('.cards'); if (!box.closest('#finNovo') && cardsTopo && cardsTopo.nextElementSibling !== box) cardsTopo.after(box);
+  const abertas = parcelas.filter(p => !p.pago).sort((a, b) => a.vencimento.localeCompare(b.vencimento));
+  if (!abertas.length) { box.hidden = true; return; }
+  box.hidden = false;
+  const hoje = xHoje(), total = abertas.reduce((t, p) => t + Number(p.valor), 0), atras = abertas.filter(p => p.vencimento < hoje);
+  const porVenda = {};
+  abertas.forEach(p => { (porVenda[p.sale_id] = porVenda[p.sale_id] || []).push(p); });
+  const grupos = Object.entries(porVenda).sort((a, b) => a[1][0].vencimento.localeCompare(b[1][0].vencimento));
+  const prox = abertas[0], sp = vendaDe(prox.sale_id);
+  box.innerHTML = `<div class="pr-resumo" onclick="parcelasAlternar()">
+      <div class="pr-ic">${IC.carteira}</div>
+      <div class="pr-txt"><span>Parcelas a receber</span><b>${money(total)}</b>
+        <small>${abertas.length} ${abertas.length === 1 ? 'parcela' : 'parcelas'} de ${grupos.length} ${grupos.length === 1 ? 'cliente' : 'clientes'} · próxima ${dm(prox.vencimento)}${sp?.customer ? ' (' + esc(sp.customer) + ')' : ''}${atras.length ? ` · <span class="negative">${atras.length} atrasada${atras.length > 1 ? 's' : ''}</span>` : ''}</small></div>
+      <button class="secondary pr-btn">${parcelasAbertas ? 'Fechar' : 'Ver o que falta'} <span class="ic" style="${parcelasAbertas ? 'transform:rotate(180deg)' : ''}">${IC.seta}</span></button></div>
+    ${parcelasAbertas ? `<div class="pr-lista">${grupos.map(([sid, ps]) => {
+      const s = vendaDe(sid) || {}, d = aparelhoDaVenda(s), todas = parcelas.filter(p => p.sale_id === sid && (p.tipo || 'parcela') === 'parcela').length, falta = ps.reduce((t, p) => t + Number(p.valor), 0), at = ps[0].vencimento < hoje;
+      return `<div class="pr-item"><div class="pr-item-txt"><b>${esc(s.customer || 'Cliente')} · ${esc(d ? nomeAparelho(d) : 'aparelho')}</b>
+        <small>Faltam ${ps.length}${todas ? ' de ' + todas : ''} · próxima ${xDataBR(ps[0].vencimento)} · ${money(ps[0].valor)}${at ? ' · <span class="negative">atrasada</span>' : ''}</small></div>
+        <b class="pr-falta">${money(falta)}</b>
+        <div class="pr-acoes"><button onclick="parcelaReceber('${ps[0].id}')">Recebi a próxima</button><button class="secondary" onclick="abrirParcelas('${sid}')">Ver parcelas</button></div></div>`;
+    }).join('')}</div>` : ''}`;
+};
+renderAjustes = window.renderAjustes = function () { $('ajustesBox')?.remove(); };
+abasFinanceiro = function (atual) {
+  return `<div class="fin-abas"><button class="${atual === 'cash' ? 'on' : ''}" onclick="showPage('cash')">Caixa da loja</button><button class="${atual === 'garantia' ? 'on g' : ''}" onclick="showPage('garantia')"><span class="ic">${IC.escudo}</span> Caixa da garantia</button></div>`;
+};
+function editarNoValor() {
+  const m = $('cBalance')?.closest('.metric'); if (!m || m.querySelector('.hn-edit')) return;
+  m.style.position = 'relative';
+  const b = document.createElement('button'); b.className = 'hn-edit metric-edit'; b.title = 'Ajustar o dinheiro em caixa'; b.textContent = '✎'; b.onclick = () => ajustarCaixa();
+  m.appendChild(b);
+  const p = $('cPending')?.closest('.metric'); if (p && !p.dataset.liga) { p.dataset.liga = '1'; p.style.cursor = 'pointer'; p.onclick = () => { parcelasAbertas = true; renderParcelasCaixa(); $('crediarioPainel')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }; }
+}
+function historicoAjustes(tipo) {
+  const lista = tipo === 'caixa'
+    ? moves.filter(m => m.category === 'Ajuste de caixa').map(m => ({ id: m.id, data: m.movement_date, motivo: String(m.description || '').replace(/^Ajuste de caixa:\s*/, ''), valor: (m.movement_type === 'in' ? 1 : -1) * Number(m.amount), tabela: 'cash_movements' }))
+    : ajustes.map(a => ({ id: a.id, data: a.data, motivo: a.motivo, valor: Number(a.valor), tabela: 'kgl_ajustes' }));
+  if (!lista.length) return '';
+  return `<div class="field full aj-hist"><label>Ajustes já feitos</label>${lista.sort((a, b) => String(b.data).localeCompare(String(a.data))).slice(0, 6).map(a => `<div class="aj-linha"><span>${xDataBR(a.data)} · ${esc(a.motivo || '—')}</span><b class="${a.valor >= 0 ? 'pos' : 'neg'}">${a.valor >= 0 ? '+' : '−'} ${money(Math.abs(a.valor))}</b><button type="button" class="secondary mini" onclick="xClose();ajusteDesfazer('${a.id}','${a.tabela}')">Desfazer</button></div>`).join('')}</div>`;
+}
+{
+  const ac = ajustarCaixa, al = ajustarLucro;
+  const comHist = (fn, tipo) => function () { fn.apply(this, arguments); const g = $('xForm')?.querySelector('.formgrid'); if (g && !g.querySelector('.aj-hist')) g.insertAdjacentHTML('beforeend', historicoAjustes(tipo)); };
+  ajustarCaixa = window.ajustarCaixa = comHist(ac, 'caixa');
+  ajustarLucro = window.ajustarLucro = comHist(al, 'lucro');
+  const rhv = renderHome;
+  renderHome = window.renderHome = function () { rhv.apply(this, arguments); try { editarNoValor(); $('ajustesBox')?.remove(); const f = $('finAbasCaixa'); if (f) f.innerHTML = abasFinanceiro('cash'); } catch (e) { console.error(e); } };
+}
+
+/* =====================================================================
+   FINANCEIRO REORGANIZADO (30/12)
+   caixa em destaque, mês com setas, entrou/saiu, para onde foi o dinheiro
+   e as movimentações agrupadas por dia com filtros.
+   O que existia continua no lugar (escondido) para as contas antigas.
+   ===================================================================== */
+let finMes = null, finFiltro = 'todas';
+const FIN_FILTROS = [['todas', 'Todas'], ['entradas', 'Entradas'], ['saidas', 'Saídas'], ['vendas', 'Vendas'], ['compras', 'Compras'], ['despesas', 'Despesas']];
+function grupoMov(m) {
+  const c = String(m.category || '');
+  if (m.sale_id || m.parcela_id || /venda|parcela/i.test(c)) return 'vendas';
+  if (m.purchase_id || /compra de aparelho/i.test(c)) return 'compras';
+  if (/capital|aporte/i.test(c)) return 'capital';
+  if (/garantia/i.test(c)) return 'garantia';
+  if (/ajuste de caixa/i.test(c)) return 'ajuste';
+  return m.movement_type === 'out' ? 'despesas' : 'outras';
+}
+const GRUPO_NOME = { vendas: 'Vendas e parcelas', compras: 'Compras de aparelhos', capital: 'Capital / aporte', garantia: 'Caixa da garantia', ajuste: 'Ajuste de caixa', despesas: 'Despesas', outras: 'Outras entradas' };
+window.finIrMes = d => { const [a, m] = finMes.split('-').map(Number); const x = new Date(a, m - 1 + d, 1); finMes = x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0'); renderFinanceiro(); };
+window.finFiltrar = f => { finFiltro = f; renderFinanceiro(); };
+window.finComoCalcula = () => $('finCalc')?.classList.toggle('aberto');
+function nomeDia(iso) {
+  const d = new Date(iso + 'T12:00:00'), hoje = xHoje(), ontem = new Date(new Date(hoje + 'T12:00:00') - 864e5).toISOString().slice(0, 10);
+  if (iso === hoje) return 'Hoje'; if (iso === ontem) return 'Ontem';
+  return d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/^./, c => c.toUpperCase());
+}
+function renderFinanceiro() {
+  const sec = $('cash'); if (!sec) return;
+  if (!finMes) finMes = xHoje().slice(0, 7);
+  /* esconde o que era antigo (continua sendo preenchido pelas contas) */
+  sec.querySelectorAll(':scope > .cards, :scope > .capital-panel').forEach(e => e.classList.add('fin-oculto'));
+  const tab = $('cashRows')?.closest('.panel'); if (tab) tab.classList.add('fin-oculto');
+  const sim = [...sec.querySelectorAll(':scope > .panel')].find(p => /Simulador de taxas/.test(p.querySelector('h2')?.textContent || ''));
+  if (sim && $('config')) { sim.classList.add('fin-sim'); $('config').appendChild(sim); }
+  let box = $('finNovo');
+  if (!box) { box = document.createElement('div'); box.id = 'finNovo'; const ab = $('finAbasCaixa'); ab ? ab.after(box) : sec.prepend(box); }
+  const c = calc();
+  const doMes = moves.filter(m => String(m.movement_date).slice(0, 7) === finMes);
+  const ent = doMes.filter(m => m.movement_type === 'in'), sai = doMes.filter(m => m.movement_type === 'out');
+  const soma = a => a.reduce((t, m) => t + Number(m.amount || 0), 0);
+  const tEnt = soma(ent), tSai = soma(sai), [ano, mes] = finMes.split('-');
+  const nomeM = MESES[Number(mes) - 1] + (ano !== xHoje().slice(0, 4) ? ' de ' + ano : '');
+  /* para onde foi / de onde veio */
+  const porGrupo = lista => { const g = {}; lista.forEach(m => { const k = grupoMov(m); g[k] = (g[k] || 0) + Number(m.amount || 0); }); return Object.entries(g).sort((a, b) => b[1] - a[1]); };
+  const barras = (lista, total, cls) => lista.length ? lista.map(([k, v]) => `<div class="fb-lin"><div class="fb-top"><span>${GRUPO_NOME[k] || k}</span><b>${money(v)}</b></div><div class="fb-barra ${cls}"><i style="width:${total ? Math.max(2, v / total * 100).toFixed(1) : 0}%"></i></div></div>`).join('') : '<p class="fin-vazio">Nada neste mês.</p>';
+  /* despesas por categoria (detalhe) */
+  const desp = {}; sai.filter(m => grupoMov(m) === 'despesas').forEach(m => { const k = m.category || 'Outros'; desp[k] = (desp[k] || 0) + Number(m.amount || 0); });
+  const despTxt = Object.entries(desp).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(k)} ${money(v)}`).join(' · ');
+  /* lista */
+  const passa = m => finFiltro === 'todas' || (finFiltro === 'entradas' && m.movement_type === 'in') || (finFiltro === 'saidas' && m.movement_type === 'out') || grupoMov(m) === finFiltro;
+  const lista = doMes.filter(passa).sort((a, b) => String(b.movement_date).localeCompare(String(a.movement_date)) || String(b.created_at || '').localeCompare(String(a.created_at || '')));
+  const dias = {}; lista.forEach(m => { (dias[m.movement_date] = dias[m.movement_date] || []).push(m); });
+  const icone = m => { const g = grupoMov(m); return g === 'vendas' ? '💰' : g === 'compras' ? '📦' : g === 'capital' ? '🏦' : g === 'garantia' ? '🛡' : g === 'ajuste' ? '✎' : m.movement_type === 'out' ? '🧾' : '➕'; };
+  const titulo = m => { let t = String(m.description || '').replace(/^Ajuste de caixa:\s*/, 'Ajuste: '); return t.trim() && t.trim() !== 'Ajuste: .' ? t : (GRUPO_NOME[grupoMov(m)] || 'Movimentação'); };
+  box.innerHTML = `
+  <div class="fin-l1">
+    <div class="hn-card hn-caixa fin-caixa"><div class="hn-topo"><span class="hn-tit">Dinheiro em caixa</span><button class="hn-edit" title="Ajustar o dinheiro em caixa" onclick="ajustarCaixa()">✎</button></div>
+      <span class="hn-pill ouro">● Disponível para comprar</span><strong class="hn-valor">${valorGrande(c.cash)}</strong>
+      <div class="fin-acoes"><button onclick="openForm('income')">＋ Entrada</button><button class="secondary" onclick="openForm('expense')">− Despesa</button><button class="secondary" onclick="openInitialCapitalForm()">🏦 Capital inicial</button></div>
+      <button class="fin-como" onclick="finComoCalcula()">Como esse valor é calculado?</button>
+      <div class="fin-calc" id="finCalc">
+        <div class="hn-lin"><span>Capital inicial e aportes</span><b>${money(c.capital)}</b></div>
+        <div class="hn-lin"><span>+ Vendas recebidas</span><b class="pos">${money(c.salesIn)}</b></div>
+        <div class="hn-lin"><span>+ Outras entradas</span><b class="pos">${money(c.otherIn)}</b></div>
+        <div class="hn-lin"><span>− Compras de aparelhos</span><b class="neg">${money(c.purchasesOut)}</b></div>
+        <div class="hn-lin"><span>− Despesas e outras saídas</span><b class="neg">${money(c.otherOut)}</b></div>
+        <small class="hn-sub">Compras e despesas ainda não pagas não entram até serem pagas. A garantia separada não está aqui.</small></div>
+    </div>
+    <div class="fin-mes-box">
+      <div class="fin-mes"><button class="secondary" onclick="finIrMes(-1)" aria-label="Mês anterior">‹</button><b>${nomeM.replace(/^./, x => x.toUpperCase())}</b><button class="secondary" onclick="finIrMes(1)" aria-label="Próximo mês" ${finMes >= xHoje().slice(0, 7) ? 'disabled' : ''}>›</button></div>
+      <div class="fin-tres">
+        <div class="hn-card fin-mini"><span>Entrou</span><b class="pos">+ ${money(tEnt)}</b><small>${ent.length} ${ent.length === 1 ? 'entrada' : 'entradas'}</small></div>
+        <div class="hn-card fin-mini"><span>Saiu</span><b class="neg">− ${money(tSai)}</b><small>${sai.length} ${sai.length === 1 ? 'saída' : 'saídas'}</small></div>
+        <div class="hn-card fin-mini"><span>Resultado do mês</span><b class="${tEnt - tSai >= 0 ? 'pos' : 'neg'}">${tEnt - tSai >= 0 ? '+' : '−'} ${money(Math.abs(tEnt - tSai))}</b><small>entrou − saiu</small></div>
+      </div>
+      <div class="fin-onde">
+        <div class="hn-card"><div class="hn-tit">De onde veio</div>${barras(porGrupo(ent), tEnt, 'verde')}</div>
+        <div class="hn-card"><div class="hn-tit">Para onde foi</div>${barras(porGrupo(sai), tSai, 'verm')}${despTxt ? `<small class="hn-sub fin-desp">Despesas: ${despTxt}</small>` : ''}</div>
+      </div>
+    </div>
+  </div>
+  <div class="hn-card fin-movs">
+    <div class="hn-topo"><span class="hn-tit">Movimentações de ${nomeM}</span><div class="fin-chips">${FIN_FILTROS.map(([k, t]) => `<button class="${finFiltro === k ? 'on' : ''}" onclick="finFiltrar('${k}')">${t}</button>`).join('')}</div></div>
+    ${Object.entries(dias).map(([dia, ms]) => { const sd = ms.reduce((t, m) => t + (m.movement_type === 'in' ? 1 : -1) * Number(m.amount || 0), 0); return `<div class="fin-dia"><div class="fin-dia-tit"><span>${nomeDia(dia)}</span><span class="${sd >= 0 ? 'pos' : 'neg'}">${sd >= 0 ? '+' : '−'} ${money(Math.abs(sd))}</span></div>
+      ${ms.map(m => `<div class="fin-mov"><span class="fin-ic ${m.movement_type === 'in' ? 'in' : 'out'}">${icone(m)}</span><div class="fin-mov-txt"><b>${esc(titulo(m))}</b><small>${esc(m.category || GRUPO_NOME[grupoMov(m)] || '')}</small></div><b class="${m.movement_type === 'in' ? 'pos' : 'neg'}">${m.movement_type === 'in' ? '+' : '−'} ${money(m.amount)}</b></div>`).join('')}</div>`; }).join('') || `<p class="fin-vazio">Nenhuma movimentação ${finFiltro === 'todas' ? '' : 'desse tipo '}em ${nomeM}.</p>`}
+  </div>`;
+  const par = $('crediarioPainel'); if (par) box.querySelector('.fin-l1').after(par);
+}
+{
+  const rhf = renderHome;
+  renderHome = window.renderHome = function () { rhf.apply(this, arguments); try { renderFinanceiro(); } catch (e) { console.error(e); } };
+  const spf = showPage;
+  window.showPage = showPage = function (p) { spf.apply(this, arguments); if (p === 'cash') { try { renderFinanceiro(); } catch (e) { console.error(e); } } };
+}
+
+/* ---------------- garantia sai do LUCRO (30/12) ----------------
+   Reservar: separa do lucro acumulado (não mexe no dinheiro em caixa).
+   Devolver: volta para o lucro. Usar: sai do saldo da garantia e não
+   desconta o lucro de novo (já foi descontado na reserva).
+   ------------------------------------------------------------------ */
+lucroAcumulado = window.lucroAcumulado = function () {
+  const soma = t => garantia.filter(m => m.tipo === t).reduce((s, m) => s + Number(m.valor || 0), 0);
+  return calc().gross + ajusteLucro() - soma('reserva') + soma('liberacao');
+};
+{
+  const gf2 = garantiaForm;
+  garantiaForm = window.garantiaForm = function (tipo) {
+    if (tipo !== 'reserva' && tipo !== 'liberacao') return gf2.apply(this, arguments);
+    if (precisaSQL8()) return;
+    const r = garantiaResumo(), lucro = lucroAcumulado();
+    const [tit, txt] = tipo === 'reserva'
+      ? ['Reservar do lucro para a garantia', `Separa uma parte do lucro acumulado (${money(lucro)}) para o caixa da garantia. O dinheiro em caixa não muda.`]
+      : ['Devolver ao lucro', `Volta para o lucro acumulado um valor da garantia que não foi usado (saldo da garantia ${money(r.saldo)}).`];
+    xModal(tit, `<p class="notice">${txt}</p><div class="formgrid">
+      <div class="field"><label>Valor (R$)</label><input name="valor" type="number" min="0.01" step="0.01" required></div>
+      <div class="field"><label>Data</label><input name="data" type="date" required value="${xHoje()}"></div>
+      <div class="field full"><label>Descrição</label><input name="descricao" placeholder="${tipo === 'reserva' ? 'Ex.: 5% do lucro das vendas de dezembro' : 'Ex.: sobra da reserva de dezembro'}"></div></div>`, async d => {
+      const valor = Math.round(Number(d.valor) * 100) / 100;
+      if (!(valor > 0)) throw new Error('Informe o valor.');
+      if (tipo === 'liberacao' && valor > garantiaResumo().saldo + 0.001) throw new Error('O valor é maior que o saldo da garantia (' + money(garantiaResumo().saldo) + ').');
+      const { error } = await sb.from('kgl_garantia').insert({ store_id: storeId, tipo, valor, data: d.data, descricao: d.descricao || null, created_by: user.id });
+      if (error) throw error;
+      await loadAll();
+    }, 'Salvar');
+  };
+  const rhl = renderHome;
+  renderHome = window.renderHome = function () {
+    rhl.apply(this, arguments);
+    try {
+      const aj = ajusteLucro(), soma = t => garantia.filter(m => m.tipo === t).reduce((s, m) => s + Number(m.valor || 0), 0), res = soma('reserva') - soma('liberacao');
+      if ($('hLucro')) $('hLucro').textContent = money(lucroAcumulado());
+      if ($('hLucroInfo')) $('hLucroInfo').textContent = [`${sales.length} ${sales.length === 1 ? 'venda' : 'vendas'}`, aj ? `ajustes ${aj > 0 ? '+' : '−'}${money(Math.abs(aj))}` : '', res > 0 ? `− ${money(res)} separados para a garantia` : ''].filter(Boolean).join(' · ');
+    } catch (e) { console.error(e); }
+  };
+}
+GAR_TIPOS.reserva = 'Reservado do lucro'; GAR_TIPOS.liberacao = 'Devolvido ao lucro';
 
 </script>
 </body>
