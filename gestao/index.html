@@ -577,6 +577,20 @@ body:has(.modal.open) .kgl-topo{visibility:hidden}
 @media(max-width:760px){.f2-topo{grid-template-columns:1fr;gap:12px}.f2-card .hn-valor{font-size:32px}.f2-lados{width:100%}.f2-lados button{flex:1;font-size:12.5px;padding:8px}.f2-lados button b{display:block;margin:2px 0 0}
 .lote-cab{display:none}.lote-item{grid-template-columns:1fr 1fr;background:#ffffff05;border:1px solid #ffffff0d;border-radius:12px;padding:8px}.lote-item [data-l=modelo]{grid-column:1/-1}.lote-custo{text-align:left}.lote-rm{justify-self:end}}
 .f2-auto{display:block;margin-top:6px;color:var(--gold2);font-size:12.5px}
+/* financeiro: 4 cartões + ajustes */
+.f2-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.f2-4 .f2-card .hn-valor{font-size:30px}
+.f2-4 .fin-acoes button{padding:8px 11px;font-size:12.5px}
+.f2-fat{background:radial-gradient(380px 200px at 0 0,#2a2a33 0,transparent 70%),linear-gradient(180deg,#18181c,#141417)}
+.f2-rec{cursor:pointer;background:radial-gradient(380px 200px at 0 0,#2b2618 0,transparent 70%),linear-gradient(180deg,#18181c,#141417)}
+.f2-ajustes{margin-bottom:12px}.f2-aj-grade{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f2-aj{background:#ffffff05;border:1px solid #ffffff0d;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}.f2-aj>b{font-size:14.5px}.f2-aj>small{color:var(--muted);font-size:12.5px}
+.f2-aj-campos{display:grid;grid-template-columns:200px 1fr;gap:8px}.f2-aj-campos select{grid-column:1/-1}
+.f2-aj input,.f2-aj select{background:#0b0b0d;border:1px solid #ffffff17;border-radius:11px;color:var(--ink);padding:10px 11px;min-width:0}
+.f2-aj button{align-self:flex-start;padding:9px 14px;font-size:13px}
+@media(max-width:1250px){.f2-4{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.f2-4{grid-template-columns:1fr 1fr;gap:10px}.f2-4 .f2-card{padding:14px}.f2-4 .f2-card .hn-valor{font-size:21px}.f2-4 .f2-exp{font-size:12px}.f2-4 .hn-tit{font-size:13px}.f2-4 .fin-acoes{flex-direction:column}.f2-4 .fin-acoes button{width:100%}
+.f2-aj-grade{grid-template-columns:1fr}.f2-aj-campos{grid-template-columns:1fr}.f2-aj button{align-self:stretch}}
 
 </style>
 </head>
@@ -3496,6 +3510,7 @@ function vendaDoMov(m) {
 function grupoMov2(m) {
   const c = String(m.category || '');
   if (/retirada de lucro/i.test(c)) return 'retirada';
+  if (/retirada do caixa/i.test(c)) return 'saque';
   if (/garantia/i.test(c)) return 'garantia';
   if (/ajuste de caixa/i.test(c)) return 'ajuste';
   if (m.movement_type === 'in' && vendaDoMov(m)) return 'vendas';
@@ -3604,7 +3619,7 @@ async function garantiaLigarSaida() {
 }
 
 /* ---- página Financeiro ---- */
-const G2 = { vendas: ['💰', 'Vendas e parcelas'], capital: ['🏦', 'Capital / aporte'], outras: ['➕', 'Outras entradas'], garantia: ['🛡', 'Garantia'], ajuste: ['✎', 'Ajuste de caixa'], compras: ['📦', 'Compras de aparelhos'], despesas: ['🧾', 'Despesas'], retirada: ['👛', 'Retiradas de lucro'] };
+const G2 = { vendas: ['💰', 'Vendas e parcelas'], capital: ['🏦', 'Capital / aporte'], outras: ['➕', 'Outras entradas'], garantia: ['🛡', 'Garantia'], ajuste: ['✎', 'Ajuste de caixa'], compras: ['📦', 'Compras de aparelhos'], despesas: ['🧾', 'Despesas'], retirada: ['👛', 'Retiradas de lucro'], saque: ['↘', 'Retiradas do caixa'] };
 let finLado = 'saidas';
 window.finLadoVer = l => { finLado = l; renderFinanceiro(); };
 renderFinanceiro = window.renderFinanceiro = function () {
@@ -3626,20 +3641,35 @@ renderFinanceiro = window.renderFinanceiro = function () {
     const tot = ms.reduce((t, m) => t + Number(m.amount || 0), 0);
     const titulo = m => { const t = String(m.description || '').replace(/^Ajuste de caixa:\s*\.?\s*$/, 'Ajuste de caixa').trim(); return t || G2[grupoMov2(m)][1]; };
     return { tot, n: ms.length, html: Object.entries(grupos).sort((a, b) => b[1].reduce((t, m) => t + +m.amount, 0) - a[1].reduce((t, m) => t + +m.amount, 0)).map(([g, itens]) => `<div class="f2-grupo"><div class="f2-gtit"><span>${G2[g][0]} ${G2[g][1]}</span><b>${money(itens.reduce((t, m) => t + Number(m.amount || 0), 0))}</b></div>
-      ${itens.map(m => { const l = g === 'vendas' ? lucroDoMov(m) : 0; return `<div class="fin-mov"><div class="fin-mov-txt"><b>${esc(titulo(m))}</b><small>${xDataBR(m.movement_date)}${g === 'vendas' ? ` · ${money(Number(m.amount) - l)} volta ao caixa · <span class="pos">${money(l)} de lucro</span>` : g === 'despesas' || g === 'retirada' ? ' · saiu dos lucros' : g === 'compras' ? ' · saiu do caixa' : g === 'garantia' ? (lado === 'entradas' ? ' · entrou na garantia' : ' · saiu da garantia') : ''}</small></div><b class="${lado === 'entradas' ? 'pos' : 'neg'}">${lado === 'entradas' ? '+' : '−'} ${money(m.amount)}</b></div>`; }).join('')}</div>`).join('') || `<p class="fin-vazio">Nenhuma ${lado === 'entradas' ? 'entrada' : 'saída'} em ${nomeM}.</p>` };
+      ${itens.map(m => { const l = g === 'vendas' ? lucroDoMov(m) : 0; return `<div class="fin-mov"><div class="fin-mov-txt"><b>${esc(titulo(m))}</b><small>${xDataBR(m.movement_date)}${g === 'vendas' ? ` · ${money(Number(m.amount) - l)} volta ao caixa · <span class="pos">${money(l)} de lucro</span>` : g === 'despesas' || g === 'retirada' ? ' · saiu dos lucros' : g === 'compras' || g === 'saque' ? ' · saiu do caixa' : g === 'capital' ? ' · entrou no caixa' : g === 'garantia' ? (lado === 'entradas' ? ' · entrou na garantia' : ' · saiu da garantia') : ''}</small></div><b class="${lado === 'entradas' ? 'pos' : 'neg'}">${lado === 'entradas' ? '+' : '−'} ${money(m.amount)}</b></div>`; }).join('')}</div>`).join('') || `<p class="fin-vazio">Nenhuma ${lado === 'entradas' ? 'entrada' : 'saída'} em ${nomeM}.</p>` };
   };
   const E = lista('entradas'), S = lista('saidas');
+  const c0 = calc(), fatTotal = sales.reduce((t, x) => t + Number(x.total_amount || 0), 0), fatMes = sales.filter(x => String(x.sale_date).slice(0, 7) === finMes).reduce((t, x) => t + Number(x.total_amount || 0), 0);
+  const aPagar = purchases.filter(p => p.payment_status === 'pending').reduce((t, p) => t + Number(p.total_amount || 0), 0);
   box.innerHTML = `
-  <div class="f2-topo">
-    <div class="hn-card hn-caixa f2-card"><div class="hn-topo"><span class="hn-tit">📦 Caixa para compras</span><button class="hn-edit" title="Ajustar" onclick="ajustarCaixa()">✎</button></div>
-      <strong class="hn-valor">${valorGrande(k.caixa)}</strong>
-      <p class="f2-exp">Dinheiro para comprar aparelhos. Quando você vende, o <b>custo do aparelho volta para cá</b>.</p>
-      <div class="fin-acoes"><button onclick="openForm('purchase')">＋ Comprar aparelho</button><button class="secondary" onclick="compraLote()">📦 Compra de lote</button><button class="secondary" onclick="openForm('income')">＋ Capital / entrada</button></div></div>
+  <div class="f2-topo f2-4">
+    <div class="hn-card f2-card f2-fat"><div class="hn-topo"><span class="hn-tit">📈 Faturamento total</span></div>
+      <strong class="hn-valor">${valorGrande(fatTotal)}</strong><p class="f2-exp">${sales.length} ${sales.length === 1 ? 'venda' : 'vendas'} · em ${nomeM}: <b>${money(fatMes)}</b></p></div>
+    <div class="hn-card hn-caixa f2-card"><div class="hn-topo"><span class="hn-tit">📦 Saldo disponível</span><button class="hn-edit" title="Ajustar" onclick="ajustarCaixa()">✎</button></div>
+      <strong class="hn-valor">${valorGrande(k.caixa)}</strong><p class="f2-exp">Para comprar aparelhos. O <b>custo</b> de cada aparelho vendido volta para cá.</p>
+      <div class="fin-acoes"><button onclick="openForm('purchase')">＋ Comprar</button><button class="secondary" onclick="compraLote()">📦 Lote</button></div></div>
     <div class="hn-card f2-card f2-lucro"><div class="hn-topo"><span class="hn-tit">💰 Lucros</span><button class="hn-edit" title="Ajustar" onclick="ajustarLucro()">✎</button></div>
-      <strong class="hn-valor">${valorGrande(k.lucros)}</strong>
-      <p class="f2-exp">O <b>lucro de cada venda entra aqui</b>. Despesas, garantia e retiradas saem daqui. Lucro das vendas em ${nomeM}: <b class="pos">${money(lucroMes)}</b>.${k.autoReinv > 0 ? ` <span class="f2-auto">${money(k.autoReinv)} dos lucros estão aplicados em aparelhos (foram usados em compras quando o caixa não tinha o suficiente).</span>` : ''}</p>
-      <div class="fin-acoes"><button class="secondary" onclick="openForm('expense')">− Despesa</button><button class="secondary" onclick="lucroRetirar()">👛 Retirar lucro</button><button class="secondary" onclick="lucroReinvestir()">↪ Passar para o caixa</button></div>
-      <div class="f2-gar" onclick="showPage('garantia')"><span>🛡 Separado para a garantia</span><b>${garantiaOk ? money(r.saldo) : '—'}</b><span class="f2-abrir">Abrir →</span></div></div>
+      <strong class="hn-valor">${valorGrande(k.lucros)}</strong><p class="f2-exp">O <b>lucro</b> de cada venda entra aqui. Em ${nomeM}: <b class="pos">${money(lucroMes)}</b>.${k.autoReinv > 0 ? ` <span class="f2-auto">${money(k.autoReinv)} dos lucros estão aplicados em aparelhos.</span>` : ''}</p>
+      <div class="fin-acoes"><button class="secondary" onclick="openForm('expense')">− Despesa</button><button class="secondary" onclick="lucroReinvestir()">↪ Para o caixa</button></div></div>
+    <div class="hn-card f2-card f2-rec" onclick="parcelasAbertas=true;renderParcelasCaixa();$('crediarioPainel')?.scrollIntoView({behavior:'smooth',block:'center'})"><div class="hn-topo"><span class="hn-tit">⏳ Falta receber</span></div>
+      <strong class="hn-valor">${valorGrande(c0.pending)}</strong><p class="f2-exp">Clientes que ainda vão pagar (parcelas e vendas pendentes).${aPagar > 0 ? ` <span class="f2-auto">Vocês ainda devem pagar ${money(aPagar)} em compras.</span>` : ''}</p></div>
+  </div>
+  <div class="hn-card f2-ajustes">
+    <div class="hn-topo"><span class="hn-tit">Ajustes de dinheiro</span><small class="f2-exp" style="margin:0">Cada ajuste entra nas movimentações, com o motivo.</small></div>
+    <div class="f2-aj-grade">
+      <div class="f2-aj"><b>＋ Colocar dinheiro na loja</b><small>Ex.: um bônus para comprar mais aparelhos. Entra no saldo disponível.</small>
+        <div class="f2-aj-campos"><input id="ajCpValor" type="number" min="0.01" step="0.01" placeholder="Quanto? (R$)"><input id="ajCpOrigem" placeholder="De onde veio? Ex.: bônus do trabalho"></div>
+        <button onclick="ajColocar()">Colocar dinheiro</button></div>
+      <div class="f2-aj"><b>− Tirar dinheiro</b><small>Ex.: R$ 700 para compra de lote de carregadores Baseus.</small>
+        <div class="f2-aj-campos"><input id="ajTrValor" type="number" min="0.01" step="0.01" placeholder="Quanto foi retirado? (R$)"><input id="ajTrMotivo" placeholder="Por que? Onde foi gasto?">
+          <select id="ajTrDe"><option value="caixa">Sai do saldo disponível</option><option value="lucro">Sai dos lucros</option></select></div>
+        <button class="secondary" onclick="ajTirar()">Registrar retirada</button></div>
+    </div>
   </div>
   <div class="f2-exemplo">Exemplo: comprou por <b>R$ 2.200</b> e vendeu por <b>R$ 2.400</b> → <b>R$ 2.200</b> voltam para o caixa e <b class="pos">R$ 200</b> entram nos lucros.</div>
   <div class="hn-card f2-mov">
@@ -3647,7 +3677,7 @@ renderFinanceiro = window.renderFinanceiro = function () {
       <div class="f2-lados"><button class="${finLado === 'entradas' ? 'on e' : ''}" onclick="finLadoVer('entradas')">Entradas <b>+ ${money(E.tot)}</b></button><button class="${finLado === 'saidas' ? 'on s' : ''}" onclick="finLadoVer('saidas')">Saídas <b>− ${money(S.tot)}</b></button></div></div>
     <div class="f2-lista">${finLado === 'entradas' ? E.html : S.html}</div>
   </div>`;
-  const par = $('crediarioPainel'); if (par) box.querySelector('.f2-topo').after(par);
+  const par = $('crediarioPainel'); if (par) box.querySelector('.f2-ajustes').after(par);
 };
 /* página inicial: caixa para compras e lucros */
 {
@@ -3750,6 +3780,26 @@ window.compraLote = function () {
     if (c && !c.querySelector('.lote-op')) { const b = document.createElement('button'); b.className = 'lote-op'; b.innerHTML = '<b>📦📦 Compra de lote</b><small>vários aparelhos, com impostos e frete</small>'; b.onclick = () => { fecharFolha(); compraLote(); }; c.children[0].after(b); }
   };
 }
+
+/* ajustes rápidos: colocar e tirar dinheiro */
+window.ajColocar = async () => {
+  const v = Math.round(Number($('ajCpValor').value) * 100) / 100, o = $('ajCpOrigem').value.trim();
+  if (!(v > 0)) return toast('Informe quanto vai colocar.');
+  if (!o) return toast('Escreva de onde veio o dinheiro.');
+  const { error } = await sb.from('cash_movements').insert({ store_id: storeId, description: 'Dinheiro colocado: ' + o, movement_type: 'in', category: 'Aporte de capital', amount: v, movement_date: xHoje(), created_by: user.id });
+  if (error) return toast('Erro: ' + error.message);
+  toast(money(v) + ' entrou no saldo disponível.'); await loadAll();
+};
+window.ajTirar = async () => {
+  const v = Math.round(Number($('ajTrValor').value) * 100) / 100, m = $('ajTrMotivo').value.trim(), de = $('ajTrDe').value;
+  if (!(v > 0)) return toast('Informe quanto foi retirado.');
+  if (!m) return toast('Escreva por que o dinheiro foi retirado.');
+  const k = contas(), base = de === 'lucro' ? k.lucros : k.caixa;
+  if (v > base + 0.001 && !confirm(`O valor é maior que ${de === 'lucro' ? 'os lucros' : 'o saldo disponível'} (${money(base)}). Registrar mesmo assim?`)) return;
+  const { error } = await sb.from('cash_movements').insert({ store_id: storeId, description: m, movement_type: 'out', category: de === 'lucro' ? 'Retirada de lucro' : 'Retirada do caixa', amount: v, movement_date: xHoje(), created_by: user.id });
+  if (error) return toast('Erro: ' + error.message);
+  toast(money(v) + ' retirado ' + (de === 'lucro' ? 'dos lucros' : 'do saldo disponível') + '.'); await loadAll();
+};
 
 </script>
 </body>
