@@ -137,6 +137,7 @@ testes/               testes de ponta a ponta com Playwright
 1. Crie um projeto no [Supabase](https://supabase.com).
 2. Rode no **SQL Editor**, nesta ordem, `supabase/01-vitrine.sql`, `supabase/02-acessorios-e-melhorias.sql` `supabase/03-visitantes.sql`, `supabase/04-crediario.sql`, `supabase/05-pecas-procedencia.sql` e `supabase/06-android-eletronicos.sql` e `supabase/07-imei2-metas.sql` e `supabase/08-garantia-ajustes.sql`.
 - `supabase/09-ficha-garantia.sql`: ficha de cada uso da garantia (problema, causa, o que foi feito, onde, responsabilidade).
+- `supabase/10-composicao-preco.sql`: composição do preço (brindes, lucro desejado, reserva e prazo da garantia) gravada no aparelho.
    > Os scripts complementam o esquema base do sistema (lojas, aparelhos, compras, vendas, caixa), que não está incluído neste repositório.
 3. Preencha a URL e a chave **publishable** em `site/js/conexao.js` e em `gestao/index.html`.
 4. Sirva a pasta `site/` (ex.: `python -m http.server`) ou envie para a hospedagem.

@@ -508,16 +508,31 @@ body.na-home .main>.top{display:flex}
 #crediarioPainel{margin-bottom:16px}
 @media(max-width:1100px){.fin-l1{grid-template-columns:1fr}}
 @media(max-width:760px){.fin-tres{grid-template-columns:1fr 1fr;gap:8px}.fin-tres .fin-mini:last-child{grid-column:1/-1}.fin-mini{padding:12px 14px}.fin-mini b{font-size:17px}.fin-onde{grid-template-columns:1fr}.fin-caixa .hn-valor{font-size:34px}.fin-movs .hn-topo{flex-direction:column;align-items:flex-start}.fin-chips{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:2px}.fin-chips button{white-space:nowrap}.fin-mes{justify-content:space-between}}
-/* calculadora de preço de venda */
+/* composição do preço de venda */
 .pv-box{background:#101013;border:1px solid #4b3d23;border-radius:18px;padding:18px}
 .pv-tit{font-size:16px;font-weight:700;margin-bottom:6px}
 .pv-lin{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid #ffffff0d;font-size:14px;color:#d8d2c7}
-.pv-lin input{width:130px!important;min-height:0!important;padding:8px 10px!important;text-align:right;background:#0b0b0d!important}
+.pv-lin.forte{color:var(--ink);font-weight:600}.pv-lin.forte b{font-size:15px}
+.pv-lin input,.pv-brinde input{min-height:0!important;padding:8px 10px!important;background:#0b0b0d!important}
+.pv-lin input{width:130px!important;text-align:right}
+.pv-dias{display:flex;align-items:center;gap:8px}.pv-dias input{width:80px!important}
+.pv-sec{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 6px;font-size:14px;color:var(--ink);font-weight:600}.pv-sec small{color:var(--mut2);font-weight:500;font-size:12px}
+.pv-brinde{display:grid;grid-template-columns:1fr 60px 100px 90px 34px;gap:6px;align-items:center;margin-bottom:6px}
+.pv-brinde input[data-b=qtd],.pv-brinde input[data-b=custo]{text-align:right}.pv-btot{text-align:right;font-size:13px;color:#d8d2c7;white-space:nowrap}
+.pv-rm{width:34px!important;height:34px;padding:0!important;font-size:12px}
+.pv-add{margin:2px 0 6px;padding:8px 12px;font-size:13px}
+.pv-site{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;font-size:13px!important;color:#cfc9bf!important;font-weight:500!important;margin:12px 0 4px}.pv-site input{width:16px!important;height:16px!important;min-height:0!important;margin:0}
 .pv-res{padding-top:12px}.pv-res small{color:var(--muted);font-size:11.5px;letter-spacing:.06em}
 .pv-preco{display:block;font-size:34px;font-weight:300;color:var(--ok);margin:4px 0;letter-spacing:-.03em}.pv-preco b{font-weight:700}
-.pv-sug{margin:0 0 10px;color:var(--muted);font-size:13px}.pv-sug b{color:var(--gold2)}
+.pv-sug{margin:0 0 10px;color:var(--muted);font-size:13.5px}.pv-sug b{color:var(--gold2)}
+.pv-refs{background:#ffffff05;border:1px solid #ffffff0d;border-radius:12px;padding:8px 12px;margin-bottom:12px}.pv-refs:empty{display:none}
+.pv-ref-tit,.pv-ref{display:flex;justify-content:space-between;font-size:13px;padding:5px 0}.pv-ref-tit{color:var(--mut2);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}.pv-ref.sug span{color:var(--gold2);font-weight:600}
+.pv-refs small{display:block;letter-spacing:0;color:var(--mut2);margin-top:4px}
 .pv-botoes{display:flex;gap:8px;flex-wrap:wrap}.pv-botoes button{padding:9px 14px;font-size:13px}
+.pv-nota{color:var(--mut2);font-size:12px;margin:10px 0 0}
 .pv-box[hidden]{display:none!important}
+.pv-resumo{margin:14px 0;background:#ffffff05;border:1px solid #ffffff0f;border-radius:16px;padding:14px 16px}.pv-resumo h3{margin:0 0 6px;font-size:15px}
+@media(max-width:520px){.pv-brinde{grid-template-columns:1fr 52px 82px 34px}.pv-btot{display:none}.pv-lin input{width:110px!important}}
 /* janelas sempre por cima do topo fixo */
 .modal{z-index:80!important}.toast{z-index:90!important}.app-folha{z-index:85!important}.kgl-topo{z-index:15}
 body:has(.modal.open) .kgl-topo{visibility:hidden}
@@ -3133,52 +3148,156 @@ lucroAcumulado = window.lucroAcumulado = function () {
 GAR_TIPOS.reserva = 'Reservado do lucro'; GAR_TIPOS.liberacao = 'Devolvido ao lucro';
 
 /* =====================================================================
-   CALCULADORA DE PREÇO DE VENDA (no cadastro e na edição do aparelho)
-   custo + brindes + outros custos + lucro desejado + reserva de garantia
-   sugestão de anúncio: arredonda para o próximo final 90
-   Os valores de brinde/lucro/garantia ficam lembrados neste aparelho (navegador).
+   COMPOSIÇÃO DO PREÇO DE VENDA (cadastro e edição do aparelho)
+   Preço sugerido = custo do aparelho + brindes (nome, qtd, custo unit.)
+                    + outros custos + lucro desejado + reserva de garantia
+   Fica gravado no aparelho (script SQL 10) e aparece na venda.
+   No site só vai o nome dos brindes (campo "Acompanha").
    ===================================================================== */
-const PV_PADRAO = { capinha: 20, pelicula: 10, cabo: 15.55, outros: 0, lucro: 500, garantia: 100 };
-function pvLembrados() { try { return { ...PV_PADRAO, ...JSON.parse(localStorage.getItem('kgl_calc_preco') || '{}') }; } catch (e) { return { ...PV_PADRAO }; } }
+const PV_BRINDES = [{ nome: 'Capinha', qtd: 1, custo: 20 }, { nome: 'Película', qtd: 1, custo: 10 }, { nome: 'Cabo Baseus', qtd: 1, custo: 15.55 }];
+const PV_PADRAO = { brindes: PV_BRINDES, outros: 0, lucro: 500, reserva: 100, dias: 30 };
+let pvOk = true, pvPendente = null;
+function pvLembrados() { try { return { ...PV_PADRAO, ...JSON.parse(localStorage.getItem('kgl_calc_preco2') || '{}') }; } catch (e) { return { ...PV_PADRAO }; } }
 function pvSugestao(v) { if (!(v > 0)) return 0; let s = Math.ceil(v / 100) * 100 - 10; if (s < v) s += 100; return s; }
-function pvCalcular() {
-  const f = $('dataForm'), box = $('pvBox'); if (!f || !box) return;
-  const n = k => Number(box.querySelector(`[data-pv="${k}"]`)?.value || 0);
-  const custo = Number(f.cost_price?.value || 0), brindes = n('capinha') + n('pelicula') + n('cabo'), outros = n('outros');
-  const preco = Math.round((custo + brindes + outros + n('lucro') + n('garantia')) * 100) / 100, sug = pvSugestao(preco);
-  const lucroSug = sug - custo - brindes - outros - n('garantia');
-  box.querySelector('.pv-custo').textContent = money(custo);
-  box.querySelector('.pv-preco').innerHTML = valorGrande(preco);
-  box.querySelector('.pv-sug').innerHTML = sug ? `Sugestão de anúncio: <b>${money(sug)}</b> · lucro de ${money(lucroSug)} com esse preço` : 'Preencha o custo do aparelho.';
-  box.dataset.preco = preco; box.dataset.sug = sug;
-  try { const salvar = {}; Object.keys(PV_PADRAO).forEach(k => salvar[k] = n(k)); localStorage.setItem('kgl_calc_preco', JSON.stringify(salvar)); } catch (e) {}
+const pvFechar = v => v > 0 ? Math.ceil(v / 50) * 50 : 0;
+const pvTemDados = d => d && (Array.isArray(d.precif_brindes) && d.precif_brindes.length || d.precif_lucro != null || d.precif_reserva != null);
+function pvLer() {
+  const box = $('pvBox'); if (!box) return null;
+  const num = el => Math.max(0, Number(el?.value || 0));
+  const brindes = [...box.querySelectorAll('.pv-brinde')].map(r => ({ nome: r.querySelector('[data-b=nome]').value.trim(), qtd: Math.max(1, Math.round(num(r.querySelector('[data-b=qtd]')) || 1)), custo: num(r.querySelector('[data-b=custo]')) })).filter(b => b.nome || b.custo);
+  return { brindes, outros: num(box.querySelector('[data-pv=outros]')), lucro: num(box.querySelector('[data-pv=lucro]')), reserva: num(box.querySelector('[data-pv=reserva]')), dias: Math.round(num(box.querySelector('[data-pv=dias]'))) || 0, site: box.querySelector('[data-pv=site]')?.checked !== false };
 }
-window.pvUsar = qual => { const f = $('dataForm'), box = $('pvBox'); if (!f?.sale_price || !box) return; const v = Number(box.dataset[qual] || 0); if (!v) return; f.sale_price.value = v.toFixed(2); f.sale_price.dispatchEvent(new Event('input', { bubbles: true })); toast('Preço de venda preenchido: ' + money(v)); };
-window.pvAbrir = () => { const b = $('pvBox'); if (!b) return; b.hidden = !b.hidden; if (!b.hidden) pvCalcular(); };
+const pvTotalBrindes = bs => Math.round(bs.reduce((t, b) => t + b.qtd * b.custo, 0) * 100) / 100;
+function pvLinhaBrinde(b) {
+  return `<div class="pv-brinde"><input data-b="nome" placeholder="Brinde" value="${esc(b.nome || '')}"><input data-b="qtd" type="number" min="1" step="1" value="${b.qtd || 1}" title="Quantidade"><input data-b="custo" type="number" min="0" step="0.01" value="${b.custo ?? ''}" placeholder="0,00" title="Custo unitário"><b class="pv-btot"></b><button type="button" class="secondary pv-rm" title="Tirar este brinde" onclick="this.closest('.pv-brinde').remove();pvCalcular()">✕</button></div>`;
+}
+window.pvAddBrinde = () => { $('pvBrindes')?.insertAdjacentHTML('beforeend', pvLinhaBrinde({ nome: '', qtd: 1, custo: '' })); $('pvBrindes')?.lastElementChild.querySelector('input').focus(); pvCalcular(); };
+function pvCalcular() {
+  const f = $('dataForm'), box = $('pvBox'), v = pvLer(); if (!f || !box || !v) return;
+  const custo = Number(f.cost_price?.value || 0);
+  box.querySelectorAll('.pv-brinde').forEach(r => { const q = Number(r.querySelector('[data-b=qtd]').value || 1), c = Number(r.querySelector('[data-b=custo]').value || 0); r.querySelector('.pv-btot').textContent = money(q * c); });
+  const br = pvTotalBrindes(v.brindes), custoTotal = custo + br + v.outros;
+  const preco = Math.round((custoTotal + v.lucro + v.reserva) * 100) / 100, sug = pvSugestao(preco), fecha = pvFechar(preco);
+  const lucroCom = p => p - custoTotal - v.reserva;
+  box.querySelector('.pv-custo').textContent = money(custo);
+  box.querySelector('.pv-tbr').textContent = money(br);
+  box.querySelector('.pv-ctot').textContent = money(custoTotal);
+  box.querySelector('.pv-preco').innerHTML = valorGrande(preco);
+  box.querySelector('.pv-sug').innerHTML = custo > 0 ? `Anunciar por <b>${money(sug)}</b> e buscar fechar por <b>${money(fecha)}</b>.` : 'Preencha o custo do aparelho.';
+  const refs = [...new Set([sug - 100, fecha, sug, sug + 60].filter(p => p > 0))].sort((a, b) => a - b);
+  box.querySelector('.pv-refs').innerHTML = custo > 0 ? `<div class="pv-ref-tit"><span>Preço de venda</span><span>Lucro após separar ${money(v.reserva)}</span></div>` + refs.map(p => `<div class="pv-ref ${p === sug ? 'sug' : ''}"><span>${money(p)}${p === sug ? ' · anúncio' : p === fecha ? ' · fechar' : ''}</span><b class="${lucroCom(p) >= v.lucro ? 'pos' : lucroCom(p) >= 0 ? '' : 'neg'}">${money(lucroCom(p))}</b></div>`).join('') + '<small>Sem taxas de cartão, impostos ou frete.</small>' : '';
+  box.dataset.preco = preco; box.dataset.sug = sug; box.dataset.fecha = fecha;
+  try { const { site, ...guardar } = v; localStorage.setItem('kgl_calc_preco2', JSON.stringify(guardar)); } catch (e) {}
+}
+function pvBrindesNoSite() {
+  const f = $('dataForm'), v = pvLer(); if (!f?.site_acessorios || !v?.site) return;
+  const atuais = String(f.site_acessorios.value || '').split(',').map(x => x.trim()).filter(Boolean);
+  const nomes = v.brindes.map(b => b.nome).filter(Boolean).map(n => n.charAt(0).toUpperCase() + n.slice(1));
+  nomes.forEach(n => { if (!atuais.some(a => a.toLowerCase() === n.toLowerCase())) atuais.push(n); });
+  f.site_acessorios.value = atuais.join(', ');
+}
+window.pvUsar = qual => {
+  const f = $('dataForm'), box = $('pvBox'); if (!f?.sale_price || !box) return;
+  const v = Number(box.dataset[qual] || 0); if (!v) return;
+  f.sale_price.value = v.toFixed(2); f.sale_price.dispatchEvent(new Event('input', { bubbles: true }));
+  pvBrindesNoSite(); box.dataset.usado = '1';
+  toast('Preço desejado preenchido: ' + money(v));
+};
+window.pvAbrir = () => { const b = $('pvBox'); if (!b) return; b.hidden = !b.hidden; if (!b.hidden) { b.dataset.usado = '1'; pvCalcular(); } };
 function montarCalcPreco() {
   const f = $('dataForm'); if (!f?.sale_price || !f.cost_price || $('pvBox')) return;
   const campo = f.sale_price.closest('.field'); if (!campo) return;
   const lab = campo.querySelector('label');
   if (lab && !lab.querySelector('.pv-btn')) { lab.classList.add('label-acao'); lab.insertAdjacentHTML('beforeend', '<button type="button" class="btn-gerar pv-btn" onclick="pvAbrir()">🧮 Calcular preço</button>'); }
-  const p = pvLembrados(), lin = (k, t) => `<div class="pv-lin"><span>${t}</span><input type="number" min="0" step="0.01" data-pv="${k}" value="${p[k]}"></div>`;
+  const dev = f.dataset.type === 'editDevice' ? devices.find(x => x.id === f.dataset.deviceId) : null;
+  const p = pvTemDados(dev) ? { brindes: dev.precif_brindes || [], outros: Number(dev.precif_outros || 0), lucro: Number(dev.precif_lucro ?? 0), reserva: Number(dev.precif_reserva ?? 0), dias: Number(dev.precif_garantia_dias || 30) } : pvLembrados();
   const box = document.createElement('div'); box.id = 'pvBox'; box.className = 'field full pv-box';
-  box.innerHTML = `<div class="pv-tit">Calculadora de preço de venda</div>
+  box.innerHTML = `<div class="pv-tit">Composição do preço de venda</div>
     <div class="pv-lin"><span>Custo do aparelho</span><b class="pv-custo">R$ 0,00</b></div>
-    ${lin('capinha', 'Capinha (brinde)')}${lin('pelicula', 'Película (brinde)')}${lin('cabo', 'Cabo (brinde)')}${lin('outros', 'Outros custos (frete, peça...)')}${lin('lucro', 'Lucro desejado')}${lin('garantia', 'Reserva de garantia')}
+    <div class="pv-sec"><span>Brindes incluídos</span><small>nome · qtd · custo unitário</small></div>
+    <div id="pvBrindes">${(p.brindes || []).map(pvLinhaBrinde).join('')}</div>
+    <button type="button" class="secondary pv-add" onclick="pvAddBrinde()">＋ Adicionar brinde</button>
+    <div class="pv-lin"><span>Total dos brindes</span><b class="pv-tbr"></b></div>
+    <div class="pv-lin"><span>Outros custos (frete, peça...)</span><input type="number" min="0" step="0.01" data-pv="outros" value="${p.outros || 0}"></div>
+    <div class="pv-lin forte"><span>Custo total</span><b class="pv-ctot"></b></div>
+    <div class="pv-lin"><span>Lucro desejado</span><input type="number" min="0" step="0.01" data-pv="lucro" value="${p.lucro}"></div>
+    <div class="pv-lin"><span>Reserva de garantia</span><input type="number" min="0" step="0.01" data-pv="reserva" value="${p.reserva}"></div>
+    <div class="pv-lin"><span>Prazo da garantia oferecida</span><span class="pv-dias"><input type="number" min="0" step="1" data-pv="dias" value="${p.dias || 30}"> dias</span></div>
+    <label class="pv-site"><input type="checkbox" data-pv="site" checked> Mostrar os brindes no site (“Acompanha”), sem os custos</label>
     <div class="pv-res"><small>PREÇO DE VENDA CALCULADO</small><strong class="pv-preco"></strong><p class="pv-sug"></p>
-      <div class="pv-botoes"><button type="button" onclick="pvUsar('sug')">Usar a sugestão</button><button type="button" class="secondary" onclick="pvUsar('preco')">Usar o valor exato</button></div></div>`;
-  box.hidden = !(Number(f.cost_price.value) > 0) || Number(f.sale_price.value) > 0;
+      <div class="pv-refs"></div>
+      <div class="pv-botoes"><button type="button" onclick="pvUsar('sug')">Usar o preço de anúncio</button><button type="button" class="secondary" onclick="pvUsar('preco')">Usar o valor exato</button></div>
+      <p class="pv-nota">A reserva de garantia é uma separação interna, não aparece para o cliente.</p></div>`;
+  box.hidden = !pvTemDados(dev) && (!(Number(f.cost_price.value) > 0) || Number(f.sale_price.value) > 0);
+  if (pvTemDados(dev)) { box.hidden = true; box.dataset.usado = '1'; }
   campo.after(box);
-  box.addEventListener('input', pvCalcular);
+  box.addEventListener('input', pvCalcular); box.addEventListener('change', pvCalcular);
   f.cost_price.addEventListener('input', pvCalcular);
   pvCalcular();
-  if (!(Number(f.cost_price.value) > 0)) box.hidden = true;
+}
+/* grava a composição junto com o aparelho */
+document.addEventListener('submit', e => {
+  const f = e.target; if (f?.id !== 'dataForm' || !['purchase', 'editDevice'].includes(f.dataset.type)) return;
+  const box = $('pvBox'); if (!box || box.dataset.usado !== '1') return;
+  pvBrindesNoSite();
+  const v = pvLer();
+  pvPendente = { tipo: f.dataset.type, deviceId: f.dataset.deviceId || null, imei: (f.imei?.value || '').trim(), modelo: f.model?.value || '', custo: Number(f.cost_price?.value || 0), desde: Date.now(),
+    linha: { precif_brindes: v.brindes, precif_outros: v.outros, precif_lucro: v.lucro, precif_reserva: v.reserva, precif_garantia_dias: v.dias } };
+}, true);
+async function pvGravarPendente() {
+  const p = pvPendente; if (!p || Date.now() - p.desde > 120000) { pvPendente = null; return; }
+  let d = p.deviceId ? devices.find(x => x.id === p.deviceId) : null;
+  if (!d) d = devices.filter(x => (p.imei ? x.imei === p.imei : true) && Number(x.cost_price) === p.custo && (!p.modelo || x.model === p.modelo)).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)))[0];
+  if (!d) return;
+  pvPendente = null;
+  const { error } = await sb.from('devices').update(p.linha).eq('store_id', storeId).eq('id', d.id);
+  if (error) { pvOk = false; if (/column|schema|42703|PGRST204/i.test((error.message || '') + (error.code || ''))) toast('Preço salvo. Para guardar os brindes e a reserva no aparelho, rode o script SQL 10.'); return; }
+  Object.assign(d, p.linha);
 }
 {
+  const la = loadAll;
+  loadAll = window.loadAll = async function () { const r = await la.apply(this, arguments); try { await pvGravarPendente(); } catch (e) { console.error(e); } return r; };
   const ofp = openForm;
-  openForm = window.openForm = function () { const r = ofp.apply(this, arguments); try { setTimeout(montarCalcPreco, 0); } catch (e) {} return r; };
+  openForm = window.openForm = function () { const r = ofp.apply(this, arguments); setTimeout(montarCalcPreco, 0); return r; };
   if (typeof openDeviceEdit === 'function') { const ode = openDeviceEdit; openDeviceEdit = window.openDeviceEdit = function () { const r = ode.apply(this, arguments); setTimeout(montarCalcPreco, 50); return r; }; }
 }
+/* mostra como o preço foi formado: ficha do aparelho e da venda */
+function pvResumoHtml(d, s) {
+  if (!pvTemDados(d)) return '';
+  const bs = d.precif_brindes || [], br = pvTotalBrindes(bs), custo = Number(d.cost_price || 0), outros = Number(d.precif_outros || 0), res = Number(d.precif_reserva || 0), luc = Number(d.precif_lucro || 0);
+  const sugerido = custo + br + outros + luc + res;
+  let real = '';
+  if (s) {
+    const vend = Number(s.total_amount || 0), liq = Number(s.net_amount ?? (vend - Number(s.fee_amount || 0)));
+    const r = liq - custo - br - outros - res;
+    real = `<div class="pv-lin"><span>Preço anunciado</span><b>${money(d.sale_price)}</b></div><div class="pv-lin"><span>Valor vendido</span><b>${money(vend)}</b></div>${Number(s.fee_amount) ? `<div class="pv-lin"><span>Taxa</span><b class="neg">− ${money(s.fee_amount)}</b></div>` : ''}
+      <div class="pv-lin forte"><span>Resultado real (depois de separar a reserva)</span><b class="${r >= luc ? 'pos' : r >= 0 ? '' : 'neg'}">${money(r)}</b></div><small class="hn-sub">${r >= luc ? 'Bateu o lucro desejado.' : `Ficou ${money(luc - r)} abaixo do lucro desejado.`}</small>`;
+  }
+  return `<div class="pv-resumo"><h3>Como o preço foi formado</h3>
+    <div class="pv-lin"><span>Custo do aparelho</span><b>${money(custo)}</b></div>
+    ${bs.map(b => `<div class="pv-lin"><span>${esc(b.nome || 'Brinde')}${b.qtd > 1 ? ' × ' + b.qtd : ''} (brinde)</span><b>${money(b.qtd * b.custo)}</b></div>`).join('')}
+    ${outros ? `<div class="pv-lin"><span>Outros custos</span><b>${money(outros)}</b></div>` : ''}
+    <div class="pv-lin"><span>Lucro desejado</span><b>${money(luc)}</b></div>
+    <div class="pv-lin"><span>Reserva de garantia${d.precif_garantia_dias ? ' · ' + d.precif_garantia_dias + ' dias' : ''}</span><b>${money(res)}</b></div>
+    <div class="pv-lin forte"><span>Preço calculado</span><b>${money(sugerido)}</b></div>${real}</div>`;
+}
+{
+  const vs = viewSale;
+  viewSale = window.viewSale = function (id) {
+    vs.apply(this, arguments);
+    const s = sales.find(x => x.id === id), d = s && devices.find(x => x.sale_id === id), html = pvResumoHtml(d, s);
+    const caixa = $('saleViewModal')?.querySelector('.dialog'); if (!html || !caixa || caixa.querySelector('.pv-resumo')) return;
+    const alvo = caixa.querySelector('.venda-parcelas, .formactions, .actions, .modal-actions'); alvo ? alvo.insertAdjacentHTML('beforebegin', html) : caixa.insertAdjacentHTML('beforeend', html);
+  };
+  const vd = viewDevice;
+  viewDevice = window.viewDevice = function (id) {
+    vd.apply(this, arguments);
+    const d = devices.find(x => x.id === id), html = pvResumoHtml(d, d?.sale_id ? sales.find(x => x.id === d.sale_id) : null);
+    const caixa = $('deviceViewModal')?.querySelector('.dialog'); if (!html || !caixa || caixa.querySelector('.pv-resumo')) return;
+    const alvo = [...caixa.querySelectorAll('h3, h2')].find(h => /Fotos do aparelho/i.test(h.textContent)); alvo ? alvo.insertAdjacentHTML('beforebegin', html) : caixa.insertAdjacentHTML('beforeend', html);
+  };
+}
+
 
 /* =====================================================================
    FOTOS: segurar e arrastar para mudar a ordem + envio na hora
