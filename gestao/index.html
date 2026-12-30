@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#17181b">
-<meta name="kgl-versao" content="12/12/2026 · 01h30">
+<meta name="kgl-versao" content="30/12/2026 · nova página inicial">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icone-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -252,6 +252,50 @@ input[type=file]{width:100%;max-width:100%;font-size:14px!important;overflow:hid
 #dashChannelRows td:nth-child(4){text-align:right}#dashChannelRows td:nth-child(4)::before{content:"Lucro ";color:var(--muted)}
 }
 .app-versao{text-align:center;color:var(--muted);font-size:12px;margin:14px 0 0}
+
+/* ---- página inicial simplificada ---- */
+.home-oculto{display:none!important}
+#homeSimples{display:flex;flex-direction:column;gap:14px;margin-bottom:8px}
+.home-topo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.home-topo small{color:var(--muted);font-size:14px}
+.home-topo-acoes{display:flex;gap:8px}.home-topo-acoes button{padding:10px 16px;min-height:0}
+.home-saldos{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px}
+.home-card{background:var(--card,#25262b);border:1px solid var(--line,#3a3b41);border-radius:18px;padding:16px 18px;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-width:0;transition:border-color .15s}
+.home-card:hover{border-color:#6b5a3a}
+.home-card.principal{background:linear-gradient(160deg,#2f2a20,#25262b 70%);border-color:#5a4a2c}
+.home-card-topo{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.home-card label{color:#b9b4aa;font-size:13px;cursor:pointer}
+.home-card strong{font-size:28px;letter-spacing:-.5px;color:#f4f0e8;line-height:1.15}
+.home-card.principal strong{color:#d5b477;font-size:32px}
+.home-card small{color:#9a958c;font-size:12px;min-height:15px}
+.home-edit{background:#34353b!important;color:#eee9df!important;border:0;border-radius:10px;width:34px;height:34px;min-height:0!important;padding:0!important;font-size:15px;flex:none}
+#homeMeta .meta-lucro{margin:0}
+.home-sub{margin:4px 0 0;font-size:15px}
+.home-acessos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.home-acessos button,.home-acessos .home-link{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;background:#25262b;border:1px solid var(--line,#3a3b41);border-radius:16px;padding:16px;color:#f4f0e8;font-weight:700;font-size:15px;text-align:left;min-height:0;text-decoration:none;box-shadow:none}
+.home-acessos button:hover,.home-acessos .home-link:hover{border-color:#6b5a3a}
+.home-acessos span{font-size:20px;line-height:1}
+.home-badge{position:absolute;top:10px;right:10px;font-style:normal;background:#c9a45c;color:#17181b;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:800}
+.home-badge[hidden]{display:none}
+.gar-botoes{display:flex;gap:8px;flex-wrap:wrap}.gar-botoes button{min-height:0}
+td.pos{color:#8fd19e}td.neg{color:#e38b7f}button.mini{padding:6px 10px!important;min-height:0!important;font-size:12px}
+/* ---- fotos ---- */
+.foto-card{display:flex;flex-direction:column;align-items:stretch;gap:5px;width:112px}
+.foto-card .photo-thumb{width:112px;height:140px}
+.foto-card.eh-principal .photo-thumb{outline:2px solid #c9a45c;outline-offset:1px}
+.foto-cat{width:100%!important;min-height:0!important;padding:5px 6px!important;font-size:11px!important;background:#1b1c20!important;color:#eee9df!important;border:1px solid #45464e!important;border-radius:8px!important}
+.foto-excluir{color:#f0a196!important}
+@media (max-width:900px){.home-saldos{grid-template-columns:1fr 1fr}.home-saldos .home-card.principal{grid-column:span 2}}
+@media (max-width:760px){
+.home-topo-acoes{display:none}
+.home-card{padding:14px;border-radius:16px}
+.home-card strong{font-size:22px}.home-card.principal strong{font-size:28px}
+.home-acessos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.home-acessos button,.home-acessos .home-link{padding:14px;font-size:14px}
+.foto-card{width:calc(50% - 5px)}.foto-card .photo-thumb{width:100%;height:auto;aspect-ratio:1}
+.foto-cat{font-size:14px!important;padding:8px!important}
+.photo-ord button,.photo-move{font-size:13px!important;padding:8px 6px!important}
+}
 </style>
 </head>
 <body>
@@ -284,7 +328,7 @@ input[type=file]{width:100%;max-width:100%;font-size:14px!important;overflow:hid
    <button data-page="suppliers">♙ Fornecedores</button>
    <button data-page="accessories">◈ Acessórios</button>    <button data-page="online">◎ Loja online</button>    <button data-page="backup">⇩ Backup</button>
   </nav>
-  <div class="sidebottom">KGL Gestão • versão 12/12/2026 · 01h30<br>Dados sincronizados na nuvem.<br>Use sempre seu próprio login.</div>
+  <div class="sidebottom">KGL Gestão • versão 30/12/2026<br>Dados sincronizados na nuvem.<br>Use sempre seu próprio login.</div>
  </aside>
  <main class="main">
   <header class="top"><div><div class="eyebrow" id="storeName">KGL GESTÃO</div><h1 id="pageTitle">Visão geral</h1><div class="userline" id="userEmail"></div></div><div class="topright"><button class="secondary back-dashboard" id="backDashboard" type="button" aria-label="Voltar ao painel">← Painel</button><a class="secondary ver-site" href="../" title="Abrir o site KGL Store">Ver site ↗</a><div class="avatar" id="avatar">V</div><button class="secondary" id="logoutBtn">Sair</button></div></header>
@@ -478,7 +522,7 @@ function renderChecklist(cat,tipo){const g=$('checkGrid');if(!g)return;let sel;i
  const itens=checksDe(cat,tipo);const extras=sel.filter(x=>!itens.includes(x));
  g.innerHTML=[...itens,...extras].map(x=>`<label class="checkitem"><input type="checkbox" name="site_check" value="${esc(x)}" ${sel.includes(x)?'checked':''}> ${esc(x)}</label>`).join('')+(tipo||cat!=='eletronico'?'':'<small class="site-hint">Escolha o tipo acima para ver os testes certos.</small>')}
 const CHECK_ITEMS=['Face ID / Touch ID','Câmeras','Tela e touch','Som e microfones','Botões','Wi-Fi e Bluetooth','Carregamento','Sinal / chip','Sem bloqueio iCloud','IMEI regular (Anatel)'];
-function siteFields(d={}){const pub=d.site_publicar!==false;const ck=Array.isArray(d.site_checklist)?d.site_checklist:[];const cons=['Excelente','Muito bom','Bom','Com marcas de uso'];return `<div class="field full site-box"><label>🌐 Site KGL Store</label><small class="site-hint">Estes campos aparecem no anúncio do site. Custo, IMEI e fornecedor nunca aparecem.</small></div><div class="field"><label>Mostrar no site?</label><select name="site_publicar"><option value="true" ${pub?'selected':''}>Sim, publicar enquanto estiver disponível</option><option value="false" ${pub?'':'selected'}>Não publicar</option></select></div><div class="field"><label>Conservação (site)</label><select name="site_conservacao"><option value="">— não informar —</option>${cons.map(c=>`<option ${d.site_conservacao===c?'selected':''}>${c}</option>`).join('')}</select></div><div class="field full"><label>Acompanha (separe por vírgula)</label><input name="site_acessorios" placeholder="Ex.: Caixa original, Cabo original, Nota fiscal" value="${esc(d.site_acessorios||'')}"></div><div class="field"><label>Peças trocadas?</label><select name="site_pecas_status">${['','Nenhuma troca (tudo original de fábrica)','Sim, em assistência autorizada Apple (peças originais)','Sim, em assistência independente'].map(x=>`<option value="${x}" ${(d.site_pecas_status||'')===x?'selected':''}>${x||'— não informar —'}</option>`).join('')}</select></div><div class="field"><label>Quais peças?</label><input name="site_pecas_quais" placeholder="Ex.: Bateria" value="${esc(d.site_pecas_quais||'')}"></div><div class="field full"><label>Procedência</label><input name="site_procedencia" list="procedenciaLista" placeholder="Ex.: Comprado na loja com nota fiscal" value="${esc(d.site_procedencia||'')}"><datalist id="procedenciaLista"><option>Comprado na Apple, com nota fiscal</option><option>Comprado em loja, com nota fiscal</option><option>Único dono, sem nota fiscal</option><option>Recebido na troca, conferido pela KGL</option><option>Aparelho nacional (Anatel)</option></datalist></div><div class="field full"><label class="label-acao">Descrição do anúncio <button type="button" class="btn-gerar" onclick="gerarDescricao()">✨ Gerar descrição</button></label><textarea name="site_descricao" rows="3" placeholder="Ex.: Sem arranhões na tela e na traseira. Face ID e câmeras 100%.">${esc(d.site_descricao||'')}</textarea></div><div class="field"><label>Destaque na página inicial</label><select name="site_destaque"><option value="">Sem destaque</option>${['Oferta','Novidade'].map(x=>`<option ${d.site_destaque===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="field full"><label>Laudo KGL: o que foi testado e está OK <small class="site-hint">(aparece no anúncio)</small></label><div class="checkgrid" id="checkGrid" data-sel="${esc(JSON.stringify(ck))}"></div></div>`}
+function siteFields(d={}){const pub=d.site_publicar!==false;const ck=Array.isArray(d.site_checklist)?d.site_checklist:[];const cons=['Novo, lacrado','Novo, aberto só para testes','Excelente','Muito bom','Bom','Com marcas de uso'];return `<div class="field full site-box"><label>🌐 Site KGL Store</label><small class="site-hint">Estes campos aparecem no anúncio do site. Custo, IMEI e fornecedor nunca aparecem.</small></div><div class="field"><label>Mostrar no site?</label><select name="site_publicar"><option value="true" ${pub?'selected':''}>Sim, publicar enquanto estiver disponível</option><option value="false" ${pub?'':'selected'}>Não publicar</option></select></div><div class="field"><label>Conservação (site)</label><select name="site_conservacao"><option value="">— não informar —</option>${cons.map(c=>`<option ${d.site_conservacao===c?'selected':''}>${c}</option>`).join('')}</select></div><div class="field full"><label>Acompanha (separe por vírgula)</label><input name="site_acessorios" placeholder="Ex.: Caixa original, Cabo original, Nota fiscal" value="${esc(d.site_acessorios||'')}"></div><div class="field"><label>Peças trocadas?</label><select name="site_pecas_status">${['','Nenhuma troca (tudo original de fábrica)','Sim, em assistência autorizada Apple (peças originais)','Sim, em assistência independente'].map(x=>`<option value="${x}" ${(d.site_pecas_status||'')===x?'selected':''}>${x||'— não informar —'}</option>`).join('')}</select></div><div class="field"><label>Quais peças?</label><input name="site_pecas_quais" placeholder="Ex.: Bateria" value="${esc(d.site_pecas_quais||'')}"></div><div class="field full"><label>Procedência</label><input name="site_procedencia" list="procedenciaLista" placeholder="Ex.: Comprado na loja com nota fiscal" value="${esc(d.site_procedencia||'')}"><datalist id="procedenciaLista"><option>Comprado na Apple, com nota fiscal</option><option>Comprado em loja, com nota fiscal</option><option>Único dono, sem nota fiscal</option><option>Recebido na troca, conferido pela KGL</option><option>Aparelho nacional (Anatel)</option></datalist></div><div class="field full"><label class="label-acao">Descrição do anúncio <button type="button" class="btn-gerar" onclick="gerarDescricao()">✨ Gerar descrição</button></label><textarea name="site_descricao" rows="3" placeholder="Ex.: Sem arranhões na tela e na traseira. Face ID e câmeras 100%.">${esc(d.site_descricao||'')}</textarea></div><div class="field"><label>Destaque na página inicial</label><select name="site_destaque"><option value="">Sem destaque</option>${['Oferta','Novidade'].map(x=>`<option ${d.site_destaque===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="field full"><label>Laudo KGL: o que foi testado e está OK <small class="site-hint">(aparece no anúncio)</small></label><div class="checkgrid" id="checkGrid" data-sel="${esc(JSON.stringify(ck))}"></div></div>`}
 function siteData(d){return {site_pecas_status:d.site_pecas_status||null,site_pecas_quais:(d.site_pecas_quais||'').trim()||null,site_procedencia:(d.site_procedencia||'').trim()||null,site_destaque:d.site_destaque||null,site_checklist:[...document.querySelectorAll('#formFields [name=site_check]:checked')].map(x=>x.value),site_publicar:d.site_publicar!=='false',site_conservacao:d.site_conservacao||null,site_acessorios:(d.site_acessorios||'').trim()||null,site_descricao:(d.site_descricao||'').trim()||null}}
 function select(n,l,opts){return `<div class="field"><label>${l}</label><select name="${n}" required>${opts}</select></div>`}
 const MODEL_OPTIONS=['iPhone 11','iPhone 11 Pro','iPhone 11 Pro Max','iPhone 12 mini','iPhone 12','iPhone 12 Pro','iPhone 12 Pro Max','iPhone 13 mini','iPhone 13','iPhone 13 Pro','iPhone 13 Pro Max','iPhone 14','iPhone 14 Plus','iPhone 14 Pro','iPhone 14 Pro Max','iPhone 15','iPhone 15 Plus','iPhone 15 Pro','iPhone 15 Pro Max','iPhone 16e','iPhone 16','iPhone 16 Plus','iPhone 16 Pro','iPhone 16 Pro Max','iPhone 17','iPhone 17 Air','iPhone 17 Pro','iPhone 17 Pro Max','iPhone SE (2022)','Outro'];
@@ -522,8 +566,8 @@ function invoiceUploadField(){return `<div class="field full invoice-upload-fiel
 
 function resolvedPreset(value,custom){return (custom||'').trim() || (value==='Outro'?'':value)}
 
-function openForm(type,deviceId=null){let title='',html='';if(type==='purchase'){title='Registrar compra de iPhone';html=`<div class="formgrid">${categoriaCampos()}${so('iphone',presetSelect('model','Modelo do iPhone',MODEL_OPTIONS))}${so('iphone',field('model_custom','Outro modelo (preencha somente se selecionou Outro)','text',false,'placeholder="Ex.: iPhone 18 Pro"'))}${so('iphone android',presetSelect('storage','Armazenamento',STORAGE_OPTIONS))}${so('iphone android',field('storage_custom','Outro armazenamento (opcional)','text',false,'placeholder="Ex.: 2 TB"'))}${presetSelect('color','Cor',COLOR_OPTIONS)}${field('color_custom','Outra cor (opcional)','text',false,'placeholder="Digite a cor"')}${so('iphone android',field('imei','IMEI 1','text',false,'inputmode="numeric" maxlength="20" placeholder="Digite ou cole o IMEI"'))}${so('iphone android',field('imei2','IMEI 2 (opcional)','text',false,'inputmode="numeric" maxlength="20" placeholder="Aparelhos com dois chips / eSIM"'))}${field('serial_number','Número de série','text',false,'placeholder="Digite ou cole o número de série"')}${so('iphone',field('battery_health','Saúde da bateria (%)','number',false,'min="0" max="100" step="1" placeholder="Ex.: 87"'))}${select('condition','Condição','<option value="Usado">Usado</option><option value="Novo">Novo</option><option value="Recondicionado">Recondicionado</option>')}${siteFields()}${invoiceSelect(false)}${invoiceUploadField()}${field('cost_price','Custo do aparelho (R$)','number',true,'min="0.01" step="0.01" placeholder="0,00"')}${field('sale_price','Preço desejado de venda (R$)','number',false,'min="0" step="0.01" placeholder="0,00"')}${supplierField()}${field('purchase_date','Data da compra','date',true,`value="${dateNow()}"`)}${select('payment_status','Pagamento','<option value="paid">Pago</option><option value="pending">Pendente</option>')}<div class="field full photo-upload-field"><label>🔒 Fotos do estado do aparelho <span class="tag-admin">só administração</span></label><select name="photo_category"><option value="Frente / tela">Frente / tela</option><option value="Traseira">Traseira</option><option value="Laterais">Laterais</option><option value="Marcas / danos">Marcas / danos</option><option value="Acessórios">Acessórios</option><option value="Detalhes">Detalhes</option></select><input id="purchasePhotos" name="photos" type="file" accept="image/*" multiple><small>Adicione até 8 fotos. Você também poderá incluí-las depois pela opção Editar.</small><div id="photoPreview" class="photo-preview"></div></div><div class="field full photo-upload-field ad-photo-field"><label>✨ Fotos do anúncio <span class="tag-site">vão para o site</span></label><input id="purchaseAdPhotos" name="ad_photos" type="file" accept="image/*" multiple><small>As fotos bonitas que o cliente vai ver na loja. A primeira vira a foto principal. Até 8 por envio, 8 MB cada.</small><div id="adPhotoPreview" class="photo-preview"></div></div></div>`}
-if(type==='editDevice'){const d=devices.find(x=>x.id===deviceId);if(!d){toast('Aparelho não encontrado.');return}title='Editar aparelho';html=`<div class="notice" style="margin-bottom:15px">Corrija os dados do aparelho. ${d.status==='sold'?'Como este aparelho já foi vendido, os dados da venda também podem ser corrigidos aqui.':'As alterações serão sincronizadas com o estoque e com o registro da compra.'}</div><div class="formgrid">${categoriaCampos(d)}${so('iphone',presetSelect('model','Modelo do iPhone',[...MODEL_OPTIONS],catDe(d)!=='iphone'?'':MODEL_OPTIONS.includes(d.model)?d.model:'Outro'))}${so('iphone',field('model_custom','Outro modelo (preencha somente se selecionou Outro)','text',false,`placeholder="Ex.: iPhone 18 Pro" value="${catDe(d)!=='iphone'||MODEL_OPTIONS.includes(d.model)?'':esc(d.model||'')}"`))}${so('iphone android',presetSelect('storage','Armazenamento',STORAGE_OPTIONS,!d.storage?'':STORAGE_OPTIONS.includes(d.storage)?d.storage:'Outro'))}${so('iphone android',field('storage_custom','Outro armazenamento (opcional)','text',false,`value="${!d.storage||STORAGE_OPTIONS.includes(d.storage)?'':esc(d.storage||'')}" placeholder="Ex.: 2 TB"`))}${presetSelect('color','Cor',COLOR_OPTIONS,COLOR_OPTIONS.includes(d.color)?d.color:'Outro')}${field('color_custom','Outra cor (opcional)','text',false,`value="${COLOR_OPTIONS.includes(d.color)?'':esc(d.color||'')}" placeholder="Digite a cor"`)}${so('iphone android',field('imei','IMEI 1','text',false,`inputmode="numeric" maxlength="20" value="${esc(d.imei||'')}"`))}${so('iphone android',field('imei2','IMEI 2 (opcional)','text',false,`inputmode="numeric" maxlength="20" value="${esc(d.imei2||'')}"`))}${field('serial_number','Número de série','text',false,`value="${esc(d.serial_number||'')}"`)}${so('iphone',field('battery_health','Saúde da bateria (%)','number',false,`min="0" max="100" value="${d.battery_health??''}"`))}${select('condition','Condição',`<option value="Usado" ${d.condition==='Usado'?'selected':''}>Usado</option><option value="Novo" ${d.condition==='Novo'?'selected':''}>Novo</option><option value="Recondicionado" ${d.condition==='Recondicionado'?'selected':''}>Recondicionado</option>`)}${siteFields(d)}${invoiceSelect(d.has_invoice===true)}${invoiceUploadField()}${field('cost_price','Custo do aparelho (R$)','number',true,`min="0.01" step="0.01" value="${Number(d.cost_price||0)}"`)}${field('sale_price','Preço desejado de venda (R$)','number',false,`min="0" step="0.01" value="${Number(d.sale_price||0)}"`)}${supplierField(purchases.find(x=>x.id===d.purchase_id)?.supplier||'')}${field('purchase_date','Data da compra','date',false,`value="${esc(purchases.find(x=>x.id===d.purchase_id)?.purchase_date||'')}"`)}${select('payment_status','Pagamento da compra',`<option value="paid" ${purchases.find(x=>x.id===d.purchase_id)?.payment_status==='paid'?'selected':''}>Pago</option><option value="pending" ${purchases.find(x=>x.id===d.purchase_id)?.payment_status==='pending'?'selected':''}>Pendente</option>`)}${d.status==='sold'&&d.sale_id?(()=>{const sale=sales.find(x=>x.id===d.sale_id)||{};return `<div class="field full"><label style="color:#d5b477">Dados da venda</label></div>${field('sale_customer','Cliente','text',false,`value="${esc(sale.customer||'')}"`)}${field('sale_date','Data da venda','date',true,`value="${esc(sale.sale_date||dateNow())}"`)}${field('sale_total_amount','Valor vendido: o que o cliente pagou (R$)','number',true,`min="0.01" step="0.01" value="${Number(sale.total_amount||0)}"`)}${select('sale_payment_method','Forma de pagamento', ['Pix','Dinheiro','Cartão de débito','Cartão de crédito','Transferência','Outro'].map(x=>`<option ${sale.payment_method===x?'selected':''}>${x}</option>`).join(''))}${select('sale_payment_status','Recebimento',`<option value="paid" ${sale.payment_status==='paid'?'selected':''}>Já recebido</option><option value="pending" ${sale.payment_status==='pending'?'selected':''}>A receber</option>`)}${field('sale_discount_amount','Desconto (calculado: preço desejado − vendido)','number',false,`step="0.01" readonly tabindex="-1" class="campo-auto" value="${Number(sale.discount_amount||0)}"`)}${field('sale_fee_amount','Taxa (R$)','number',false,`min="0" step="0.01" value="${Number(sale.fee_amount||0)}"`)}${select('sale_installments','Parcelas',Array.from({length:12},(_,i)=>`<option value="${i+1}" ${Number(sale.installments||1)===i+1?'selected':''}>${i+1}x</option>`).join(''))}${select('sale_channel','Canal de venda', `<option value="">Selecione o canal</option>${['OLX','Site','WhatsApp','Instagram','Facebook Marketplace','Indicação','Outro'].map(x=>`<option ${sale.channel===x?'selected':''}>${x}</option>`).join('')}`)}${field('sale_channel_other','Outro canal','text',false,`value="${esc(sale.channel_other||'')}"`)}${field('sale_notes','Observações','text',false,`value="${esc(sale.notes||'')}"`)}`})():''}<div class="field full photo-upload-field"><label>Fotos já cadastradas</label><div id="existingPhotoPreview" class="existing-photos"><span class="notice">Carregando fotos...</span></div><label>🔒 Novas fotos do estado <span class="tag-admin">só administração</span> · categoria</label><select name="photo_category"><option value="Frente / tela">Frente / tela</option><option value="Traseira">Traseira</option><option value="Laterais">Laterais</option><option value="Marcas / danos">Marcas / danos</option><option value="Acessórios">Acessórios</option><option value="Detalhes">Detalhes</option></select><label for="editPhotos">Adicionar novas fotos</label><input id="editPhotos" name="photos" type="file" accept="image/*" multiple><small>As novas fotos serão acrescentadas às atuais. Até 8 imagens por envio, 8 MB cada.</small><div id="editPhotoPreview" class="photo-preview"></div></div><div class="field full photo-upload-field ad-photo-field"><label>✨ Fotos do anúncio <span class="tag-site">vão para o site</span></label><input id="editAdPhotos" name="ad_photos" type="file" accept="image/*" multiple><small>As fotos bonitas que o cliente vai ver na loja. A primeira vira a foto principal. Até 8 por envio, 8 MB cada.</small><div id="editAdPhotoPreview" class="photo-preview"></div></div></div>`;$('dataForm').dataset.deviceId=deviceId;setTimeout(()=>{loadExistingDevicePhotos(deviceId);loadExistingDeviceInvoice(deviceId);toggleInvoiceUpload();toggleOtherChannel($('dataForm'))},0)}
+function openForm(type,deviceId=null){let title='',html='';if(type==='purchase'){title='Registrar compra de iPhone';html=`<div class="formgrid">${categoriaCampos()}${so('iphone',presetSelect('model','Modelo do iPhone',MODEL_OPTIONS))}${so('iphone',field('model_custom','Outro modelo (preencha somente se selecionou Outro)','text',false,'placeholder="Ex.: iPhone 18 Pro"'))}${so('iphone android',presetSelect('storage','Armazenamento',STORAGE_OPTIONS))}${so('iphone android',field('storage_custom','Outro armazenamento (opcional)','text',false,'placeholder="Ex.: 2 TB"'))}${presetSelect('color','Cor',COLOR_OPTIONS)}${field('color_custom','Outra cor (opcional)','text',false,'placeholder="Digite a cor"')}${so('iphone android',field('imei','IMEI 1','text',false,'inputmode="numeric" maxlength="20" placeholder="Digite ou cole o IMEI"'))}${so('iphone android',field('imei2','IMEI 2 (opcional)','text',false,'inputmode="numeric" maxlength="20" placeholder="Aparelhos com dois chips / eSIM"'))}${field('serial_number','Número de série','text',false,'placeholder="Digite ou cole o número de série"')}${so('iphone',field('battery_health','Saúde da bateria (%)','number',false,'min="0" max="100" step="1" placeholder="Ex.: 87"'))}${select('condition','Condição','<option value="Usado">Usado</option><option value="Novo">Novo</option><option value="Recondicionado">Recondicionado</option>')}${siteFields()}${invoiceSelect(false)}${invoiceUploadField()}${field('cost_price','Custo do aparelho (R$)','number',true,'min="0.01" step="0.01" placeholder="0,00"')}${field('sale_price','Preço desejado de venda (R$)','number',false,'min="0" step="0.01" placeholder="0,00"')}${supplierField()}${field('purchase_date','Data da compra','date',true,`value="${dateNow()}"`)}${select('payment_status','Pagamento','<option value="paid">Pago</option><option value="pending">Pendente</option>')}<div class="field full photo-upload-field"><label>🔒 Fotos do estado do aparelho <span class="tag-admin">só administração</span></label><select name="photo_category"><option value="Frente / tela">Frente / tela</option><option value="Traseira">Traseira</option><option value="Laterais">Laterais</option><option value="Câmeras">Câmeras</option><option value="Marcas / danos">Marcas / danos</option><option value="Acessórios">Acessórios</option><option value="Detalhes">Detalhes</option></select><input id="purchasePhotos" name="photos" type="file" accept="image/*" multiple><small>Adicione até 8 fotos. Você também poderá incluí-las depois pela opção Editar.</small><div id="photoPreview" class="photo-preview"></div></div><div class="field full photo-upload-field ad-photo-field"><label>✨ Fotos do anúncio <span class="tag-site">vão para o site</span></label><input id="purchaseAdPhotos" name="ad_photos" type="file" accept="image/*" multiple><small>As fotos bonitas que o cliente vai ver na loja. A primeira vira a foto principal. Até 8 por envio, 8 MB cada.</small><div id="adPhotoPreview" class="photo-preview"></div></div></div>`}
+if(type==='editDevice'){const d=devices.find(x=>x.id===deviceId);if(!d){toast('Aparelho não encontrado.');return}title='Editar aparelho';html=`<div class="notice" style="margin-bottom:15px">Corrija os dados do aparelho. ${d.status==='sold'?'Como este aparelho já foi vendido, os dados da venda também podem ser corrigidos aqui.':'As alterações serão sincronizadas com o estoque e com o registro da compra.'}</div><div class="formgrid">${categoriaCampos(d)}${so('iphone',presetSelect('model','Modelo do iPhone',[...MODEL_OPTIONS],catDe(d)!=='iphone'?'':MODEL_OPTIONS.includes(d.model)?d.model:'Outro'))}${so('iphone',field('model_custom','Outro modelo (preencha somente se selecionou Outro)','text',false,`placeholder="Ex.: iPhone 18 Pro" value="${catDe(d)!=='iphone'||MODEL_OPTIONS.includes(d.model)?'':esc(d.model||'')}"`))}${so('iphone android',presetSelect('storage','Armazenamento',STORAGE_OPTIONS,!d.storage?'':STORAGE_OPTIONS.includes(d.storage)?d.storage:'Outro'))}${so('iphone android',field('storage_custom','Outro armazenamento (opcional)','text',false,`value="${!d.storage||STORAGE_OPTIONS.includes(d.storage)?'':esc(d.storage||'')}" placeholder="Ex.: 2 TB"`))}${presetSelect('color','Cor',COLOR_OPTIONS,COLOR_OPTIONS.includes(d.color)?d.color:'Outro')}${field('color_custom','Outra cor (opcional)','text',false,`value="${COLOR_OPTIONS.includes(d.color)?'':esc(d.color||'')}" placeholder="Digite a cor"`)}${so('iphone android',field('imei','IMEI 1','text',false,`inputmode="numeric" maxlength="20" value="${esc(d.imei||'')}"`))}${so('iphone android',field('imei2','IMEI 2 (opcional)','text',false,`inputmode="numeric" maxlength="20" value="${esc(d.imei2||'')}"`))}${field('serial_number','Número de série','text',false,`value="${esc(d.serial_number||'')}"`)}${so('iphone',field('battery_health','Saúde da bateria (%)','number',false,`min="0" max="100" value="${d.battery_health??''}"`))}${select('condition','Condição',`<option value="Usado" ${d.condition==='Usado'?'selected':''}>Usado</option><option value="Novo" ${d.condition==='Novo'?'selected':''}>Novo</option><option value="Recondicionado" ${d.condition==='Recondicionado'?'selected':''}>Recondicionado</option>`)}${siteFields(d)}${invoiceSelect(d.has_invoice===true)}${invoiceUploadField()}${field('cost_price','Custo do aparelho (R$)','number',true,`min="0.01" step="0.01" value="${Number(d.cost_price||0)}"`)}${field('sale_price','Preço desejado de venda (R$)','number',false,`min="0" step="0.01" value="${Number(d.sale_price||0)}"`)}${supplierField(purchases.find(x=>x.id===d.purchase_id)?.supplier||'')}${field('purchase_date','Data da compra','date',false,`value="${esc(purchases.find(x=>x.id===d.purchase_id)?.purchase_date||'')}"`)}${select('payment_status','Pagamento da compra',`<option value="paid" ${purchases.find(x=>x.id===d.purchase_id)?.payment_status==='paid'?'selected':''}>Pago</option><option value="pending" ${purchases.find(x=>x.id===d.purchase_id)?.payment_status==='pending'?'selected':''}>Pendente</option>`)}${d.status==='sold'&&d.sale_id?(()=>{const sale=sales.find(x=>x.id===d.sale_id)||{};return `<div class="field full"><label style="color:#d5b477">Dados da venda</label></div>${field('sale_customer','Cliente','text',false,`value="${esc(sale.customer||'')}"`)}${field('sale_date','Data da venda','date',true,`value="${esc(sale.sale_date||dateNow())}"`)}${field('sale_total_amount','Valor vendido: o que o cliente pagou (R$)','number',true,`min="0.01" step="0.01" value="${Number(sale.total_amount||0)}"`)}${select('sale_payment_method','Forma de pagamento', ['Pix','Dinheiro','Cartão de débito','Cartão de crédito','Transferência','Outro'].map(x=>`<option ${sale.payment_method===x?'selected':''}>${x}</option>`).join(''))}${select('sale_payment_status','Recebimento',`<option value="paid" ${sale.payment_status==='paid'?'selected':''}>Já recebido</option><option value="pending" ${sale.payment_status==='pending'?'selected':''}>A receber</option>`)}${field('sale_discount_amount','Desconto (calculado: preço desejado − vendido)','number',false,`step="0.01" readonly tabindex="-1" class="campo-auto" value="${Number(sale.discount_amount||0)}"`)}${field('sale_fee_amount','Taxa (R$)','number',false,`min="0" step="0.01" value="${Number(sale.fee_amount||0)}"`)}${select('sale_installments','Parcelas',Array.from({length:12},(_,i)=>`<option value="${i+1}" ${Number(sale.installments||1)===i+1?'selected':''}>${i+1}x</option>`).join(''))}${select('sale_channel','Canal de venda', `<option value="">Selecione o canal</option>${['OLX','Site','WhatsApp','Instagram','Facebook Marketplace','Indicação','Outro'].map(x=>`<option ${sale.channel===x?'selected':''}>${x}</option>`).join('')}`)}${field('sale_channel_other','Outro canal','text',false,`value="${esc(sale.channel_other||'')}"`)}${field('sale_notes','Observações','text',false,`value="${esc(sale.notes||'')}"`)}`})():''}<div class="field full photo-upload-field"><label>Fotos já cadastradas</label><div id="existingPhotoPreview" class="existing-photos"><span class="notice">Carregando fotos...</span></div><label>🔒 Novas fotos do estado <span class="tag-admin">só administração</span> · categoria</label><select name="photo_category"><option value="Frente / tela">Frente / tela</option><option value="Traseira">Traseira</option><option value="Laterais">Laterais</option><option value="Câmeras">Câmeras</option><option value="Marcas / danos">Marcas / danos</option><option value="Acessórios">Acessórios</option><option value="Detalhes">Detalhes</option></select><label for="editPhotos">Adicionar novas fotos</label><input id="editPhotos" name="photos" type="file" accept="image/*" multiple><small>As novas fotos serão acrescentadas às atuais. Até 8 imagens por envio, 8 MB cada.</small><div id="editPhotoPreview" class="photo-preview"></div></div><div class="field full photo-upload-field ad-photo-field"><label>✨ Fotos do anúncio <span class="tag-site">vão para o site</span></label><input id="editAdPhotos" name="ad_photos" type="file" accept="image/*" multiple><small>As fotos bonitas que o cliente vai ver na loja. A primeira vira a foto principal. Até 8 por envio, 8 MB cada.</small><div id="editAdPhotoPreview" class="photo-preview"></div></div></div>`;$('dataForm').dataset.deviceId=deviceId;setTimeout(()=>{loadExistingDevicePhotos(deviceId);loadExistingDeviceInvoice(deviceId);toggleInvoiceUpload();toggleOtherChannel($('dataForm'))},0)}
 if(type==='sale'){let available=devices.filter(d=>d.status==='in_stock');let opts=available.map(d=>`<option value="${d.id}">${esc(nomeAparelho(d))} • ${esc(d.storage||'')} • IMEI ${esc(d.imei||'não informado')} • custo ${money(d.cost_price)}</option>`).join('');title='Registrar venda';html=`<div class="formgrid">${`<div class="field full"><label>Aparelho disponível</label><select name="device_id" required>${opts||'<option value="">Nenhum aparelho disponível</option>'}</select></div>`}${field('customer','Nome do cliente','text',false)}${field('sale_date','Data da venda','date',true,`value="${dateNow()}"`)}${field('preco_anunciado','Preço anunciado (R$)','number',false,'step="0.01" readonly tabindex="-1" class="campo-auto"')}${field('total_amount','Valor vendido: o que o cliente pagou (R$)','number',true,'min="0.01" step="0.01"')}${field('discount_amount','Desconto (calculado sozinho)','number',false,'step="0.01" readonly tabindex="-1" class="campo-auto" value="0"')}${field('fee_amount','Taxa da maquininha (R$)','number',false,'min="0" step="0.01" value="0"')}<div class="field full"><small id="descontoInfo" class="desconto-info"></small></div>${select('payment_method','Forma de pagamento','<option>Pix</option><option>Pix parcelado (crediário)</option><option>Dinheiro</option><option>Cartão de débito</option><option>Cartão de crédito</option><option>Transferência</option><option>Outro</option>')}${select('installments','Parcelas',Array.from({length:12},(_,i)=>`<option value="${i+1}" ${i===0?'selected':''}>${i+1}x</option>`).join(''))}${select('channel','Canal de venda','<option value="">Selecione o canal</option><option>OLX</option><option>Site</option><option>WhatsApp</option><option>Instagram</option><option>Facebook Marketplace</option><option>Indicação</option><option>Outro</option>')}${field('channel_other','Informe o outro canal','text',false,'placeholder="Ex.: Feira, grupo local..."')}${field('notes','Observações da venda','text',false,'placeholder="Detalhes relevantes da negociação"')}${select('payment_status','Recebimento','<option value="paid">Já recebido</option><option value="pending">A receber</option>')}${typeof trocaCampos==='function'?trocaCampos():''}${typeof crediarioCampos==='function'?crediarioCampos():''}</div>`}
 if(type==='expense'||type==='income'){title=type==='expense'?'Registrar despesa':'Registrar entrada no caixa';html=`<div class="formgrid">${field('description','Descrição')}${field('amount','Valor (R$)','number',true,'min="0.01" step="0.01"')}${field(type==='expense'?'expense_date':'movement_date','Data','date',true,`value="${dateNow()}"`)}${select('category','Categoria',type==='expense'?'<option>Frete</option><option>Taxas</option><option>Embalagem</option><option>Marketing</option><option>Impostos</option><option>Outros</option>':'<option>Capital inicial</option><option>Aporte de capital</option><option>Outros recebimentos</option>')}</div>`}
 $('modalTitle').textContent=title;$('formFields').innerHTML=html;toggleInvoiceUpload();toggleOtherChannel($('dataForm'));$('dataForm').dataset.type=type;aplicarCategoria();if(type==='sale')atualizarDesconto(true);if(type!=='editDevice')delete $('dataForm').dataset.deviceId;$('modal').classList.add('open')}
@@ -612,7 +656,7 @@ async function updateDevice(deviceId,d){
  for(let i=0;i<files.length;i++){
   const file=d.photos[i],ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg',path=storeId+'/'+deviceId+'/'+Date.now()+'_'+i+'.'+ext;
   const {error:up}=await sb.storage.from('kgl-device-photos').upload(path,file,{contentType:file.type,upsert:false});if(up)throw new Error('Dados atualizados, mas houve falha ao enviar a foto: '+up.message);
-  const {error:meta}=await sb.from('device_photos').insert({store_id:storeId,device_id:deviceId,storage_path:path,caption:d.photo_category||'Detalhes',sort_order:i,para_anuncio:false,created_by:user.id});if(meta){await sb.storage.from('kgl-device-photos').remove([path]);throw new Error('Não foi possível registrar a foto: '+meta.message)}
+  const {error:meta}=await sb.from('device_photos').insert({store_id:storeId,device_id:deviceId,storage_path:path,caption:d.photo_category||'Detalhes',sort_order:(typeof baseFotosEstado==='function'?baseFotosEstado(deviceId):0)+i,para_anuncio:false,created_by:user.id});if(meta){await sb.storage.from('kgl-device-photos').remove([path]);throw new Error('Não foi possível registrar a foto: '+meta.message)}
  }
 }
 async function openDeviceEdit(deviceId){openForm('editDevice',deviceId)}
@@ -1439,7 +1483,8 @@ function gerarDescricao() {
   const checks = [...f.querySelectorAll('[name=site_check]:checked')].map(x => x.value);
   const frases = [];
   let abre = [modelo || ({ iphone: 'iPhone', android: 'Celular', eletronico: 'Produto' })[cat], gb ? (cat === 'eletronico' ? '(' + gb + ')' : 'de ' + gb) : '', cor && cor !== 'Não informado' ? 'na cor ' + cor : ''].filter(Boolean).join(' ');
-  frases.push(abre + (cons ? `, em estado ${cons.toLowerCase()}.` : ', seminovo e conferido pela KGL Store.'));
+  const novo = /^novo/i.test(cons) || (!cons && v('condition') === 'Novo');
+  frases.push(abre + (novo ? (/lacrado/i.test(cons) ? ', novo e lacrado.' : ', novo, aberto apenas para os testes.') : cons ? `, em estado ${cons.toLowerCase()}.` : ', seminovo e conferido pela KGL Store.'));
   if (bat) {
     let b = `Saúde da bateria em ${bat}%`;
     if (/bateria/i.test(quais) && /autorizada/i.test(pecas)) b += ' (bateria trocada na assistência autorizada Apple, peça original)';
@@ -1597,8 +1642,8 @@ function calcularCompra(f) {
   };
   window.appMais = () => folha('Menu', `<div class="app-grade">${[
     ['dashboard', '▦', 'Visão geral'], ['devices', '▣', 'Estoque'], ['sales', '↗', 'Vendas'], ['purchases', '＋', 'Compras'],
-    ['cash', '◉', 'Caixa'], ['results', '▤', 'Resultado'], ['intelligence', '✦', 'Inteligência'], ['goals', '◎', 'Metas'],
-    ['suppliers', '♙', 'Fornecedores'], ['accessories', '◈', 'Acessórios'], ['online', '◎', 'Loja online'], ['backup', '⇩', 'Backup']
+    ['cash', '◉', 'Financeiro'], ['results', '▤', 'Relatórios'], ['intelligence', '✦', 'Inteligência'], ['goals', '◎', 'Metas'],
+    ['suppliers', '♙', 'Fornecedores'], ['accessories', '◈', 'Acessórios'], ['online', '◎', 'Loja online'], ['garantia', '🛡', 'Garantia'], ['config', '⚙', 'Configurações'], ['backup', '⇩', 'Backup']
   ].map(([p, i, t]) => `<button onclick="appIr('${p}')"><span>${i}</span>${t}</button>`).join('')}</div>
     <div class="app-linhas"><a href="../" class="app-linha">🌐 Ver o site</a><button class="app-linha" onclick="location.reload()">↻ Atualizar o app</button>${instalado() ? '' : '<button class="app-linha" onclick="instalarApp()">📲 Instalar o app no celular</button>'}</div><p class="app-versao">Versão ${document.querySelector('meta[name=kgl-versao]')?.content || '—'}</p>`);
   window.appNovo = () => folha('O que você quer registrar?', `<div class="app-acoes">
@@ -1930,6 +1975,343 @@ async function cvSalvar(d) {
       const b = document.createElement('button'); b.className = 'secondary btn-parcelar'; b.textContent = 'Parcelar'; b.onclick = () => configurarParcelas(id); bx.appendChild(b);
     });
   };
+})();
+
+/* =====================================================================
+   FOTOS DO APARELHO: categoria por foto, ordem nos dois grupos,
+   excluir e escolher a principal (miniatura do estoque / capa do site)
+   ===================================================================== */
+const FOTO_CATS = ['Frente / tela', 'Traseira', 'Laterais', 'Câmeras', 'Marcas / danos', 'Acessórios', 'Detalhes'];
+function baseFotosEstado(deviceId) {
+  if (!deviceId || photoState.deviceId !== deviceId) return 0;
+  const st = photoState.items.filter(p => !p.para_anuncio);
+  return st.length ? Math.max(...st.map(p => Number(p.sort_order) || 0)) + 1 : 0;
+}
+function fotosGrupo(anuncio) {
+  return photoState.items.filter(p => !!p.para_anuncio === anuncio)
+    .sort((a, b) => (Number(a.sort_order) - Number(b.sort_order)) || String(a.storage_path).localeCompare(String(b.storage_path)));
+}
+function principalFoto() { return fotosGrupo(true)[0] || fotosGrupo(false)[0] || null; }
+function atualizarMiniatura() {
+  const id = photoState.deviceId; if (!id) return;
+  const p = principalFoto();
+  devicePhotoUrls[id] = p ? p.url : null;
+  try { renderDevices(); } catch (e) { }
+}
+/* grava 0, 1, 2… nos dois grupos, só onde mudou */
+async function salvarOrdemFotos() {
+  const muda = [];
+  [true, false].forEach(g => fotosGrupo(g).forEach((p, k) => { if (Number(p.sort_order) !== k) { p.sort_order = k; muda.push(p); } }));
+  if (!muda.length) return true;
+  const r = await Promise.all(muda.map(p => sb.from('device_photos').update({ sort_order: p.sort_order }).eq('store_id', storeId).eq('storage_path', p.storage_path)));
+  if (r.find(x => x.error)) { toast('Não foi possível salvar a ordem das fotos.'); return false; }
+  return true;
+}
+const _q = s => String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+renderExistingPhotos = window.renderExistingPhotos = function () {
+  const box = $('existingPhotoPreview'); if (!box) return;
+  if (!photoState.items.length) { box.innerHTML = '<span class="notice">Nenhuma foto cadastrada ainda.</span>'; return; }
+  /* posições repetidas de envios antigos: arruma ao abrir */
+  const torto = g => fotosGrupo(g).some((p, k) => Number(p.sort_order) !== k);
+  if (torto(true) || torto(false)) salvarOrdemFotos();
+  const ad = fotosGrupo(true), st = fotosGrupo(false), principal = principalFoto();
+  const card = (p, i, lista, anuncio) => `<div class="foto-card ${p === principal ? 'eh-principal' : ''}">
+      <div class="photo-thumb"><img src="${p.url}" alt="" loading="lazy"><span class="photo-num">${i + 1}</span>${p === principal ? '<span class="photo-capa">★ Principal</span>' : ''}</div>
+      ${anuncio ? '' : `<select class="foto-cat" onchange="fotoCategoria('${_q(p.storage_path)}', this.value)" aria-label="Categoria da foto">${FOTO_CATS.map(c => `<option ${c === p.caption ? 'selected' : ''}>${c}</option>`).join('')}${FOTO_CATS.includes(p.caption) ? '' : `<option selected>${esc(p.caption || 'Detalhes')}</option>`}</select>`}
+      <div class="photo-ord"><button type="button" title="Mover para a esquerda" ${i === 0 ? 'disabled' : ''} onclick="fotoMover('${_q(p.storage_path)}',-1)">◀</button><button type="button" title="Mover para a direita" ${i === lista.length - 1 ? 'disabled' : ''} onclick="fotoMover('${_q(p.storage_path)}',1)">▶</button></div>
+      ${p === principal ? '' : `<button type="button" class="photo-move" onclick="fotoPrincipal('${_q(p.storage_path)}')">★ Principal</button>`}
+      <button type="button" class="photo-move" onclick="fotoTipo('${_q(p.storage_path)}', ${anuncio ? 'false' : 'true'})">${anuncio ? 'Tirar do anúncio' : 'Usar no anúncio'}</button>
+      <button type="button" class="photo-move foto-excluir" onclick="fotoExcluir('${_q(p.storage_path)}')">🗑 Excluir</button></div>`;
+  box.innerHTML =
+    `<div class="photo-group"><b>✨ Anúncio, na ordem do site</b><small>${ad.length
+      ? 'A ★ Principal é a capa no site, a miniatura do estoque e a prévia no WhatsApp. Use ◀ ▶ para mudar a ordem.'
+      : 'Nenhuma foto no anúncio ainda. Toque em “Usar no anúncio” numa foto abaixo ou envie fotos do anúncio.'}</small>${ad.length ? `<div class="photo-row">${ad.map((p, i) => card(p, i, ad, true)).join('')}</div>` : ''}</div>` +
+    (st.length ? `<div class="photo-group"><b>🔒 Estado (só administração)</b><small>Escolha a categoria de cada foto e a ordem com ◀ ▶.${ad.length ? '' : ' Enquanto não houver foto no anúncio, a ★ Principal daqui é a miniatura do estoque.'}</small><div class="photo-row">${st.map((p, i) => card(p, i, st, false)).join('')}</div></div>` : '');
+};
+async function gravarOrdem(lista) {
+  lista.forEach((x, k) => { x.sort_order = k; });
+  renderExistingPhotos(); atualizarMiniatura();
+  const r = await Promise.all(lista.map((x, k) => sb.from('device_photos').update({ sort_order: k }).eq('store_id', storeId).eq('storage_path', x.storage_path)));
+  if (r.find(x => x.error)) { toast('Não foi possível salvar a ordem.'); loadExistingDevicePhotos(photoState.deviceId); return false; }
+  return true;
+}
+async function fotoMover(path, delta) {
+  const p = photoState.items.find(x => x.storage_path === path); if (!p) return;
+  const g = fotosGrupo(!!p.para_anuncio), i = g.indexOf(p), j = Math.max(0, Math.min(g.length - 1, i + delta));
+  if (i === j) return;
+  g.splice(i, 1); g.splice(j, 0, p);
+  if (await gravarOrdem(g)) toast('Ordem das fotos salva.');
+}
+movePhoto = window.movePhoto = (path, delta) => delta === -999 ? fotoPrincipal(path) : fotoMover(path, delta);
+async function fotoCategoria(path, cat) {
+  const p = photoState.items.find(x => x.storage_path === path); if (!p) return;
+  const { error } = await sb.from('device_photos').update({ caption: cat }).eq('store_id', storeId).eq('storage_path', path);
+  if (error) return toast('Não foi possível mudar a categoria: ' + error.message);
+  p.caption = cat; toast('Categoria salva: ' + cat);
+}
+async function fotoPrincipal(path) {
+  const p = photoState.items.find(x => x.storage_path === path); if (!p) return;
+  if (!p.para_anuncio && fotosGrupo(true).length) {
+    if (!confirm('Esta foto vai para o anúncio e passa a ser a capa no site. Continuar?')) return;
+    const { error } = await sb.from('device_photos').update({ para_anuncio: true }).eq('store_id', storeId).eq('storage_path', path);
+    if (error) return toast('Não foi possível mover a foto: ' + error.message);
+    p.para_anuncio = true; p.sort_order = -1;
+    await salvarOrdemFotos();
+  }
+  const g = fotosGrupo(!!p.para_anuncio); g.splice(g.indexOf(p), 1); g.unshift(p);
+  if (await gravarOrdem(g)) toast('Foto principal atualizada.');
+}
+async function fotoTipo(path, anuncio) {
+  const p = photoState.items.find(x => x.storage_path === path); if (!p) return;
+  const fim = fotosGrupo(anuncio).length;
+  const { error } = await sb.from('device_photos').update({ para_anuncio: anuncio, sort_order: fim }).eq('store_id', storeId).eq('storage_path', path);
+  if (error) return toast('Não foi possível mover a foto: ' + error.message);
+  p.para_anuncio = anuncio; p.sort_order = fim;
+  await salvarOrdemFotos();
+  renderExistingPhotos(); atualizarMiniatura();
+  toast(anuncio ? 'Foto agora aparece no anúncio do site.' : 'Foto agora é só da administração.');
+}
+setPhotoKind = window.setPhotoKind = (path, anuncio) => fotoTipo(path, anuncio);
+async function fotoExcluir(path) {
+  const p = photoState.items.find(x => x.storage_path === path); if (!p) return;
+  if (!confirm('Excluir esta foto? Ela some do Gestão e do site, e não dá para desfazer.')) return;
+  const { error } = await sb.from('device_photos').delete().eq('store_id', storeId).eq('storage_path', path);
+  if (error) return toast('Não foi possível excluir: ' + error.message);
+  await sb.storage.from('kgl-device-photos').remove([path]);
+  photoState.items = photoState.items.filter(x => x !== p);
+  await salvarOrdemFotos();
+  renderExistingPhotos(); atualizarMiniatura();
+  toast('Foto excluída.');
+}
+/* sugere "Novo" na conservação quando a condição do aparelho é Novo */
+document.addEventListener('change', e => {
+  if (e.target?.name !== 'condition' || !e.target.closest('#dataForm')) return;
+  const c = e.target.form.site_conservacao; if (!c) return;
+  if (e.target.value === 'Novo' && (!c.value || c.value === 'Excelente')) c.value = 'Novo, aberto só para testes';
+  if (e.target.value !== 'Novo' && /^Novo/.test(c.value)) c.value = '';
+});
+
+
+/* =====================================================================
+   CAIXA DA GARANTIA + AJUSTES DE CAIXA E LUCRO
+   kgl_garantia: entrada / reserva / uso / liberacao (script SQL 8)
+   kgl_ajustes:  correções do lucro acumulado, com motivo
+   ===================================================================== */
+let garantia = [], ajustes = [], garantiaOk = true;
+const GAR_TIPOS = { entrada: 'Saldo já separado', reserva: 'Reservado do caixa', uso: 'Usado na garantia', liberacao: 'Devolvido ao caixa' };
+async function carregarGarantia() {
+  if (!storeId) return;
+  const [g, a] = await Promise.all([
+    sb.from('kgl_garantia').select('*').eq('store_id', storeId).order('data', { ascending: false }).order('created_at', { ascending: false }),
+    sb.from('kgl_ajustes').select('*').eq('store_id', storeId).order('data', { ascending: false })
+  ]);
+  garantiaOk = !g.error;
+  garantia = g.error ? [] : (g.data || []);
+  ajustes = a.error ? [] : (a.data || []);
+}
+function garantiaResumo() {
+  const soma = t => garantia.filter(m => m.tipo === t).reduce((s, m) => s + Number(m.valor || 0), 0);
+  const entrou = soma('entrada') + soma('reserva'), usado = soma('uso'), devolvido = soma('liberacao');
+  return { entrou, usado, devolvido, saldo: Math.round((entrou - usado - devolvido) * 100) / 100 };
+}
+const ajusteLucro = () => ajustes.filter(a => a.tipo === 'lucro').reduce((s, a) => s + Number(a.valor || 0), 0);
+function lucroAcumulado() { const c = calc(); return c.gross + ajusteLucro() - garantiaResumo().usado; }
+function precisaSQL8() { if (garantiaOk) return false; toast('Rode o script SQL 8 no Supabase para ativar o caixa da garantia e os ajustes.'); return true; }
+
+function garantiaForm(tipo) {
+  if (precisaSQL8()) return;
+  const r = garantiaResumo(), caixa = calc().cash;
+  const textos = {
+    reserva: ['Reservar para a garantia', `Passa um valor do caixa da loja (${money(caixa)}) para o caixa da garantia. Não muda o lucro.`],
+    entrada: ['Saldo que já estava separado', 'Para o dinheiro que vocês já tinham guardado para garantia, fora do caixa da loja. Não mexe no caixa da loja.'],
+    uso: ['Usar a garantia', `Gasto com peça, conserto, troca ou devolução, pago com o caixa da garantia (saldo ${money(r.saldo)}). Diminui o lucro acumulado.`],
+    liberacao: ['Devolver ao caixa da loja', `Volta um valor que não foi usado para o caixa da loja (saldo da garantia ${money(r.saldo)}).`]
+  }[tipo];
+  const vendas = tipo === 'uso' ? sales.slice().sort((a, b) => String(b.sale_date).localeCompare(String(a.sale_date))).map(s => { const d = devices.find(x => x.sale_id === s.id); return `<option value="${s.id}">${xDataBR(s.sale_date)} · ${esc(s.customer || 'Cliente')} · ${esc(d ? nomeAparelho(d) : 'aparelho')}</option>`; }).join('') : '';
+  const html = `<p class="notice">${textos[1]}</p><div class="formgrid">
+    <div class="field"><label>Valor (R$)</label><input name="valor" type="number" min="0.01" step="0.01" required></div>
+    <div class="field"><label>Data</label><input name="data" type="date" required value="${xHoje()}"></div>
+    ${tipo === 'uso' ? `<div class="field full"><label>Venda / cliente (opcional)</label><select name="sale_id"><option value="">— não ligar a uma venda —</option>${vendas}</select></div>` : ''}
+    <div class="field full"><label>Descrição</label><input name="descricao" placeholder="${tipo === 'uso' ? 'Ex.: Troca de tela do iPhone 13 do Rodolpho' : 'Ex.: Reserva de dezembro'}"></div></div>`;
+  xModal(textos[0], html, async d => {
+    const valor = Math.round(Number(d.valor) * 100) / 100;
+    if (!(valor > 0)) throw new Error('Informe o valor.');
+    if ((tipo === 'uso' || tipo === 'liberacao') && valor > garantiaResumo().saldo + 0.001) throw new Error('O valor é maior que o saldo da garantia (' + money(garantiaResumo().saldo) + ').');
+    let mov = null;
+    if (tipo === 'reserva' || tipo === 'liberacao') {
+      const { data, error } = await sb.from('cash_movements').insert({ store_id: storeId, description: (tipo === 'reserva' ? 'Reserva para garantia' : 'Devolução da garantia') + (d.descricao ? ': ' + d.descricao : ''), movement_type: tipo === 'reserva' ? 'out' : 'in', category: tipo === 'reserva' ? 'Reserva para garantia' : 'Devolução da garantia', amount: valor, movement_date: d.data, created_by: user.id }).select().single();
+      if (error) throw error; mov = data;
+    }
+    const { error } = await sb.from('kgl_garantia').insert({ store_id: storeId, tipo, valor, data: d.data, descricao: d.descricao || null, sale_id: d.sale_id || null, cash_movement_id: mov?.id || null, created_by: user.id });
+    if (error) { if (mov) await sb.from('cash_movements').delete().eq('id', mov.id); throw error; }
+    await loadAll();
+  }, 'Salvar');
+}
+async function garantiaDesfazer(id) {
+  const m = garantia.find(x => x.id === id); if (!m) return;
+  if (!confirm('Desfazer este lançamento da garantia?' + (m.cash_movement_id ? ' O lançamento ligado a ele no caixa da loja também é removido.' : ''))) return;
+  if (m.cash_movement_id) await sb.from('cash_movements').delete().eq('store_id', storeId).eq('id', m.cash_movement_id);
+  const { error } = await sb.from('kgl_garantia').delete().eq('store_id', storeId).eq('id', id);
+  if (error) return toast('Erro: ' + error.message);
+  toast('Lançamento desfeito.'); await loadAll();
+}
+function ajustarCaixa() {
+  const atual = calc().cash;
+  const html = `<p class="notice">Hoje o Gestão calcula <b>${money(atual)}</b> no caixa da loja. Digite o valor que vocês têm de verdade: a diferença entra como um <b>ajuste de caixa</b> no Financeiro, com o motivo. Nada do histórico é apagado, e o lucro não muda.</p>
+    <div class="formgrid"><div class="field"><label>Valor certo do caixa (R$)</label><input name="valor" type="number" step="0.01" required value="${atual.toFixed(2)}"></div>
+    <div class="field"><label>Data</label><input name="data" type="date" required value="${xHoje()}"></div>
+    <div class="field full"><label>Motivo</label><input name="motivo" required placeholder="Ex.: conferência com o extrato do banco"></div>
+    <div class="field full"><small class="site-hint" id="ajCaixaDif"></small></div></div>`;
+  xModal('Ajustar dinheiro em caixa', html, async d => {
+    const dif = Math.round((Number(d.valor) - calc().cash) * 100) / 100;
+    if (!d.motivo?.trim()) throw new Error('Escreva o motivo do ajuste.');
+    if (Math.abs(dif) < 0.01) throw new Error('O valor é igual ao atual: nada para ajustar.');
+    const { error } = await sb.from('cash_movements').insert({ store_id: storeId, description: 'Ajuste de caixa: ' + d.motivo.trim(), movement_type: dif > 0 ? 'in' : 'out', category: 'Ajuste de caixa', amount: Math.abs(dif), movement_date: d.data, created_by: user.id });
+    if (error) throw error;
+    await loadAll();
+  }, 'Salvar ajuste');
+  const mostra = () => { const f = $('xForm'); const dif = Math.round((Number(f.valor.value || 0) - atual) * 100) / 100; $('ajCaixaDif').textContent = Math.abs(dif) < 0.01 ? 'Sem diferença.' : `Vai lançar ${dif > 0 ? 'uma entrada' : 'uma saída'} de ${money(Math.abs(dif))} (Ajuste de caixa).`; };
+  $('xForm').oninput = mostra; mostra();
+}
+function ajustarLucro() {
+  if (precisaSQL8()) return;
+  const atual = lucroAcumulado();
+  const html = `<p class="notice">O lucro acumulado é o lucro das vendas (valor vendido − taxa − custo do aparelho)${ajusteLucro() ? ' mais os ajustes já feitos' : ''}${garantiaResumo().usado ? ', menos o que foi usado na garantia' : ''}: <b>${money(atual)}</b>. Digite o valor certo: a diferença fica registrada como ajuste, com o motivo. As vendas e a meta do mês não mudam.</p>
+    <div class="formgrid"><div class="field"><label>Lucro acumulado certo (R$)</label><input name="valor" type="number" step="0.01" required value="${atual.toFixed(2)}"></div>
+    <div class="field"><label>Data</label><input name="data" type="date" required value="${xHoje()}"></div>
+    <div class="field full"><label>Motivo</label><input name="motivo" required placeholder="Ex.: lucro de vendas de antes do sistema"></div>
+    <div class="field full"><small class="site-hint" id="ajLucroDif"></small></div></div>`;
+  xModal('Ajustar lucro acumulado', html, async d => {
+    const dif = Math.round((Number(d.valor) - lucroAcumulado()) * 100) / 100;
+    if (!d.motivo?.trim()) throw new Error('Escreva o motivo do ajuste.');
+    if (Math.abs(dif) < 0.01) throw new Error('O valor é igual ao atual: nada para ajustar.');
+    const { error } = await sb.from('kgl_ajustes').insert({ store_id: storeId, tipo: 'lucro', valor: dif, motivo: d.motivo.trim(), data: d.data, created_by: user.id });
+    if (error) throw error;
+    await loadAll();
+  }, 'Salvar ajuste');
+  const mostra = () => { const f = $('xForm'); const dif = Math.round((Number(f.valor.value || 0) - atual) * 100) / 100; $('ajLucroDif').textContent = Math.abs(dif) < 0.01 ? 'Sem diferença.' : `Ajuste de ${dif > 0 ? '+' : '−'}${money(Math.abs(dif))} no lucro acumulado.`; };
+  $('xForm').oninput = mostra; mostra();
+}
+async function ajusteDesfazer(id, tabela) {
+  if (!confirm('Desfazer este ajuste?')) return;
+  const { error } = await sb.from(tabela).delete().eq('store_id', storeId).eq('id', id);
+  if (error) return toast('Erro: ' + error.message);
+  toast('Ajuste desfeito.'); await loadAll();
+}
+
+/* ---- página do caixa da garantia ---- */
+function renderGarantia() {
+  const sec = $('garantia'); if (!sec) return;
+  const r = garantiaResumo();
+  if (!garantiaOk) { sec.innerHTML = '<div class="panel"><h2>Caixa da garantia</h2><p class="notice">Para ativar, rode o script <b>8-supabase-garantia-ajustes.sql</b> no Supabase (SQL Editor) e recarregue o Gestão.</p></div>'; return; }
+  sec.innerHTML = `<div class="cards">
+      <div class="metric"><label>Saldo da garantia</label><strong class="gold-value">${money(r.saldo)}</strong><small>Separado do caixa da loja</small></div>
+      <div class="metric"><label>Total guardado</label><strong>${money(r.entrou)}</strong><small>Reservas + saldo já separado</small></div>
+      <div class="metric"><label>Usado em garantias</label><strong>${money(r.usado)}</strong><small>Peças, consertos, trocas</small></div>
+      <div class="metric"><label>Devolvido ao caixa</label><strong>${money(r.devolvido)}</strong><small>Reservas que não foram usadas</small></div></div>
+    <div class="panel"><div class="panelhead"><div><h2>Caixa da garantia</h2><div class="notice">Dinheiro guardado para cobrir a garantia dos aparelhos vendidos. Ele não entra no “Dinheiro em caixa”.</div></div>
+      <div class="gar-botoes"><button onclick="garantiaForm('reserva')">＋ Reservar do caixa</button><button class="secondary" onclick="garantiaForm('entrada')">＋ Saldo já separado</button><button class="secondary" onclick="garantiaForm('uso')">− Usar garantia</button><button class="secondary" onclick="garantiaForm('liberacao')">↩ Devolver ao caixa</button></div></div>
+      <div class="tablewrap"><table><thead><tr><th>Data</th><th>Tipo</th><th>Descrição</th><th>Valor</th><th></th></tr></thead><tbody>${garantia.map(m => {
+        const s = m.sale_id && sales.find(x => x.id === m.sale_id), sai = m.tipo === 'uso' || m.tipo === 'liberacao';
+        return `<tr><td>${xDataBR(m.data)}</td><td>${GAR_TIPOS[m.tipo] || m.tipo}</td><td>${esc(m.descricao || '—')}${s ? `<br><span class="muted">${esc(s.customer || 'Cliente')}</span>` : ''}</td><td class="${sai ? 'neg' : 'pos'}">${sai ? '−' : '+'} ${money(m.valor)}</td><td><button class="secondary mini" onclick="garantiaDesfazer('${m.id}')">Desfazer</button></td></tr>`;
+      }).join('') || '<tr><td colspan="5" class="empty">Nenhum lançamento ainda. Comece com “Saldo já separado” para o valor que vocês já guardaram.</td></tr>'}</tbody></table></div></div>`;
+}
+/* ---- ajustes no Financeiro ---- */
+function renderAjustes() {
+  const cash = $('cash'); if (!cash) return;
+  let box = $('ajustesBox'); if (!box) { box = document.createElement('div'); box.id = 'ajustesBox'; box.className = 'panel'; cash.appendChild(box); }
+  const ajCaixa = moves.filter(m => m.category === 'Ajuste de caixa').map(m => ({ id: m.id, data: m.movement_date, tipo: 'Caixa', motivo: String(m.description || '').replace(/^Ajuste de caixa:\s*/, ''), valor: (m.movement_type === 'in' ? 1 : -1) * Number(m.amount), tabela: 'cash_movements' }));
+  const ajL = ajustes.map(a => ({ id: a.id, data: a.data, tipo: 'Lucro', motivo: a.motivo, valor: Number(a.valor), tabela: 'kgl_ajustes' }));
+  const todos = [...ajCaixa, ...ajL].sort((a, b) => String(b.data).localeCompare(String(a.data)));
+  box.innerHTML = `<div class="panelhead"><div><h2>Ajustes de caixa e de lucro</h2><div class="notice">Correções feitas pelo ✎ da página inicial. Cada uma fica registrada com o motivo e pode ser desfeita.</div></div><div><button class="secondary" onclick="ajustarCaixa()">✎ Ajustar caixa</button> <button class="secondary" onclick="ajustarLucro()">✎ Ajustar lucro</button></div></div>
+    <div class="tablewrap"><table><thead><tr><th>Data</th><th>Ajuste de</th><th>Motivo</th><th>Valor</th><th></th></tr></thead><tbody>${todos.map(a => `<tr><td>${xDataBR(a.data)}</td><td>${a.tipo}</td><td>${esc(a.motivo || '—')}</td><td class="${a.valor >= 0 ? 'pos' : 'neg'}">${a.valor >= 0 ? '+' : '−'} ${money(Math.abs(a.valor))}</td><td><button class="secondary mini" onclick="ajusteDesfazer('${a.id}','${a.tabela}')">Desfazer</button></td></tr>`).join('') || '<tr><td colspan="5" class="empty">Nenhum ajuste.</td></tr>'}</tbody></table></div>`;
+}
+
+/* =====================================================================
+   PÁGINA INICIAL SIMPLIFICADA
+   Caixa, lucro e garantia em destaque, meta do mês e acessos rápidos.
+   O resto muda de lugar: Inteligência e gráfico → Relatórios,
+   capital de giro → Financeiro, ferramentas → Configurações,
+   alertas → Estoque.
+   ===================================================================== */
+const ACESSOS = [
+  ['devices', '📱', 'Estoque'], ['purchases', '🛒', 'Compras'], ['sales', '💲', 'Vendas'], ['cash', '👛', 'Financeiro'],
+  ['accessories', '🎧', 'Acessórios'], ['results', '📊', 'Relatórios'], ['online', '🌐', 'Loja online'], ['config', '⚙', 'Configurações']
+];
+let homeMontada = false;
+function montarHome() {
+  if (homeMontada) return;
+  const dash = $('dashboard'); if (!dash) return;
+  homeMontada = true;
+  const mover = (el, destino, antes) => { if (el && destino) antes ? destino.insertBefore(el, antes) : destino.appendChild(el); };
+  const res = $('results'), cash = $('cash'), dev = $('devices');
+  /* Relatórios: inteligência de vendas + gráfico dos últimos 6 meses */
+  const graf = $('chart')?.closest('.grid2');
+  if (graf) { mover($('chart').closest('.panel'), res); graf.remove(); }
+  mover(dash.querySelector('.dashboard-insights'), res);
+  /* Financeiro: capital de giro */
+  mover(dash.querySelector('.capital-panel'), cash, cash?.querySelector('.cards')?.nextSibling);
+  /* Estoque: alertas de parado */
+  mover($('stockAlerts')?.closest('.panel'), dev);
+  /* Configurações: ferramentas */
+  if (!$('config')) {
+    const sec = document.createElement('section'); sec.id = 'config'; sec.className = 'page';
+    sec.innerHTML = `<div class="panel"><div class="panelhead"><div><h2>Configurações e ferramentas</h2><div class="notice">Metas, fornecedores, backup, inteligência e o caixa da garantia.</div></div></div><div class="home-acessos" id="configAcessos">
+      <button onclick="showPage('garantia')"><span>🛡</span>Caixa da garantia</button><button onclick="showPage('goals')"><span>🎯</span>Metas</button><button onclick="showPage('suppliers')"><span>🤝</span>Fornecedores</button>
+      <button onclick="showPage('intelligence')"><span>✦</span>KGL Intelligence</button><button onclick="showPage('backup')"><span>⇩</span>Backup</button><button onclick="ajustarCaixa()"><span>✎</span>Ajustar caixa</button>
+      <button onclick="ajustarLucro()"><span>✎</span>Ajustar lucro</button><button onclick="calculadoraCompra()"><span>🧮</span>Quanto pagar?</button><a href="../" class="home-link"><span>↗</span>Ver o site</a></div></div>`;
+    dash.after(sec);
+  }
+  if (!$('garantia')) { const g = document.createElement('section'); g.id = 'garantia'; g.className = 'page'; $('config').after(g); }
+  /* o que sai da página inicial */
+  dash.querySelectorAll(':scope > .navcards, :scope > .cards, :scope > .panel').forEach(el => { if (el.id !== 'metaLucro') el.classList.add('home-oculto'); });
+  const home = document.createElement('div'); home.id = 'homeSimples';
+  home.innerHTML = `<div class="home-topo"><small>Resumo da sua loja</small><div class="home-topo-acoes"><button onclick="openForm('purchase')">＋ Comprei</button><button class="secondary" onclick="if(devices.some(d=>d.status==='in_stock'))openForm('sale');else toast('Nenhum aparelho disponível para vender.')">💰 Vendi</button></div></div>
+    <div class="home-saldos">
+      <div class="home-card principal" onclick="showPage('cash')"><div class="home-card-topo"><label>Dinheiro em caixa</label><button class="home-edit" title="Ajustar o dinheiro em caixa" onclick="event.stopPropagation();ajustarCaixa()">✎</button></div><strong id="hCaixa">R$ 0,00</strong><small id="hCaixaInfo"></small></div>
+      <div class="home-card" onclick="showPage('results')"><div class="home-card-topo"><label>Lucro acumulado</label><button class="home-edit" title="Ajustar o lucro acumulado" onclick="event.stopPropagation();ajustarLucro()">✎</button></div><strong id="hLucro">R$ 0,00</strong><small id="hLucroInfo"></small></div>
+      <div class="home-card" onclick="showPage('garantia')"><div class="home-card-topo"><label>🛡 Caixa da garantia</label></div><strong id="hGarantia">R$ 0,00</strong><small id="hGarantiaInfo"></small></div>
+    </div>
+    <div id="homeMeta"></div>
+    <h3 class="home-sub">Acessos rápidos</h3>
+    <div class="home-acessos">${ACESSOS.map(([p, i, t]) => `<button onclick="showPage('${p}')"><span>${i}</span>${t}<i class="home-badge" data-badge="${p}" hidden></i></button>`).join('')}</div>`;
+  dash.prepend(home);
+}
+function renderHome() {
+  montarHome();
+  if (!$('homeSimples')) return;
+  const c = calc(), r = garantiaResumo(), aj = ajusteLucro();
+  $('hCaixa').textContent = money(c.cash);
+  $('hCaixaInfo').textContent = c.pending > 0 ? `+ ${money(c.pending)} a receber` : 'Disponível para comprar aparelhos';
+  $('hLucro').textContent = money(lucroAcumulado());
+  $('hLucroInfo').textContent = [`${sales.length} ${sales.length === 1 ? 'venda' : 'vendas'}`, aj ? `ajustes ${aj > 0 ? '+' : '−'}${money(Math.abs(aj))}` : '', r.usado ? `− ${money(r.usado)} em garantias` : ''].filter(Boolean).join(' · ');
+  $('hGarantia').textContent = garantiaOk ? money(r.saldo) : '—';
+  $('hGarantiaInfo').textContent = !garantiaOk ? 'Rode o SQL 8 para ativar' : garantia.length ? `${money(r.usado)} usado até agora` : 'Toque para começar';
+  const meta = $('metaLucro'), slot = $('homeMeta');
+  if (meta && slot && meta.parentNode !== slot) slot.appendChild(meta);
+  /* números nos atalhos */
+  const parado = devices.filter(d => d.status === 'in_stock' && d.created_at && (Date.now() - new Date(d.created_at)) / 864e5 > 30).length;
+  const atrasadas = (typeof parcelas !== 'undefined' ? parcelas : []).filter(p => !p.pago && p.vencimento < xHoje()).length;
+  const avisos = { devices: parado, sales: atrasadas };
+  document.querySelectorAll('#homeSimples [data-badge]').forEach(b => { const n = avisos[b.dataset.badge] || 0; b.hidden = !n; b.textContent = n; b.title = b.dataset.badge === 'devices' ? 'Aparelhos parados há mais de 30 dias' : 'Parcelas atrasadas'; });
+  $('appAtalhos')?.remove();
+  renderGarantia(); renderAjustes();
+}
+/* liga nos ciclos de carga e de desenho que já existem */
+(function () {
+  const le = loadExtras;
+  loadExtras = window.loadExtras = async function () { await le.apply(this, arguments); await carregarGarantia(); renderHome(); };
+  const rg = renderGoals;
+  renderGoals = window.renderGoals = function () { rg.apply(this, arguments); try { renderHome(); } catch (e) { console.error(e); } };
+  const sp = showPage;
+  window.showPage = showPage = function (p) {
+    sp.apply(this, arguments);
+    const t = { config: 'Configurações', garantia: 'Caixa da garantia', cash: 'Financeiro', results: 'Relatórios', dashboard: 'Visão geral' }[p];
+    if (t && $('pageTitle')) $('pageTitle').textContent = t;
+    if (p === 'garantia') renderGarantia();
+    window.scrollTo(0, 0);
+  };
+  if (Array.isArray(window.ACC_CATEGORIAS) || typeof ACC_CATEGORIAS !== 'undefined') ['Caixas de som', 'Smartwatches e pulseiras'].forEach(c => { if (!ACC_CATEGORIAS.includes(c)) ACC_CATEGORIAS.splice(ACC_CATEGORIAS.length - 1, 0, c); });
 })();
 
 </script>

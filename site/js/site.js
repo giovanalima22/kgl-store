@@ -291,7 +291,7 @@
       descricao: l.descricao || "",
       destaque: l.destaque || "",
       checklist: Array.isArray(l.checklist) ? l.checklist : [],
-      usado: l.condicao !== "Novo",
+      usado: l.condicao !== "Novo" && !/^novo/i.test(l.conservacao || ""),
       fotos: (l.fotos || []).map(function (c) { return links[c]; }).filter(Boolean)
     };
   }
@@ -378,7 +378,7 @@
         (PAG.mostrar && temPreco(a.preco) && linhaCartaoCurta(a.preco) ? '<p class="cartao-parcela">' + esc(linhaCartaoCurta(a.preco)) + "</p>" : "")
       : "";
     var bat = parseInt(a.bateria, 10);
-    return '<a class="cartao surgir" href="aparelho.html?id=' + encodeURIComponent(a.id) + '">' + seloDestaque(a.destaque) +
+    return '<a class="cartao surgir" href="aparelho.html?id=' + encodeURIComponent(a.id) + '">' + seloDestaque(a.destaque || (a.usado === false ? "Novo" : "")) +
       fotoCartao(a) +
       '<div class="cartao-base"><div>' + (a.categoria === "eletronico" && a.tipo ? '<p class="cartao-marca">' + esc(a.tipo) + "</p>" : "") + "<h3>" + esc(a.titulo || a.modelo) + "</h3><p>" + esc(sub) +
       (bat > 0 ? ' · <span class="cartao-bat">' + bat + "% bateria</span>" : "") + "</p>" + valor + "</div>" +
@@ -825,7 +825,7 @@
 
     ativarFallback(detalhe); ativarGaleria(detalhe); if (!C) { ativarCombo(detalhe, a); }
     barraFixa(a.titulo || a.modelo, preco(a), linkWhats, "aparelho", a.id);
-    seo(nomeCompleto(a) + " seminovo",
+    seo(nomeCompleto(a) + (a.usado === false ? " novo" : " seminovo"),
       [nomeCompleto(a), a.bateria ? "bateria " + a.bateria : "", temPreco(a.preco) ? moeda(a.preco) : "", "fotos reais da unidade na KGL Store."].filter(Boolean).join(", "),
       dadosProduto(nomeCompleto(a), a.descricao, a.fotos && a.fotos[0], a.preco, a.marca || "Apple", a.usado !== false));
     registrar("visita", "aparelho", a.id);
