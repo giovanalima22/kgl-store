@@ -508,6 +508,19 @@ body.na-home .main>.top{display:flex}
 #crediarioPainel{margin-bottom:16px}
 @media(max-width:1100px){.fin-l1{grid-template-columns:1fr}}
 @media(max-width:760px){.fin-tres{grid-template-columns:1fr 1fr;gap:8px}.fin-tres .fin-mini:last-child{grid-column:1/-1}.fin-mini{padding:12px 14px}.fin-mini b{font-size:17px}.fin-onde{grid-template-columns:1fr}.fin-caixa .hn-valor{font-size:34px}.fin-movs .hn-topo{flex-direction:column;align-items:flex-start}.fin-chips{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:2px}.fin-chips button{white-space:nowrap}.fin-mes{justify-content:space-between}}
+/* calculadora de preço de venda */
+.pv-box{background:#101013;border:1px solid #4b3d23;border-radius:18px;padding:18px}
+.pv-tit{font-size:16px;font-weight:700;margin-bottom:6px}
+.pv-lin{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid #ffffff0d;font-size:14px;color:#d8d2c7}
+.pv-lin input{width:130px!important;min-height:0!important;padding:8px 10px!important;text-align:right;background:#0b0b0d!important}
+.pv-res{padding-top:12px}.pv-res small{color:var(--muted);font-size:11.5px;letter-spacing:.06em}
+.pv-preco{display:block;font-size:34px;font-weight:300;color:var(--ok);margin:4px 0;letter-spacing:-.03em}.pv-preco b{font-weight:700}
+.pv-sug{margin:0 0 10px;color:var(--muted);font-size:13px}.pv-sug b{color:var(--gold2)}
+.pv-botoes{display:flex;gap:8px;flex-wrap:wrap}.pv-botoes button{padding:9px 14px;font-size:13px}
+.pv-box[hidden]{display:none!important}
+/* janelas sempre por cima do topo fixo */
+.modal{z-index:80!important}.toast{z-index:90!important}.app-folha{z-index:85!important}.kgl-topo{z-index:15}
+body:has(.modal.open) .kgl-topo{visibility:hidden}
 
 </style>
 </head>
@@ -3100,6 +3113,54 @@ lucroAcumulado = window.lucroAcumulado = function () {
   };
 }
 GAR_TIPOS.reserva = 'Reservado do lucro'; GAR_TIPOS.liberacao = 'Devolvido ao lucro';
+
+/* =====================================================================
+   CALCULADORA DE PREÇO DE VENDA (no cadastro e na edição do aparelho)
+   custo + brindes + outros custos + lucro desejado + reserva de garantia
+   sugestão de anúncio: arredonda para o próximo final 90
+   Os valores de brinde/lucro/garantia ficam lembrados neste aparelho (navegador).
+   ===================================================================== */
+const PV_PADRAO = { capinha: 20, pelicula: 10, cabo: 15.55, outros: 0, lucro: 500, garantia: 100 };
+function pvLembrados() { try { return { ...PV_PADRAO, ...JSON.parse(localStorage.getItem('kgl_calc_preco') || '{}') }; } catch (e) { return { ...PV_PADRAO }; } }
+function pvSugestao(v) { if (!(v > 0)) return 0; let s = Math.ceil(v / 100) * 100 - 10; if (s < v) s += 100; return s; }
+function pvCalcular() {
+  const f = $('dataForm'), box = $('pvBox'); if (!f || !box) return;
+  const n = k => Number(box.querySelector(`[data-pv="${k}"]`)?.value || 0);
+  const custo = Number(f.cost_price?.value || 0), brindes = n('capinha') + n('pelicula') + n('cabo'), outros = n('outros');
+  const preco = Math.round((custo + brindes + outros + n('lucro') + n('garantia')) * 100) / 100, sug = pvSugestao(preco);
+  const lucroSug = sug - custo - brindes - outros - n('garantia');
+  box.querySelector('.pv-custo').textContent = money(custo);
+  box.querySelector('.pv-preco').innerHTML = valorGrande(preco);
+  box.querySelector('.pv-sug').innerHTML = sug ? `Sugestão de anúncio: <b>${money(sug)}</b> · lucro de ${money(lucroSug)} com esse preço` : 'Preencha o custo do aparelho.';
+  box.dataset.preco = preco; box.dataset.sug = sug;
+  try { const salvar = {}; Object.keys(PV_PADRAO).forEach(k => salvar[k] = n(k)); localStorage.setItem('kgl_calc_preco', JSON.stringify(salvar)); } catch (e) {}
+}
+window.pvUsar = qual => { const f = $('dataForm'), box = $('pvBox'); if (!f?.sale_price || !box) return; const v = Number(box.dataset[qual] || 0); if (!v) return; f.sale_price.value = v.toFixed(2); f.sale_price.dispatchEvent(new Event('input', { bubbles: true })); toast('Preço de venda preenchido: ' + money(v)); };
+window.pvAbrir = () => { const b = $('pvBox'); if (!b) return; b.hidden = !b.hidden; if (!b.hidden) pvCalcular(); };
+function montarCalcPreco() {
+  const f = $('dataForm'); if (!f?.sale_price || !f.cost_price || $('pvBox')) return;
+  const campo = f.sale_price.closest('.field'); if (!campo) return;
+  const lab = campo.querySelector('label');
+  if (lab && !lab.querySelector('.pv-btn')) { lab.classList.add('label-acao'); lab.insertAdjacentHTML('beforeend', '<button type="button" class="btn-gerar pv-btn" onclick="pvAbrir()">🧮 Calcular preço</button>'); }
+  const p = pvLembrados(), lin = (k, t) => `<div class="pv-lin"><span>${t}</span><input type="number" min="0" step="0.01" data-pv="${k}" value="${p[k]}"></div>`;
+  const box = document.createElement('div'); box.id = 'pvBox'; box.className = 'field full pv-box';
+  box.innerHTML = `<div class="pv-tit">Calculadora de preço de venda</div>
+    <div class="pv-lin"><span>Custo do aparelho</span><b class="pv-custo">R$ 0,00</b></div>
+    ${lin('capinha', 'Capinha (brinde)')}${lin('pelicula', 'Película (brinde)')}${lin('cabo', 'Cabo (brinde)')}${lin('outros', 'Outros custos (frete, peça...)')}${lin('lucro', 'Lucro desejado')}${lin('garantia', 'Reserva de garantia')}
+    <div class="pv-res"><small>PREÇO DE VENDA CALCULADO</small><strong class="pv-preco"></strong><p class="pv-sug"></p>
+      <div class="pv-botoes"><button type="button" onclick="pvUsar('sug')">Usar a sugestão</button><button type="button" class="secondary" onclick="pvUsar('preco')">Usar o valor exato</button></div></div>`;
+  box.hidden = !(Number(f.cost_price.value) > 0) || Number(f.sale_price.value) > 0;
+  campo.after(box);
+  box.addEventListener('input', pvCalcular);
+  f.cost_price.addEventListener('input', pvCalcular);
+  pvCalcular();
+  if (!(Number(f.cost_price.value) > 0)) box.hidden = true;
+}
+{
+  const ofp = openForm;
+  openForm = window.openForm = function () { const r = ofp.apply(this, arguments); try { setTimeout(montarCalcPreco, 0); } catch (e) {} return r; };
+  if (typeof openDeviceEdit === 'function') { const ode = openDeviceEdit; openDeviceEdit = window.openDeviceEdit = function () { const r = ode.apply(this, arguments); setTimeout(montarCalcPreco, 50); return r; }; }
+}
 
 </script>
 </body>
