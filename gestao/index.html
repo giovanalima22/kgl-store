@@ -529,6 +529,8 @@ body:has(.modal.open) .kgl-topo{visibility:hidden}
 .dica-arrastar{color:var(--gold2);font-weight:600}
 .foto-enviando{color:var(--gold2);font-size:13px;font-weight:600}
 
+#existingPhotoPreview .photo-ord{display:none!important}
+
 </style>
 </head>
 <body>
@@ -3182,7 +3184,7 @@ const caminhoDoCard = c => { const b = c.querySelector('.foto-excluir'); const m
     rep.apply(this, arguments);
     const box = $('existingPhotoPreview'); if (!box) return;
     box.querySelectorAll('.foto-card').forEach(c => { c.dataset.path = caminhoDoCard(c) || ''; });
-    box.querySelectorAll('.photo-group > small').forEach(s => { if (!s.querySelector('.dica-arrastar')) s.insertAdjacentHTML('beforeend', ' <b class="dica-arrastar">Dica: segure e arraste a foto para mudar a ordem.</b>'); });
+    box.querySelectorAll('.photo-group > small').forEach(s => { s.innerHTML = s.innerHTML.replace(/\s*Use ◀ ▶ para mudar a ordem\./, '').replace(' e a ordem com ◀ ▶', ''); if (!s.querySelector('.dica-arrastar')) s.insertAdjacentHTML('beforeend', ' <b class="dica-arrastar">Segure e arraste a foto para mudar a ordem.</b>'); });
   };
 }
 let arr = null;
