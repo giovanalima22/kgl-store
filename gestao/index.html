@@ -530,6 +530,15 @@ body:has(.modal.open) .kgl-topo{visibility:hidden}
 .foto-enviando{color:var(--gold2);font-size:13px;font-weight:600}
 
 #existingPhotoPreview .photo-ord{display:none!important}
+/* foto ampliada com setas */
+.photo-lightbox{z-index:9999!important}
+.gal-seta{position:fixed;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;padding:0;font-size:34px;line-height:1;background:#16161acc;color:#f4f0e8;border:1px solid #ffffff26;box-shadow:0 8px 24px #0008;backdrop-filter:blur(6px);display:grid;place-items:center;z-index:2}
+.gal-seta:hover{background:#2b2618;border-color:var(--gold);color:var(--gold2);filter:none}
+.gal-seta.esq{left:18px}.gal-seta.dir{right:18px}
+.gal-x{position:fixed;top:16px;right:16px;z-index:3;width:42px;height:42px;padding:0;border-radius:50%}
+.gal-rodape{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center;background:#16161add;border:1px solid #ffffff1a;border-radius:99px;padding:8px 16px;font-size:13px;color:#cfc9bf;white-space:nowrap}
+.gal-rodape b{color:var(--gold2)}.gal-rodape:empty{display:none}
+@media(max-width:760px){.gal-seta{width:44px;height:44px;font-size:28px}.gal-seta.esq{left:8px}.gal-seta.dir{right:8px}}
 
 </style>
 </head>
@@ -3284,6 +3293,43 @@ document.addEventListener('change', async e => {
     return r;
   };
 }
+
+/* =====================================================================
+   FOTO AMPLIADA com setas ‹ › (e teclado ← →, e arrastar o dedo)
+   ===================================================================== */
+let galLista = [], galI = 0, galClicado = null;
+document.addEventListener('click', e => { galClicado = e.target.closest?.('.gallery-photo') || null; }, true);
+function galDesenhar() {
+  const el = $('photoLightbox'); if (!el || !galLista.length) return;
+  const n = galLista.length, it = galLista[galI];
+  el.innerHTML = `<button class="x gal-x" aria-label="Fechar" onclick="event.stopPropagation();galFechar()">✕</button>
+    ${n > 1 ? `<button class="gal-seta esq" aria-label="Foto anterior" onclick="event.stopPropagation();galIr(-1)">‹</button><button class="gal-seta dir" aria-label="Próxima foto" onclick="event.stopPropagation();galIr(1)">›</button>` : ''}
+    <img src="${it.url}" alt="" onclick="event.stopPropagation()">
+    <div class="gal-rodape" onclick="event.stopPropagation()">${it.legenda ? `<span>${esc(it.legenda)}</span>` : ''}${n > 1 ? `<b>${galI + 1} de ${n}</b>` : ''}</div>`;
+}
+window.galIr = d => { if (galLista.length < 2) return; galI = (galI + d + galLista.length) % galLista.length; galDesenhar(); };
+window.galFechar = () => $('photoLightbox')?.classList.remove('open');
+openPhotoLightbox = window.openPhotoLightbox = function (url) {
+  let el = $('photoLightbox');
+  if (!el) {
+    el = document.createElement('div'); el.id = 'photoLightbox'; el.className = 'photo-lightbox'; el.onclick = () => galFechar(); document.body.appendChild(el);
+    let x0 = null;
+    el.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    el.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 45) galIr(dx < 0 ? 1 : -1); });
+  }
+  /* todas as fotos da mesma galeria */
+  const nz = v => String(v || '').replace(/'/g, '%27'), alvo = nz(url), botoes = [...document.querySelectorAll('.gallery-photo')].filter(b => b.offsetParent || b.closest('.modal.open'));
+  const clicado = galClicado && botoes.includes(galClicado) ? galClicado : botoes.find(b => nz(b.querySelector('img')?.getAttribute('src')) === alvo), caixa = clicado?.parentNode;
+  const doGrupo = caixa ? [...caixa.querySelectorAll('.gallery-photo')] : botoes;
+  const lista = doGrupo.map(b => ({ url: b.querySelector('img')?.getAttribute('src'), legenda: b.querySelector('small')?.textContent || '' })).filter(x => x.url);
+  galLista = lista.length ? lista : [{ url, legenda: '' }];
+  galI = clicado && doGrupo.includes(clicado) ? doGrupo.indexOf(clicado) : Math.max(0, galLista.findIndex(x => nz(x.url) === alvo));
+  galDesenhar(); el.classList.add('open');
+};
+document.addEventListener('keydown', e => {
+  if (!$('photoLightbox')?.classList.contains('open')) return;
+  if (e.key === 'ArrowRight') galIr(1); else if (e.key === 'ArrowLeft') galIr(-1); else if (e.key === 'Escape') galFechar();
+});
 
 </script>
 </body>
